@@ -4,16 +4,18 @@ import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
+// Both are variable fonts: leaving `weight` out loads one file per family
+// covering every weight, instead of a separate file per listed weight.
 const space = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space",
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {

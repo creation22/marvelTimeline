@@ -7,6 +7,8 @@
     "fix-character-images": "node scripts/fix-character-portraits.mjs",
     "audit-poster-copies": "node scripts/audit-poster-copies.mjs",
     "download-images": "node scripts/download-images.mjs",
+    "thumbs": "node scripts/make-character-thumbs.mjs",
+    "prebuild": "node scripts/make-character-thumbs.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

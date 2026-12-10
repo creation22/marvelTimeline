@@ -88,7 +88,9 @@ export function SiteFooter() {
 
       <div className="border-t-2 border-[var(--pt-ink)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-3 py-3 text-[10px] text-[var(--pt-faint)] sm:flex-row sm:items-center sm:justify-between sm:px-4 md:px-6">
-          <p>
+          {/* Page is prerendered at build time; the browser's year can differ (e.g. after
+              New Year), which would otherwise be a hydration mismatch. */}
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {SITE_NAME}
           </p>
           <p>Made for fans · Contact for tips & feedback</p>

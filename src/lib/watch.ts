@@ -1,5 +1,3 @@
-import { TIMELINE_CATALOG } from "@/data/catalog";
-
 export interface WatchLink {
   platform: string;
   url: string;
@@ -17,20 +15,22 @@ function disneyPlusSearchUrl(title: string): string {
   return `https://www.disneyplus.com/browse/search?q=${encodeURIComponent(title)}`;
 }
 
-export function getWatchLinks(slug: string): WatchLink[] {
-  const item = TIMELINE_CATALOG.find((i) => i.slug === slug);
-  if (!item) return [];
-
+/**
+ * Watch links for a title. Takes the title itself rather than a slug, so client
+ * components don't import the whole catalog into the browser bundle to look it up.
+ */
+export function getWatchLinks(title: string): WatchLink[] {
+  if (!title) return [];
   return [
     {
       platform: "Disney+",
-      url: disneyPlusSearchUrl(item.title),
+      url: disneyPlusSearchUrl(title),
       primary: true,
     },
   ];
 }
 
-export function getPrimaryWatchLink(slug: string): WatchLink | null {
-  const links = getWatchLinks(slug);
+export function getPrimaryWatchLink(title: string): WatchLink | null {
+  const links = getWatchLinks(title);
   return links.find((l) => l.primary) ?? links[0] ?? null;
 }

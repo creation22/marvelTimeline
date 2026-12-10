@@ -329,4 +329,8 @@
   .pt-marquee-track {
     animation: none;
   }
+
+  html {
+    scroll-behavior: auto;
+  }
 }

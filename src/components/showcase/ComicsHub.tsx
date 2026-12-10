@@ -118,7 +118,7 @@ function OrderPanel({
               {order.name}
             </h2>
             <span className="border-2 border-[var(--pt-ink)] bg-white px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider shadow-[2px_2px_0_var(--pt-ink)] sm:px-2 sm:text-[10px]">
-              {order.comics.length} picks
+              {order.comics.length} {order.comics.length === 1 ? "pick" : "picks"}
             </span>
           </div>
           <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--pt-muted)] sm:mt-2 sm:text-[13px]">
@@ -158,11 +158,15 @@ function OrderPanel({
 export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
   const [openSlug, setOpenSlug] = useState(orders[0]?.slug ?? "");
   const [filter, setFilter] = useState("");
+  const [collapsedInSearch, setCollapsedInSearch] = useState<Set<string>>(() => new Set());
 
   const totalEntries = getTotalComicEntries();
 
+  const query = filter.trim().toLowerCase();
+  const searching = query.length > 0;
+
   const filtered = useMemo(() => {
-    const q = filter.trim().toLowerCase();
+    const q = query;
     if (!q) return orders;
     return orders
       .map((order) => {
@@ -180,7 +184,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
         };
       })
       .filter((o) => o.comics.length > 0);
-  }, [orders, filter]);
+  }, [orders, query]);
 
   return (
     <div className="premium-timeline relative overflow-x-hidden">
@@ -224,7 +228,10 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             type="search"
             placeholder="Search comics or orders..."
             value={filter}
-            onChange={(e) => setFilter(e.target.value)}
+            onChange={(e) => {
+              setFilter(e.target.value);
+              setCollapsedInSearch(new Set());
+            }}
             className="w-full border-2 border-[var(--pt-ink)] bg-white px-3.5 py-2.5 text-sm shadow-[3px_3px_0_var(--pt-ink)] placeholder:text-[var(--pt-faint)] focus:outline-none focus:shadow-[4px_4px_0_var(--pt-lime)] sm:max-w-md sm:px-4"
           />
           <a
@@ -249,8 +256,21 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             <OrderPanel
               key={order.slug}
               order={order}
-              open={openSlug === order.slug}
-              onToggle={() => setOpenSlug((s) => (s === order.slug ? "" : order.slug))}
+              // While searching, every order with a match starts expanded so the
+              // matching comics are visible without opening each panel by hand.
+              open={searching ? !collapsedInSearch.has(order.slug) : openSlug === order.slug}
+              onToggle={() => {
+                if (searching) {
+                  setCollapsedInSearch((prev) => {
+                    const next = new Set(prev);
+                    if (next.has(order.slug)) next.delete(order.slug);
+                    else next.add(order.slug);
+                    return next;
+                  });
+                } else {
+                  setOpenSlug((s) => (s === order.slug ? "" : order.slug));
+                }
+              }}
             />
           ))}
           {filtered.length === 0 && (
