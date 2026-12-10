@@ -7,8 +7,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { getCharacterBySlug } from "@/data/catalog";
-import { characterHeroOrFallback } from "@/lib/images";
+import { characterThumb } from "@/lib/images";
 
 const PATH_D =
   "M 40 16 C 16 70, 64 120, 40 170 C 16 220, 64 270, 40 320 C 16 370, 64 420, 40 470 C 16 520, 64 570, 40 620 C 16 670, 64 720, 40 770 C 24 800, 56 830, 40 860";
@@ -28,9 +27,12 @@ const ACCENTS = ["#e11d2e", "#2b6cff", "#c8ff00", "#ffd400", "#00c2a8", "#1a1a1a
 
 export function CharacterPathRail({
   characterSlugs,
+  names,
   progress,
 }: {
   characterSlugs: string[];
+  /** slug → display name; characters without a name are skipped */
+  names: Record<string, string>;
   progress: MotionValue<number>;
 }) {
   const [drawnBucket, setDrawnBucket] = useState(0);
@@ -43,21 +45,21 @@ export function CharacterPathRail({
     const max = 16;
     for (const slug of characterSlugs) {
       if (seen.has(slug) || unique.length >= max) continue;
-      const c = getCharacterBySlug(slug);
-      if (!c) continue;
+      const name = names[slug];
+      if (!name) continue;
       seen.add(slug);
       const t = unique.length / Math.max(max - 1, 1);
       unique.push({
         slug,
-        name: c.name,
-        image: characterHeroOrFallback(slug),
+        name,
+        image: characterThumb(slug),
         accent: ACCENTS[unique.length % ACCENTS.length],
         y: 28 + t * 800,
         revealAt: t,
       });
     }
     return unique;
-  }, [characterSlugs]);
+  }, [characterSlugs, names]);
 
   const dashOffset = useTransform(progress, (v) => {
     const clamped = Math.max(0, Math.min(1, v));
@@ -134,6 +136,8 @@ export function CharacterPathRail({
                 <img
                   src={char.image}
                   alt={char.name}
+                  width={44}
+                  height={44}
                   className="h-full w-full object-cover object-[center_18%]"
                   loading="lazy"
                   decoding="async"

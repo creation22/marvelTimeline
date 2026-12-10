@@ -1,19 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useMemo, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import type { CatalogItem } from "@/data/catalog";
-import { getCharacterBySlug } from "@/data/catalog";
-import { characterHeroOrFallback, moviePosterOrFallback } from "@/lib/images";
+import { characterThumb, moviePosterOrFallback } from "@/lib/images";
 import { getWatchLinks } from "@/lib/watch";
 import {
-  countWatched,
-  loadWatched,
-  saveWatched,
-  toggleWatchedSlug,
-  type WatchedMap,
+  getWatchedServerSnapshot,
+  getWatchedSnapshot,
+  subscribeWatched,
+  toggleWatched,
 } from "@/lib/watch-progress";
 import { SafeNeoImage } from "./SafeNeoImage";
 import { PremiumNav } from "./PremiumNav";
@@ -42,8 +40,14 @@ const PHASE_ACCENT: Record<number, string> = {
   6: "#1a1a1a",
 };
 
-function PremiumWatch({ slug }: { slug: string }) {
-  const links = getWatchLinks(slug);
+/** slug → display name, built on the server so the client bundle skips the character catalog */
+export type CharacterNames = Record<string, string>;
+
+/** Poster column is 108 / 132 / 152 / 168 px wide (see the grid below) */
+const POSTER_SIZES = "(min-width: 1024px) 168px, (min-width: 768px) 152px, (min-width: 640px) 132px, 108px";
+
+function PremiumWatch({ title }: { title: string }) {
+  const links = getWatchLinks(title);
   if (!links.length) return null;
   const primary = links.find((l) => l.primary) ?? links[0];
 
@@ -88,8 +92,7 @@ function Hero({ count }: { count: number }) {
           transition={{ delay: 0.12, duration: 0.5 }}
           className="mt-5 max-w-xl text-[13px] leading-relaxed text-[var(--pt-muted)] md:mt-6 md:text-sm"
         >
-          Chronological MCU watch order — {count} films, series, and specials. Tick what
-          you&apos;ve seen; progress stays on this device.
+          {`Chronological MCU watch order — ${count} films, series, and specials. Tick what you've seen; progress stays on this device.`}
         </motion.p>
 
         <motion.div
@@ -113,28 +116,31 @@ function Hero({ count }: { count: number }) {
   );
 }
 
-function CharacterStrip({ slugs }: { slugs: string[] }) {
+function CharacterStrip({ slugs, names }: { slugs: string[]; names: CharacterNames }) {
   const max = 5;
   return (
     <div className="mt-2.5 hidden items-center gap-1.5 sm:mt-3 sm:flex sm:gap-2">
       {slugs.slice(0, max).map((slug) => {
-        const char = getCharacterBySlug(slug);
-        if (!char) return null;
+        const name = names[slug];
+        if (!name) return null;
         return (
-          <motion.div
+          <div
             key={slug}
-            whileHover={{ y: -2 }}
-            className="relative h-8 w-8 shrink-0 overflow-hidden border-2 border-[var(--pt-ink)] bg-[var(--pt-bg)] shadow-[2px_2px_0_var(--pt-ink)] sm:h-9 sm:w-9"
-            title={char.name}
+            className="relative h-8 w-8 shrink-0 overflow-hidden border-2 border-[var(--pt-ink)] bg-[var(--pt-bg)] shadow-[2px_2px_0_var(--pt-ink)] transition-transform duration-150 hover:-translate-y-0.5 sm:h-9 sm:w-9"
+            title={name}
           >
+            {/* Tiny pre-sized WebP thumb (~3 KB); next/image would add a round trip for no gain */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={characterHeroOrFallback(slug)}
+              src={characterThumb(slug)}
               alt=""
+              width={36}
+              height={36}
               className="h-full w-full object-cover object-[center_15%]"
               loading="lazy"
               decoding="async"
             />
-          </motion.div>
+          </div>
         );
       })}
       {slugs.length > max && (
@@ -191,11 +197,13 @@ function TimelineEntry({
   index,
   total,
   watched,
+  names,
 }: {
   item: CatalogItem;
   index: number;
   total: number;
   watched: boolean;
+  names: CharacterNames;
 }) {
   const accent = PHASE_ACCENT[item.phase] ?? "#e11d2e";
 
@@ -220,11 +228,11 @@ function TimelineEntry({
             {String(index + 1).padStart(2, "0")}
           </div>
           <SafeNeoImage
-            src={moviePosterOrFallback(item.slug, item.poster)}
+            src={moviePosterOrFallback(item.slug)}
             fallback={item.poster}
             alt={item.title}
             fill
-            sizes="256px"
+            sizes={POSTER_SIZES}
             className="object-cover object-[center_18%] sm:object-center"
             priority={index < 2}
           />
@@ -277,8 +285,8 @@ function TimelineEntry({
             <span className="uppercase tracking-wider">{item.saga}</span>
           </div>
 
-          <CharacterStrip slugs={item.featuredCharacters} />
-          <PremiumWatch slug={item.slug} />
+          <CharacterStrip slugs={item.featuredCharacters} names={names} />
+          <PremiumWatch title={item.title} />
         </div>
       </div>
     </motion.article>
@@ -317,7 +325,42 @@ function ProgressHud({
   );
 }
 
-export function AnimatedTimelineShowcase({ items }: { items: CatalogItem[] }) {
+/**
+ * One timeline row. Memoised so ticking one title re-renders that row only,
+ * not all ~55 cards with their images and motion wrappers.
+ */
+const TimelineRow = memo(function TimelineRow({
+  item,
+  index,
+  total,
+  watched,
+  names,
+}: {
+  item: CatalogItem;
+  index: number;
+  total: number;
+  watched: boolean;
+  names: CharacterNames;
+}) {
+  return (
+    <div className="relative pl-9 sm:pl-11 md:pl-12">
+      <WatchedTick
+        checked={watched}
+        onToggle={() => toggleWatched(item.slug)}
+        title={item.title}
+      />
+      <TimelineEntry item={item} index={index} total={total} watched={watched} names={names} />
+    </div>
+  );
+});
+
+export function AnimatedTimelineShowcase({
+  items,
+  characterNames,
+}: {
+  items: CatalogItem[];
+  characterNames: CharacterNames;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -325,21 +368,19 @@ export function AnimatedTimelineShowcase({ items }: { items: CatalogItem[] }) {
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 32, mass: 0.2 });
 
-  const [watched, setWatched] = useState<WatchedMap>({});
+  // localStorage-backed; also follows ticks made in another tab
+  const watched = useSyncExternalStore(
+    subscribeWatched,
+    getWatchedSnapshot,
+    getWatchedServerSnapshot
+  );
 
-  useEffect(() => {
-    setWatched(loadWatched());
-  }, []);
-
-  const onToggleWatched = useCallback((slug: string) => {
-    setWatched((prev) => {
-      const next = toggleWatchedSlug(prev, slug);
-      saveWatched(next);
-      return next;
-    });
-  }, []);
-
-  const watchedCount = countWatched(watched);
+  // Count only titles that are on the timeline, so slugs left in storage by
+  // older versions of the site can't push the count past the total.
+  const watchedCount = useMemo(
+    () => items.reduce((n, i) => (watched[i.slug] ? n + 1 : n), 0),
+    [items, watched]
+  );
   const pathChars = useMemo(() => collectPathCharacters(items), [items]);
   const movies = useMemo(() => items.filter((i) => i.mediaType === "MOVIE").length, [items]);
   const series = useMemo(() => items.filter((i) => i.mediaType === "SERIES").length, [items]);
@@ -353,7 +394,7 @@ export function AnimatedTimelineShowcase({ items }: { items: CatalogItem[] }) {
         extra={`MCU Timeline · ${items.length} titles · Tick what you've watched`}
       />
       <PremiumNav />
-      <CharacterPathRail characterSlugs={pathChars} progress={smooth} />
+      <CharacterPathRail characterSlugs={pathChars} names={characterNames} progress={smooth} />
       <ProgressHud progress={smooth} count={items.length} watchedCount={watchedCount} />
 
       <Hero count={items.length} />
@@ -371,24 +412,16 @@ export function AnimatedTimelineShowcase({ items }: { items: CatalogItem[] }) {
             className="pointer-events-none absolute bottom-0 left-[14px] top-0 w-[2px] bg-[var(--pt-ink)]/15 sm:left-[18px] md:left-[22px]"
             aria-hidden
           />
-          {items.map((item, i) => {
-            const isWatched = Boolean(watched[item.slug]);
-            return (
-              <div key={item.slug} className="relative pl-9 sm:pl-11 md:pl-12">
-                <WatchedTick
-                  checked={isWatched}
-                  onToggle={() => onToggleWatched(item.slug)}
-                  title={item.title}
-                />
-                <TimelineEntry
-                  item={item}
-                  index={i}
-                  total={items.length}
-                  watched={isWatched}
-                />
-              </div>
-            );
-          })}
+          {items.map((item, i) => (
+            <TimelineRow
+              key={item.slug}
+              item={item}
+              index={i}
+              total={items.length}
+              watched={Boolean(watched[item.slug])}
+              names={characterNames}
+            />
+          ))}
         </div>
 
         <motion.footer

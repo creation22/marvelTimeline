@@ -5,15 +5,32 @@ import { CHARACTER_APPEARANCES } from "@/data/character-appearances";
 import { REDDIT_WATCH_ORDER_SLUGS } from "@/data/watch-order";
 import type { CatalogItem } from "@/data/catalog";
 
-export function getTimelineItems() {
+let timelineCache: CatalogItem[] | null = null;
+
+/** Catalog in watch order (computed once; the data is static). */
+export function getTimelineItems(): CatalogItem[] {
+  if (timelineCache) return timelineCache;
   const bySlug = new Map(TIMELINE_CATALOG.map((i) => [i.slug, i]));
   const ordered = REDDIT_WATCH_ORDER_SLUGS
     .map((slug) => bySlug.get(slug))
     .filter((i): i is NonNullable<typeof i> => i != null);
-  const rest = TIMELINE_CATALOG.filter(
-    (i) => !REDDIT_WATCH_ORDER_SLUGS.includes(i.slug as typeof REDDIT_WATCH_ORDER_SLUGS[number])
-  );
-  return [...ordered, ...rest];
+  const orderSet = new Set<string>(REDDIT_WATCH_ORDER_SLUGS);
+  const rest = TIMELINE_CATALOG.filter((i) => !orderSet.has(i.slug));
+  timelineCache = [...ordered, ...rest];
+  return timelineCache;
+}
+
+/** slug → name for every character featured on the timeline (sent to the client instead of the catalog) */
+export function getTimelineCharacterNames(items: CatalogItem[]): Record<string, string> {
+  const names: Record<string, string> = {};
+  for (const item of items) {
+    for (const slug of item.featuredCharacters) {
+      if (names[slug]) continue;
+      const c = getCharacter(slug);
+      if (c) names[slug] = c.name;
+    }
+  }
+  return names;
 }
 
 export function getAllCharacters() {

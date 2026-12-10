@@ -27,7 +27,7 @@ const STATUS_COLOR: Record<string, string> = {
 };
 
 function AppearanceCard({ item }: { item: CatalogItem }) {
-  const watch = getWatchLinks(item.slug);
+  const watch = getWatchLinks(item.title);
   const primary = watch.find((l) => l.primary) ?? watch[0];
 
   return (
@@ -41,11 +41,12 @@ function AppearanceCard({ item }: { item: CatalogItem }) {
         className="relative block aspect-[2/3] overflow-hidden border-b-2 border-[var(--pt-ink)]"
       >
         <SafeNeoImage
-          src={moviePosterOrFallback(item.slug, item.poster)}
+          src={moviePosterOrFallback(item.slug)}
           fallback={item.poster}
           alt={item.title}
           width={240}
           height={360}
+          sizes="(min-width: 1280px) 180px, (min-width: 1024px) 20vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
           className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
         />
         <span className="absolute left-1.5 top-1.5 border border-[var(--pt-ink)] bg-[var(--pt-lime)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--pt-ink)]">
@@ -105,6 +106,7 @@ function CharacterDetail({
             alt={character.name}
             width={560}
             height={750}
+            sizes="(min-width: 1024px) 280px, (min-width: 768px) 240px, (min-width: 640px) 160px, 110px"
             className="aspect-[3/4] h-full w-full object-cover object-[center_12%]"
             priority
           />
@@ -231,6 +233,7 @@ function CharacterTile({
           alt={character.name}
           width={280}
           height={370}
+          sizes="(min-width: 1280px) 140px, (min-width: 1024px) 17vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
           className="h-full w-full object-cover object-[center_12%]"
         />
       </div>

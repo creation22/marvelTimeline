@@ -508,7 +508,7 @@ function PathMesh({
           style={{ pathLength: progress }}
         />
       ))}
-      {[180, 520, 860, 1200, 1540, 1880, 2220, 2560].map((cy, i) => (
+      {[180, 520, 860, 1200, 1540, 1880, 2220, 2560].map((cy) => (
         <motion.path
           key={`spoke-${cy}`}
           d={`M100 ${cy - 30} L 100 ${cy + 30} M70 ${cy} L 130 ${cy} M78 ${cy - 18} L 122 ${cy + 18} M122 ${cy - 18} L 78 ${cy + 18}`}

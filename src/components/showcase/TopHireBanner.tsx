@@ -5,8 +5,7 @@ function BannerChunk({ extra }: { extra?: string }) {
     <>
       <span className="font-bold">Hire me as a developer</span>
       <span aria-hidden className="mx-1 opacity-50">
-        {" "}
-        ///{" "}
+        {" /// "}
       </span>
       <a
         href={CONTACT_X_URL}
@@ -17,8 +16,7 @@ function BannerChunk({ extra }: { extra?: string }) {
         @{CONTACT_X_HANDLE}
       </a>
       <span aria-hidden className="mx-1 opacity-50">
-        {" "}
-        ///{" "}
+        {" /// "}
       </span>
       <a
         href={`mailto:${CONTACT_EMAIL}`}
@@ -29,15 +27,13 @@ function BannerChunk({ extra }: { extra?: string }) {
       {extra ? (
         <>
           <span aria-hidden className="mx-1 opacity-50">
-            {" "}
-            ///{" "}
+            {" /// "}
           </span>
           <span>{extra}</span>
         </>
       ) : null}
       <span aria-hidden className="mx-1 opacity-50">
-        {" "}
-        ///{" "}
+        {" /// "}
       </span>
     </>
   );
@@ -46,17 +42,19 @@ function BannerChunk({ extra }: { extra?: string }) {
 /** Lime top ticker — hire CTA + X + email (and optional page line). */
 export function TopHireBanner({ extra }: { extra?: string }) {
   return (
-    <div className="pt-marquee" role="banner" aria-label="Hire me">
+    <aside className="pt-marquee" aria-label="Hire me">
       <div className="pt-marquee-track">
         <span className="inline-flex items-center">
           <BannerChunk extra={extra} />
           <BannerChunk extra={extra} />
         </span>
-        <span className="inline-flex items-center" aria-hidden>
+        {/* Second copy only exists for the seamless loop: hide it from screen
+            readers AND from Tab, or keyboard users hit every link twice more. */}
+        <span className="inline-flex items-center" aria-hidden inert>
           <BannerChunk extra={extra} />
           <BannerChunk extra={extra} />
         </span>
       </div>
-    </div>
+    </aside>
   );
 }
