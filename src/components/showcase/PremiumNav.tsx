@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { Check, Coffee, Copy, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { copyText } from "@/lib/clipboard";
-import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, SURPLUS_URL } from "@/lib/site";
 
 /** Loaded on first open (or on hover/focus of a Support button) — keeps qrcode.react out of the initial bundle */
 const loadSupportPopup = () => import("./SupportPopup");
@@ -181,6 +181,60 @@ function ShareMenu() {
   );
 }
 
+/**
+ * Sponsor badge. Wide screens: beside the site name, with the tagline.
+ * Narrower screens: a thin line under the nav row, so the name and buttons keep their room.
+ */
+function PoweredBySurplus({ compact = false }: { compact?: boolean }) {
+  if (compact) {
+    return (
+      <a
+        href={SURPLUS_URL}
+        target="_blank"
+        rel="noopener sponsored"
+        className="group flex items-center justify-center gap-1.5 border-t border-[var(--pt-ink)]/10 px-3 py-1 text-[10px] lg:hidden"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- 2 KB local mark; next/image adds nothing here */}
+        <img src="/images/surplus-mark.webp" alt="" width={16} height={16} className="h-4 w-4 shrink-0" />
+        <span className="whitespace-nowrap font-semibold uppercase tracking-wider text-[var(--pt-ink)]/60">
+          Powered by <span className="font-bold text-[var(--pt-ink)]">Surplus</span>
+        </span>
+        <span aria-hidden className="text-[var(--pt-ink)]/30">
+          ·
+        </span>
+        <span className="truncate font-semibold text-[#8a6d1f] group-hover:underline">
+          Cut your inference cost in half
+        </span>
+      </a>
+    );
+  }
+  return (
+    <a
+      href={SURPLUS_URL}
+      target="_blank"
+      rel="noopener sponsored"
+      className="group hidden shrink-0 items-center gap-2 border-l-2 border-[var(--pt-ink)]/15 pl-3 lg:flex"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- 2 KB local mark; next/image adds nothing here */}
+      <img
+        src="/images/surplus-mark.webp"
+        alt=""
+        width={32}
+        height={32}
+        className="h-8 w-8 shrink-0 transition-transform group-hover:-rotate-6"
+      />
+      <span className="flex flex-col leading-tight">
+        <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider text-[var(--pt-ink)]/60">
+          Powered by <span className="font-bold text-[var(--pt-ink)]">Surplus</span>
+        </span>
+        <span className="whitespace-nowrap text-[11px] font-semibold text-[#8a6d1f] group-hover:underline">
+          Cut your inference cost in half
+        </span>
+      </span>
+    </a>
+  );
+}
+
 export function PremiumNav() {
   const pathname = usePathname();
   const [supportOpen, setSupportOpen] = useState(false);
@@ -194,13 +248,16 @@ export function PremiumNav() {
     <>
       <header className="sticky top-0 z-50 border-b-2 border-[var(--pt-ink)] bg-[var(--pt-bg)]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-4 sm:py-3 md:px-6">
-          <Link
-            href="/"
-            className="min-w-0 truncate font-display text-sm font-bold tracking-tight sm:text-base md:text-lg"
-            aria-label="Marvel Timeline — home"
-          >
-            MARVEL <span className="text-[var(--pt-red)]">TIMELINE</span>
-          </Link>
+          <div className="flex min-w-0 items-center gap-3">
+            <Link
+              href="/"
+              className="min-w-0 truncate font-display text-sm font-bold tracking-tight sm:text-base md:text-lg"
+              aria-label="Marvel Timeline — home"
+            >
+              MARVEL <span className="text-[var(--pt-red)]">TIMELINE</span>
+            </Link>
+            <PoweredBySurplus />
+          </div>
 
           <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
             <nav className="flex items-center gap-0.5 sm:gap-1">
@@ -241,6 +298,7 @@ export function PremiumNav() {
             </button>
           </div>
         </div>
+        <PoweredBySurplus compact />
       </header>
 
       {/* Floating support — always visible while scrolling */}
