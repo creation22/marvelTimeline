@@ -5,10 +5,11 @@ import { cn } from "@/lib/utils";
 const CARD =
   "group flex h-full items-center gap-3 border-2 border-[var(--pt-ink)] p-3 text-[var(--pt-ink)] transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[var(--pt-blue)] sm:p-4";
 /** Sidebar cards are narrow, so the logo sits above the text */
-const SIDE_CARD = "h-auto flex-col items-start gap-2 p-3 sm:p-3";
-const SIDE_TILE = "h-10 w-10 text-lg sm:h-10 sm:w-10";
+const SIDE_CARD = "h-auto flex-col items-start gap-1.5 p-2.5 sm:p-2.5";
+const SIDE_TILE = "h-8 w-8 text-base sm:h-8 sm:w-8";
 const TILE =
   "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border-2 border-[var(--pt-ink)] font-display text-xl font-bold sm:h-14 sm:w-14";
+const PITCH = "Sponsor a slot and keep this site live";
 const ACTION = "mt-1.5 block text-[11px] font-bold text-[var(--pt-ink)] group-hover:underline";
 
 function SponsorCard({
@@ -121,7 +122,7 @@ export function SponsorRow({
           Sponsors
         </h2>
         <p className="text-[11px] text-[var(--pt-muted)] sm:text-[12px]">
-          Paid placements that keep this site free
+          {PITCH}
         </p>
       </div>
       {/* Phones: one swipeable row, so booked slots never push the page down. Padding leaves room for the card shadow. */}
@@ -149,7 +150,7 @@ export function SponsorRow({
 }
 
 /**
- * Page body with sponsors in a left sidebar that stays in view while scrolling.
+ * Page body with sponsors at the left edge of the screen, in view while scrolling.
  * Left side, because the timeline's character rail uses the right.
  * Below 1280px there is no room, so only the page body renders; use SponsorRow there.
  */
@@ -165,13 +166,15 @@ export function SponsorSidebarLayout({
   const headingId = `sponsors-${placement}-side`;
 
   return (
-    <div className="mx-auto xl:grid xl:max-w-[84rem] xl:grid-cols-[184px_minmax(0,1fr)]">
-      <aside aria-labelledby={headingId} className="relative z-10 hidden pl-6 pt-8 xl:block">
-        <div className="sticky top-20">
-          <h2 id={headingId} className="mb-2 font-display text-base font-bold tracking-tight">
+    // From 1536px an equal empty column on the right keeps the page body centred under the header
+    <div className="xl:grid xl:grid-cols-[176px_minmax(0,1fr)] 2xl:grid-cols-[176px_minmax(0,1fr)_176px]">
+      <aside aria-labelledby={headingId} className="relative z-10 hidden pl-3 pt-6 xl:block">
+        <div className="sticky top-[4.5rem]">
+          <h2 id={headingId} className="font-display text-base font-bold leading-tight tracking-tight">
             Sponsors
           </h2>
-          <ul className="space-y-3">
+          <p className="mb-2 mt-0.5 text-[11px] leading-snug text-[var(--pt-muted)]">{PITCH}</p>
+          <ul className="space-y-2.5">
             {slots.map((sponsor, i) => (
               <li key={i}>
                 {sponsor ? (
