@@ -235,40 +235,32 @@
   background: var(--pt-amber);
 }
 
-.pt-marquee {
-  overflow: hidden;
-  white-space: nowrap;
+.pt-top-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   border-bottom: 2px solid var(--pt-ink);
   background: var(--pt-lime);
   color: var(--pt-ink);
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.45rem 0;
+  padding: 0.25rem 0.75rem;
 }
 
-.pt-marquee a {
-  color: inherit;
-  font-weight: 700;
-}
-
-.pt-marquee-track {
+.pt-top-banner a {
   display: inline-flex;
-  animation: pt-marquee 32s linear infinite;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: inherit;
 }
 
-.pt-marquee:hover .pt-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes pt-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.pt-top-banner a:hover {
+  background: #fff;
 }
 
 /* Timeline MCU atmosphere wash — soft depth over cream */
@@ -323,10 +315,6 @@
   }
 
   .pt-stone-float {
-    animation: none;
-  }
-
-  .pt-marquee-track {
     animation: none;
   }
 

@@ -1,0 +1,30 @@
+import { CONTACT_EMAIL, CONTACT_X_HANDLE, CONTACT_X_URL } from "@/lib/site";
+
+/** Lime top bar: for sale / advertise line with X and Gmail icon links. */
+export function TopBanner() {
+  return (
+    <aside className="pt-top-banner" aria-label="For sale and advertising">
+      <span>Open for sale or advertise</span>
+      <a
+        href={CONTACT_X_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Message @${CONTACT_X_HANDLE} on X`}
+        title={`@${CONTACT_X_HANDLE}`}
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      </a>
+      <a href={`mailto:${CONTACT_EMAIL}`} aria-label={`Email ${CONTACT_EMAIL}`} title={CONTACT_EMAIL}>
+        <svg viewBox="52 42 88 66" className="h-4 w-[21px]" aria-hidden>
+          <path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6" />
+          <path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15" />
+          <path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2" />
+          <path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92" />
+          <path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2" />
+        </svg>
+      </a>
+    </aside>
+  );
+}
