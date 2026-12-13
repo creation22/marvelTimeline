@@ -1,0 +1,112 @@
+import { SPONSOR_SLOTS, type Sponsor, type SponsorPlacement } from "@/data/sponsors";
+import { sponsorEnquiryHref, sponsorHref } from "@/lib/sponsors";
+import { cn } from "@/lib/utils";
+
+const CARD =
+  "group flex h-full items-center gap-3 border-2 border-[var(--pt-ink)] p-3 text-[var(--pt-ink)] transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pt-blue)] sm:p-4";
+const TILE =
+  "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border-2 border-[var(--pt-ink)] font-display text-xl font-bold sm:h-14 sm:w-14";
+const ACTION = "mt-1.5 block text-[11px] font-bold text-[var(--pt-ink)] group-hover:underline";
+
+function SponsorCard({ sponsor, placement }: { sponsor: Sponsor; placement: SponsorPlacement }) {
+  return (
+    <a
+      href={sponsorHref(sponsor.url, placement)}
+      target="_blank"
+      rel="noopener sponsored"
+      className={cn(
+        CARD,
+        "bg-white shadow-[3px_3px_0_var(--pt-ink)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--pt-ink)]"
+      )}
+    >
+      <span className={cn(TILE, "bg-[var(--pt-bg)]")} aria-hidden>
+        {sponsor.logo ? (
+          // eslint-disable-next-line @next/next/no-img-element -- small local logo; may be an SVG, which next/image rejects
+          <img
+            src={sponsor.logo}
+            alt=""
+            width={56}
+            height={56}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain"
+          />
+        ) : (
+          sponsor.name.charAt(0).toUpperCase()
+        )}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-display text-[15px] font-bold leading-tight sm:text-base">
+          {sponsor.name}
+        </span>
+        <span className="mt-1 line-clamp-2 text-[12px] leading-snug text-[var(--pt-muted)]">
+          {sponsor.tagline}
+        </span>
+        <span className={ACTION}>
+          {sponsor.cta ?? "Visit site"} <span aria-hidden>↗</span>
+        </span>
+      </span>
+    </a>
+  );
+}
+
+function OpenSlot({ placement, slot }: { placement: SponsorPlacement; slot: number }) {
+  return (
+    <a
+      href={sponsorEnquiryHref(placement, slot)}
+      className={cn(CARD, "border-dashed bg-[var(--pt-bg)] hover:bg-[var(--pt-lime)]")}
+    >
+      <span className={cn(TILE, "border-dashed bg-white")} aria-hidden>
+        +
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-[15px] font-bold leading-tight sm:text-base">
+          Your brand here
+        </span>
+        <span className="mt-1 block text-[12px] leading-snug text-[var(--pt-muted)]">
+          Slot {slot} is open
+        </span>
+        <span className={ACTION}>Email to book</span>
+      </span>
+    </a>
+  );
+}
+
+/** Sponsor cards for one page. Slots are managed in src/data/sponsors.ts. */
+export function SponsorSection({
+  placement,
+  className,
+}: {
+  placement: SponsorPlacement;
+  className?: string;
+}) {
+  const slots = SPONSOR_SLOTS[placement];
+  if (slots.length === 0) return null;
+  const firstOpen = slots.indexOf(null);
+  const headingId = `sponsors-${placement}`;
+
+  return (
+    <section aria-labelledby={headingId} className={className}>
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id={headingId} className="font-display text-lg font-bold tracking-tight md:text-xl">
+          Sponsors
+        </h2>
+        <p className="text-[11px] text-[var(--pt-muted)] sm:text-[12px]">
+          Paid placements that keep this site free
+        </p>
+      </div>
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        {slots.map((sponsor, i) => (
+          // Phones stack the cards, so only the first open slot shows there. Booked slots always show.
+          <li key={i} className={cn(!sponsor && i !== firstOpen && "hidden md:block")}>
+            {sponsor ? (
+              <SponsorCard sponsor={sponsor} placement={placement} />
+            ) : (
+              <OpenSlot placement={placement} slot={i + 1} />
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

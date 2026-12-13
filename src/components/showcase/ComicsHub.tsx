@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ComicReadingOrder, ComicEntry } from "@/data/comic-reading-orders";
 import { getTotalComicEntries } from "@/data/comic-reading-orders";
+import { SponsorSection } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { getComicReadLinks } from "@/lib/comics";
@@ -277,6 +278,8 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             </p>
           )}
         </div>
+
+        <SponsorSection placement="comics" className="mt-8 sm:mt-10" />
 
         <footer className="pt-hard mt-8 p-5 text-center sm:mt-10 sm:p-6 md:p-8">
           <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">

@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useMemo, useRef, useSyncExternalStore } from "react";
+import { Fragment, memo, useMemo, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
@@ -14,6 +14,7 @@ import {
   toggleWatched,
 } from "@/lib/watch-progress";
 import { SafeNeoImage } from "./SafeNeoImage";
+import { SponsorSection } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { CharacterPathRail, collectPathCharacters } from "./CharacterPathRail";
@@ -39,6 +40,9 @@ const PHASE_ACCENT: Record<number, string> = {
   5: "#c8ff00",
   6: "#1a1a1a",
 };
+
+/** Sponsors sit inside the list after this many titles, where readers are already scrolling */
+const SPONSORS_AFTER = 6;
 
 /** slug → display name, built on the server so the client bundle skips the character catalog */
 export type CharacterNames = Record<string, string>;
@@ -411,14 +415,18 @@ export function AnimatedTimelineShowcase({
             aria-hidden
           />
           {items.map((item, i) => (
-            <TimelineRow
-              key={item.slug}
-              item={item}
-              index={i}
-              total={items.length}
-              watched={Boolean(watched[item.slug])}
-              names={characterNames}
-            />
+            <Fragment key={item.slug}>
+              <TimelineRow
+                item={item}
+                index={i}
+                total={items.length}
+                watched={Boolean(watched[item.slug])}
+                names={characterNames}
+              />
+              {i + 1 === SPONSORS_AFTER && (
+                <SponsorSection placement="timeline" className="py-4 pl-9 sm:py-5 sm:pl-11 md:pl-12" />
+              )}
+            </Fragment>
           ))}
         </div>
 

@@ -8,6 +8,7 @@ import type { CatalogItem } from "@/data/catalog";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { SafeNeoImage } from "./SafeNeoImage";
+import { SponsorSection } from "./SponsorSection";
 import { characterHeroOrFallback, moviePosterOrFallback } from "@/lib/images";
 import { getWatchLinks } from "@/lib/watch";
 import { cn } from "@/lib/utils";
@@ -341,6 +342,8 @@ export function CharacterShowcase({
             />
           </AnimatePresence>
         </div>
+
+        <SponsorSection placement="characters" className="mb-10" />
 
         <div className="mb-3 flex items-end justify-between gap-3 border-b-2 border-[var(--pt-ink)] pb-3">
           <h3 className="font-display text-lg font-bold tracking-tight md:text-xl">Full roster</h3>
