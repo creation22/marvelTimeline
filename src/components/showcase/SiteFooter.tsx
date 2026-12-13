@@ -19,6 +19,7 @@ const nav = [
   { href: "/events", label: "Major events" },
   { href: "/quiz", label: "Which Avenger are you?" },
   { href: "/comics", label: "Comics" },
+  { href: "/shop", label: "Shop" },
 ];
 
 export function SiteFooter() {

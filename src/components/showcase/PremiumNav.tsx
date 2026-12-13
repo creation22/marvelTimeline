@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { Check, Coffee, Copy, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { copyText } from "@/lib/clipboard";
-import { SITE_NAME, SITE_TAGLINE, SITE_URL, SURPLUS_URL } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 /** Loaded on first open (or on hover/focus of a Support button) — keeps qrcode.react out of the initial bundle */
 const loadSupportPopup = () => import("./SupportPopup");
@@ -21,6 +21,7 @@ const SHARE_TEXT = SITE_TAGLINE;
 const links = [
   { href: "/", label: "Timeline" },
   { href: "/characters", label: "Characters" },
+  { href: "/shop", label: "Shop" },
 ];
 
 /** Everything else lives in the More menu, so the bar still fits a phone. */
@@ -137,7 +138,7 @@ function ShareMenu() {
   ];
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="relative max-[359px]:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -248,35 +249,6 @@ function MoreMenu({ pathname }: { pathname: string }) {
   );
 }
 
-/** Sponsor badge beside the site name. Wide screens only, so smaller ones keep their room. */
-function PoweredBySurplus() {
-  return (
-    <a
-      href={SURPLUS_URL}
-      target="_blank"
-      rel="noopener sponsored"
-      className="group hidden shrink-0 items-center gap-2 border-l-2 border-[var(--pt-ink)]/15 pl-3 lg:flex"
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element -- 2 KB local mark; next/image adds nothing here */}
-      <img
-        src="/images/surplus-mark.webp"
-        alt=""
-        width={32}
-        height={32}
-        className="h-8 w-8 shrink-0 transition-transform group-hover:-rotate-6"
-      />
-      <span className="flex flex-col leading-tight">
-        <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider text-[var(--pt-ink)]/60">
-          Powered by <span className="font-bold text-[var(--pt-ink)]">Surplus</span>
-        </span>
-        <span className="whitespace-nowrap text-[11px] font-semibold text-[#8a6d1f] group-hover:underline">
-          Cut your inference cost in half
-        </span>
-      </span>
-    </a>
-  );
-}
-
 export function PremiumNav() {
   const pathname = usePathname();
   const [supportOpen, setSupportOpen] = useState(false);
@@ -300,12 +272,13 @@ export function PremiumNav() {
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
-              className="-my-2 min-w-0 truncate py-2 font-display text-sm font-bold tracking-tight sm:text-base md:text-lg"
+              className="-my-2 min-w-0 truncate py-2 font-display text-[13px] font-bold leading-[1.05] tracking-tight sm:text-base md:text-lg"
               aria-label="Marvel Timeline home"
             >
-              MARVEL <span className="text-[var(--pt-red)]">TIMELINE</span>
+              MARVEL{" "}
+              {/* Two lines on small screens, so the name fits beside four page links */}
+              <span className="block text-[var(--pt-red)] md:inline">TIMELINE</span>
             </Link>
-            <PoweredBySurplus />
           </div>
 
           <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
@@ -342,7 +315,8 @@ export function PremiumNav() {
               onFocus={prefetchSupport}
               title="Support this website"
               aria-label="Open support options"
-              className="max-[379px]:hidden pt-tap inline-flex items-center gap-1 border-2 border-[var(--pt-ink)] bg-[#ffdd00] px-1.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[var(--pt-ink)] shadow-[2px_2px_0_var(--pt-ink)] transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[11px] sm:shadow-[3px_3px_0_var(--pt-ink)]"
+              // Phones have the floating Support button instead
+              className="pt-tap hidden items-center gap-1 border-2 border-[var(--pt-ink)] bg-[#ffdd00] px-1.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[var(--pt-ink)] shadow-[2px_2px_0_var(--pt-ink)] transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:inline-flex sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[11px] sm:shadow-[3px_3px_0_var(--pt-ink)]"
             >
               <Coffee className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={2.5} aria-hidden />
               <span className="hidden sm:inline">Support</span>

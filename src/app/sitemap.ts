@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/planner`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/quiz`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/comics`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/shop`, changeFrequency: "weekly", priority: 0.8 },
     ...WATCH_GUIDES.map((g) => ({
       url: `${SITE_URL}/guides/${g.slug}`,
       changeFrequency: "monthly" as const,
