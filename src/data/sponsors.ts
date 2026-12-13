@@ -33,9 +33,16 @@ export interface Sponsor {
 
 export type SponsorPlacement = "timeline" | "characters" | "comics" | "shop";
 
+const SURPLUS: Sponsor = {
+  name: "Surplus Intelligence",
+  tagline: "The open market for AI inference. Buy the cheapest inference, or sell your credits.",
+  url: "https://www.surplusintelligence.ai/",
+  logo: "/images/sponsors/surplus.webp",
+};
+
 export const SPONSOR_SLOTS: Record<SponsorPlacement, (Sponsor | null)[]> = {
-  timeline: [null, null, null],
-  characters: [null, null, null],
-  comics: [null, null, null],
-  shop: [null, null, null],
+  timeline: [SURPLUS, null, null],
+  characters: [SURPLUS, null, null],
+  comics: [SURPLUS, null, null],
+  shop: [SURPLUS, null, null],
 };
