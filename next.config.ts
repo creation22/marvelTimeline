@@ -60,6 +60,7 @@ const nextConfig: NextConfig = {
       { source: "/organizations", destination: "/characters", permanent: false },
       { source: "/organizations/:path*", destination: "/characters", permanent: false },
       { source: "/multiverse", destination: "/", permanent: false },
+      { source: "/doomsday", destination: "/doctor-doom", permanent: false },
     ];
   },
 };

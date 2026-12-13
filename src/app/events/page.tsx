@@ -94,7 +94,7 @@ export default function EventsPage() {
             who held each Infinity Stone
           </Link>{" "}
           or{" "}
-          <Link href="/doomsday" className={LINK}>
+          <Link href="/doctor-doom#next" className={LINK}>
             what to watch before Avengers: Doomsday
           </Link>
           .

@@ -8,7 +8,7 @@ export interface WatchPick {
   why: string;
 }
 
-/** Same advice as the short list on /doomsday: Endgame and Loki first. */
+/** Endgame and Loki first: the two titles Joe Russo named. */
 export const START_HERE: WatchPick[] = [
   {
     title: "Avengers Endgame: Encore",
@@ -35,6 +35,8 @@ export const FOR_DOOM: WatchPick = {
 };
 
 export interface FaqItem {
+  /** Set when another part of the page links to this answer. */
+  id?: string;
   q: string;
   a: string;
   source: { href: string; label: string };
@@ -73,6 +75,7 @@ export const DOOM_FAQ: FaqItem[] = [
     source: { href: "https://en.wikipedia.org/wiki/Doctor_Doom", label: "Doctor Doom on Wikipedia" },
   },
   {
+    id: "release-dates",
     q: "When does Avengers: Doomsday open?",
     a: `It opens on ${RELEASE_DATES.map((r) => `${r.date} in ${r.places}`).join("; ")}. For other countries, check your local cinema.`,
     source: { href: "https://www.marvel.com/movies/avengers-doomsday", label: "Marvel, US date" },

@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/doctor-doom`, changeFrequency: "daily", priority: 0.95 },
-    { url: `${SITE_URL}/doomsday`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/characters`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/guides`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/infinity-stones`, changeFrequency: "monthly", priority: 0.7 },

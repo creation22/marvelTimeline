@@ -27,7 +27,6 @@ const links = [
 /** Everything else lives in the More menu, so the bar still fits a phone. */
 const moreLinks = [
   { href: "/doctor-doom", label: "Doctor Doom" },
-  { href: "/doomsday", label: "Before Doomsday" },
   { href: "/guides", label: "Watch guides" },
   { href: "/planner", label: "Binge planner" },
   { href: "/infinity-stones", label: "Infinity Stones" },
