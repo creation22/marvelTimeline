@@ -8,7 +8,7 @@ import { getTotalComicEntries } from "@/data/comic-reading-orders";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { getComicReadLinks } from "@/lib/comics";
-import { TopHireBanner } from "./TopHireBanner";
+import { TopBanner } from "./TopBanner";
 
 const TYPE_LABEL: Record<string, string> = {
   EVENT: "Event",
@@ -188,7 +188,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
 
   return (
     <div className="premium-timeline relative overflow-x-hidden">
-      <TopHireBanner
+      <TopBanner
         extra={`${orders.length} reading orders · ${totalEntries} curated comics`}
       />
       <PremiumNav />

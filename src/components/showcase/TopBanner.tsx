@@ -3,7 +3,7 @@ import { CONTACT_EMAIL, CONTACT_X_HANDLE, CONTACT_X_URL } from "@/lib/site";
 function BannerChunk({ extra }: { extra?: string }) {
   return (
     <>
-      <span className="font-bold">Hire me as a developer</span>
+      <span className="font-bold">Open for sale or contact us to advertise</span>
       <span aria-hidden className="mx-1 opacity-50">
         {" /// "}
       </span>
@@ -39,10 +39,10 @@ function BannerChunk({ extra }: { extra?: string }) {
   );
 }
 
-/** Lime top ticker — hire CTA + X + email (and optional page line). */
-export function TopHireBanner({ extra }: { extra?: string }) {
+/** Lime top ticker — for sale / advertise CTA + X + email (and optional page line). */
+export function TopBanner({ extra }: { extra?: string }) {
   return (
-    <aside className="pt-marquee" aria-label="Hire me">
+    <aside className="pt-marquee" aria-label="For sale and advertising">
       <div className="pt-marquee-track">
         <span className="inline-flex items-center">
           <BannerChunk extra={extra} />

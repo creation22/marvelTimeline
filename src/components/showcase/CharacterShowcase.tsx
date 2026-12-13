@@ -11,7 +11,7 @@ import { SafeNeoImage } from "./SafeNeoImage";
 import { characterHeroOrFallback, moviePosterOrFallback } from "@/lib/images";
 import { getWatchLinks } from "@/lib/watch";
 import { cn } from "@/lib/utils";
-import { TopHireBanner } from "./TopHireBanner";
+import { TopBanner } from "./TopBanner";
 
 type Char = CharacterCatalogItem;
 type AppearanceMap = Record<string, CatalogItem[]>;
@@ -279,7 +279,7 @@ export function CharacterShowcase({
 
   return (
     <div className="premium-timeline relative">
-      <TopHireBanner
+      <TopBanner
         extra={`${characters.length} MCU characters · Stories & powers`}
       />
       <PremiumNav />

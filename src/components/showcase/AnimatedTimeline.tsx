@@ -17,7 +17,7 @@ import { SafeNeoImage } from "./SafeNeoImage";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { CharacterPathRail, collectPathCharacters } from "./CharacterPathRail";
-import { TopHireBanner } from "./TopHireBanner";
+import { TopBanner } from "./TopBanner";
 
 const TimelineAtmosphere = dynamic(
   () =>
@@ -390,7 +390,7 @@ export function AnimatedTimelineShowcase({
     <div ref={containerRef} className="premium-timeline relative">
       <TimelineAtmosphere />
       <div className="relative z-10">
-      <TopHireBanner
+      <TopBanner
         extra={`MCU Timeline · ${items.length} titles · Tick what you've watched`}
       />
       <PremiumNav />
