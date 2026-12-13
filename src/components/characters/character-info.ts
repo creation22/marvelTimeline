@@ -1,0 +1,56 @@
+import type { CatalogItem } from "@/data/catalog";
+import { CHARACTER_CAMEOS } from "@/data/character-appearances";
+import { getTitleInfo } from "@/components/movies/title-info";
+import { getAllCharacters, getCharacter, getCharacterAppearances, getTimelineItems } from "@/lib/data";
+
+const MAX_RELATED = 6;
+
+/** A character's titles, always in timeline order whatever order the data lists them in. */
+export function getAppearances(slug: string): CatalogItem[] {
+  const own = new Set(getCharacterAppearances(slug).map((item) => item.slug));
+  return getTimelineItems().filter((item) => own.has(item.slug));
+}
+
+/** The name, plus the real name when two characters share it (Steve Rogers and Sam Wilson). */
+export function uniqueName(slug: string): string {
+  const character = getCharacter(slug);
+  if (!character) return "";
+  const shared = getAllCharacters().some((c) => c.slug !== slug && c.name === character.name);
+  return shared && character.realName ? `${character.name} (${character.realName})` : character.name;
+}
+
+export function getAppearanceCards(slug: string) {
+  const cameos = new Set(CHARACTER_CAMEOS[slug]);
+  return getAppearances(slug).map((item) => {
+    const info = getTitleInfo(item.slug);
+    const type = item.mediaType === "MOVIE" ? "Film" : item.mediaType === "SERIES" ? "Series" : "Special";
+    const released = info?.released ?? true;
+    return {
+      slug: item.slug,
+      title: info?.title ?? item.title,
+      released,
+      meta: [type, released ? `set in ${item.timelineDate}` : "not out yet", cameos.has(item.slug) && "small role"]
+        .filter(Boolean)
+        .join(", "),
+    };
+  });
+}
+
+/** Characters who share the most titles. On a tie, the one with fewer titles overall is the closer match. */
+export function getRelatedCharacters(slug: string) {
+  const own = new Set(getAppearances(slug).map((item) => item.slug));
+  return getAllCharacters()
+    .filter((c) => c.slug !== slug)
+    .map((c) => {
+      const titles = getAppearances(c.slug);
+      return {
+        slug: c.slug,
+        name: uniqueName(c.slug),
+        shared: titles.filter((item) => own.has(item.slug)).length,
+        total: titles.length,
+      };
+    })
+    .filter((c) => c.shared > 0)
+    .sort((a, b) => b.shared - a.shared || a.total - b.total)
+    .slice(0, MAX_RELATED);
+}

@@ -237,6 +237,8 @@ function TimelineEntry({
             className="object-cover object-[center_18%] sm:object-center"
             priority={index < 2}
           />
+          {/* The title is the keyboard and screen reader link to the same page */}
+          <Link href={`/movies/${item.slug}`} className="absolute inset-0" tabIndex={-1} aria-hidden />
           {watched && (
             <div className="absolute bottom-0 right-0 z-10 border-l-2 border-t-2 border-[var(--pt-ink)] bg-[var(--pt-lime)] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[var(--pt-ink)]">
               Done
@@ -269,7 +271,9 @@ function TimelineEntry({
           </div>
 
           <h2 className="font-display text-[15px] font-bold leading-snug tracking-tight sm:text-xl md:text-2xl">
-            {item.title}
+            <Link href={`/movies/${item.slug}`} className="hover:underline">
+              {item.title}
+            </Link>
           </h2>
 
           <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[var(--pt-muted)] sm:mt-2 sm:text-[12px] md:text-[13px]">
@@ -277,9 +281,9 @@ function TimelineEntry({
           </p>
 
           <div className="mt-1.5 flex flex-wrap gap-2 text-[10px] text-[var(--pt-faint)] sm:mt-2 sm:gap-3 sm:text-[11px]">
-            <span className="font-semibold text-[var(--pt-ink)]">
-              {item.mediaType === "SERIES" ? `${item.runtime}m` : `${item.runtime} min`}
-            </span>
+            {item.mediaType !== "SERIES" && (
+              <span className="font-semibold text-[var(--pt-ink)]">{item.runtime} min</span>
+            )}
             <span style={{ color: accent }} className="font-bold">
               ★ {item.rating.toFixed(1)}
             </span>

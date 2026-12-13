@@ -38,7 +38,7 @@ function AppearanceCard({ item }: { item: CatalogItem }) {
       className="pt-hard flex flex-col overflow-hidden transition-shadow hover:shadow-[6px_6px_0_var(--pt-ink)]"
     >
       <Link
-        href={`/#${item.slug}`}
+        href={`/movies/${item.slug}`}
         className="relative block aspect-[2/3] overflow-hidden border-b-2 border-[var(--pt-ink)]"
       >
         <SafeNeoImage
@@ -55,7 +55,7 @@ function AppearanceCard({ item }: { item: CatalogItem }) {
         </span>
       </Link>
       <div className="flex flex-1 flex-col gap-1.5 p-2.5">
-        <Link href={`/#${item.slug}`}>
+        <Link href={`/movies/${item.slug}`}>
           <h4 className="font-display text-sm font-bold leading-tight tracking-tight line-clamp-2 hover:text-[var(--pt-red)]">
             {item.title}
           </h4>
@@ -133,7 +133,7 @@ function CharacterDetail({
           )}
 
           <div className="mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-1.5">
-            {character.affiliation && (
+            {character.affiliation && character.affiliation !== "None" && (
               <span className="border-2 border-[var(--pt-ink)] bg-[var(--pt-blue)] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white shadow-[2px_2px_0_var(--pt-ink)] sm:px-2.5 sm:py-1 sm:text-[10px]">
                 {character.affiliation}
               </span>
@@ -168,6 +168,12 @@ function CharacterDetail({
             <p className="max-w-2xl text-[12px] leading-relaxed text-[var(--pt-muted)] sm:text-[13px] md:text-sm">
               {story}
             </p>
+            <Link
+              href={`/characters/${character.slug}`}
+              className="mt-2 inline-flex min-h-9 items-center text-[12px] font-bold underline underline-offset-4 sm:text-[13px]"
+            >
+              {character.name}&apos;s page: movies and shows in order
+            </Link>
           </div>
         </div>
       </div>
@@ -177,7 +183,7 @@ function CharacterDetail({
           <div>
             <h3 className="font-display text-xl font-bold tracking-tight md:text-2xl">Appeared in</h3>
             <p className="mt-0.5 text-[11px] text-[var(--pt-faint)]">
-              Jump to the timeline or open a watch link
+              Open a title page or find it on Disney+
             </p>
           </div>
           <Link href="/" className="text-[11px] font-bold uppercase tracking-wider text-[var(--pt-red)]">

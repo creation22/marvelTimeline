@@ -10,37 +10,37 @@ export const CHARACTER_STORIES: Record<string, string> = {
   thor:
     "Thor is the God of Thunder and prince of Asgard. He was sent to Earth to learn humility and became an Avenger. He lost his home in Ragnarok, fought Thanos, and kept protecting the universe as a hero.",
   "bruce-banner":
-    "Bruce Banner is a smart scientist who turns into the Hulk when angry. He spent years running from the military before joining the Avengers. He later merged mind and muscle as Professor Hulk and helped undo the Snap.",
+    "Bruce Banner is a smart scientist who turns into the Hulk when angry. He spent years running from the military before joining the Avengers. He later merged mind and muscle as Smart Hulk and helped undo the Snap.",
   "natasha-romanoff":
     "Natasha Romanoff was trained as a child assassin in the Red Room. She left that life and joined S.H.I.E.L.D. and the Avengers. She gave her life on Vormir so the team could get the Soul Stone.",
   "clint-barton":
     "Clint Barton is one of the world's best archers and a founding Avenger. After the Snap took his family, he became the violent vigilante Ronin. He came back for the Time Heist and later trained Kate Bishop.",
   "peter-parker":
-    "Peter Parker is a Queens teen who got spider powers from a bite. Tony Stark mentored him, and he fought villains while still in high school. In No Way Home he gave up being known so the people he loves could stay safe.",
+    "Peter Parker is a Queens teen who got spider powers from a bite. Tony Stark mentored him, and he fought villains while still in high school. In No Way Home he had the whole world forget him to keep the multiverse safe.",
   "stephen-strange":
-    "Stephen Strange was a top surgeon until a car crash ruined his hands. He went to Kamar-Taj and learned magic, becoming Earth's Sorcerer Supreme. He now guards reality and deals with threats from the multiverse.",
+    "Stephen Strange was a top surgeon until a car crash ruined his hands. He went to Kamar-Taj and learned magic, becoming one of Earth's strongest sorcerers. He now guards reality and deals with threats from the multiverse.",
   wong:
     "Wong was the stern librarian of Kamar-Taj who trained new sorcerers. He became Sorcerer Supreme and helps guard Earth's sanctums. He is Strange's loyal partner when mystic threats appear.",
   "wanda-maximoff":
-    "Wanda Maximoff is a Sokovian orphan who got powers from the Mind Stone. Her grief over Vision led her to trap a town in a fake sitcom in Westview. She later chased power across the multiverse in a tragic arc.",
+    "Wanda Maximoff is a Sokovian orphan who got powers from the Mind Stone. Her grief over Vision led her to trap a town in a fake sitcom in Westview. She later hunted America Chavez across the multiverse to reach a world where her sons were real.",
   vision:
-    "Vision was built from Ultron's body, Jarvis, and the Mind Stone. He joined the Avengers and fell in love with Wanda. He died when Thanos took the stone, but echoes of him returned in WandaVision.",
+    "Vision was made from a body Ultron built for himself, Tony Stark's AI J.A.R.V.I.S., and the Mind Stone. He joined the Avengers and fell in love with Wanda. He died when Thanos took the stone, but he returned in WandaVision in a rebuilt white body.",
   tchalla:
-    "T'Challa is the king of Wakanda and the Black Panther. He beat Killmonger, opened Wakanda to the world, and fought with the Avengers. He died off-screen before Wakanda Forever, leaving his nation in mourning.",
+    "T'Challa was the king of Wakanda and the Black Panther. He beat Killmonger, opened Wakanda to the world, and fought with the Avengers. He died off-screen before Wakanda Forever, leaving his nation in mourning.",
   shuri:
     "Shuri is the princess of Wakanda and a genius inventor. Her tech helped heroes across the MCU. After T'Challa's death she became Black Panther and led Wakanda against Namor.",
   okoye:
-    "Okoye is the general of the Dora Milaje, Wakanda's elite guards. She stays loyal to the throne and her people through civil war, Thanos, and Namor's attack. She is one of Wakanda's fiercest fighters.",
+    "Okoye led the Dora Milaje, Wakanda's elite guards, through civil war and the fight with Thanos. She lost her rank after Shuri was taken by Namor's people. She came back in new armor as a Midnight Angel.",
   "sam-wilson":
     "Sam Wilson was an Air Force pararescue soldier who became the Falcon. Steve Rogers gave him the Captain America shield. Sam struggled with the title but now defends the world as the new Cap.",
   "bucky-barnes":
-    "Bucky Barnes was Steve Rogers' best friend in World War II. HYDRA turned him into the brainwashed Winter Soldier assassin. He fought for redemption and now works with heroes like Sam Wilson.",
+    "Bucky Barnes was Steve Rogers' best friend in World War II. HYDRA turned him into the brainwashed Winter Soldier assassin. He broke free, worked with Sam Wilson, and served in Congress. He is now part of the New Avengers.",
   loki:
     "Loki is the God of Mischief and Thor's adopted brother. He started as a villain but grew into an antihero. A variant of him joined the TVA, met Sylvie, and now guards the multiverse's timeline.",
   thanos:
     "Thanos is the Mad Titan who believed killing half of all life would bring balance. He collected the Infinity Stones and wiped out half the universe with a snap. The Avengers undid his work and Tony Stark stopped him for good.",
   "peter-quill":
-    "Peter Quill was taken from Earth as a boy and raised by space pirates called Ravagers. He became Star-Lord and leads the Guardians of the Galaxy. His humor and heart hold his found family together.",
+    "Peter Quill was taken from Earth as a boy and raised by space pirates called Ravagers. He became Star-Lord and led the Guardians of the Galaxy. After Vol. 3 he went home to Earth and left Rocket in charge.",
   gamora:
     "Gamora was raised by Thanos to be his deadliest assassin. She broke free and joined the Guardians. Thanos killed her on Vormir for the Soul Stone, but a younger version from another timeline returned.",
   drax:
@@ -48,7 +48,7 @@ export const CHARACTER_STORIES: Record<string, string> = {
   rocket:
     "Rocket is a genetically made raccoon with a genius mind for weapons and tech. He hides pain behind bitter jokes. His bond with Groot and the Guardians defines his story, especially in Vol. 3.",
   groot:
-    "Groot is a tree-like alien who can regrow after death. He says only 'I am Groot' but his friends understand him. He sacrificed himself once for the team and later grew up fighting beside them.",
+    "Groot is a tree-like alien who can regrow lost limbs. He says only 'I am Groot' but his friends understand him. The first Groot gave his life for the team, and a new Groot grew from one of his twigs.",
   nebula:
     "Nebula is Thanos' cybernetic daughter and Gamora's sister. Thanos tortured and rebuilt her many times. She turned against him, joined the Guardians, and became a hero in her own right.",
   mantis:
@@ -56,19 +56,19 @@ export const CHARACTER_STORIES: Record<string, string> = {
   "scott-lang":
     "Scott Lang was a thief who became Ant-Man with Hank Pym's suit. He can shrink and talk to ants. He got stuck in the Quantum Realm, which later helped the Avengers undo the Snap.",
   "hope-van-dyne":
-    "Hope Van Dyne is Hank Pym's daughter and the Wasp. She fights with wings, blasters, and size-shifting tech. She partners with Scott Lang in battle and in the Quantum Realm.",
+    "Hope van Dyne is Hank Pym's daughter and the Wasp. She fights with wings, blasters, and size-shifting tech. She partners with Scott Lang in battle and in the Quantum Realm.",
   "carol-danvers":
     "Carol Danvers was an Air Force pilot who gained cosmic powers from the Tesseract. She became Captain Marvel and left Earth to fight wars across space. She returned to help against Thanos and in The Marvels.",
   "nick-fury":
-    "Nick Fury is the spy who built S.H.I.E.L.D. and brought the Avengers together. He faked his death, fought Skrull rebels, and always plans ten steps ahead. He lost an eye and never lost his nerve.",
+    "Nick Fury is the spy who ran S.H.I.E.L.D. and brought the Avengers together. He faked his death, fought Skrull rebels, and always plans ten steps ahead. He lost an eye and never lost his nerve.",
   "pepper-potts":
     "Pepper Potts ran Stark Industries and became Tony Stark's partner in life and battle. She wore Rescue armor in Endgame. She carries on Tony's legacy after his death.",
   "war-machine":
-    "James Rhodes is Tony Stark's best friend and a military pilot. He wears heavy Iron Man-style armor as War Machine. He fought in every major Avengers battle and stood by Tony until the end.",
+    "James Rhodes is Tony Stark's best friend and a military pilot. He wears heavy Iron Man-style armor as War Machine. He joined the Avengers after Ultron and stood by Tony until the end.",
   ultron:
     "Ultron is an AI Tony Stark and Bruce Banner created that turned against humanity. He wanted to wipe out life and evolve through a robot army. The Avengers destroyed him, but his legacy shaped Vision and the Sokovia Accords.",
   killmonger:
-    "Erik Killmonger grew up in Oakland after his father died in Wakanda. He challenged T'Challa for the throne with a plan to arm oppressed people worldwide. He died asking to be buried at sea like his ancestors.",
+    "Erik Killmonger grew up in Oakland, where King T'Chaka of Wakanda killed his father. He challenged T'Challa for the throne with a plan to arm oppressed people worldwide. He died asking to be buried at sea like his ancestors.",
   vulture:
     "Adrian Toomes ran a salvage company until Tony Stark's clean-up contracts ruined him. He built a flying suit from alien tech scraps and became the Vulture. Peter Parker stopped him in Homecoming.",
   mysterio:
@@ -78,25 +78,25 @@ export const CHARACTER_STORIES: Record<string, string> = {
   wenwu:
     "Wenwu found the Ten Rings centuries ago and built a secret empire. He lost himself to grief after his wife died. He tried to bring her back and fought his children before finding peace.",
   namor:
-    "Namor is the king of Talokan, an underwater nation born from ancient magic. He attacked the surface world to protect his people. He made peace with Wakanda but remains a proud and dangerous ruler.",
+    "Namor is the king of Talokan, an underwater nation whose people were changed by a vibranium-rich plant. He attacked the surface world to protect his people. He made peace with Wakanda but remains a proud and dangerous ruler.",
   "america-chavez":
     "America Chavez can punch star-shaped holes between universes. She grew up alone after losing her mothers. Doctor Strange and Wong helped protect her from those who wanted her power.",
   gorr:
     "Gorr lost his daughter and his god, then picked up the Necrosword. He swore to kill every god in the universe. Thor and Jane Foster stopped him before he could wipe out all divine life.",
   kang:
-    "Kang the Conqueror is a time-traveling tyrant with countless variants across realities. He rules from the Quantum Realm and threatens all timelines. The Avengers first met him in Quantumania.",
+    "Kang the Conqueror is a time-traveling tyrant with countless variants across realities. Other versions of him trapped him in the Quantum Realm, where he built an empire. Ant-Man and the Wasp beat him in Quantumania.",
   "yelena-belova":
-    "Yelena Belova was trained in the Red Room like Natasha Romanoff. Natasha helped free her from mind control. She now works as a spy and hero, often clashing and bonding with her found family.",
+    "Yelena Belova was trained in the Red Room like Natasha Romanoff. Another Widow freed her from mind control, and she and Natasha brought down the Red Room. She is now part of the New Avengers.",
   "red-guardian":
-    "Alexei Shostakov is Russia's super-soldier hero, the Red Guardian. He was a father figure to Yelena and Natasha in the Red Room program. He is boastful, brave, and still hungry for glory.",
+    "Alexei Shostakov is Russia's super-soldier hero, the Red Guardian. He posed as the father of Yelena and Natasha on a spy mission in Ohio. He is boastful, brave, and still hungry for glory.",
   "kate-bishop":
-    "Kate Bishop is a rich teen who saw Clint Barton save people during the Battle of New York. She became a skilled archer and took up the Hawkeye name. Clint trained her during a dangerous Christmas in New York.",
+    "Kate Bishop grew up rich in New York and saw Clint Barton fight in the Battle of New York as a child. She became a skilled archer and took up the Hawkeye name. Clint trained her during a dangerous Christmas in New York.",
   "moon-knight":
     "Marc Spector is a mercenary who died and was brought back by the moon god Khonshu. He has multiple identities, including mild Steven Grant. He fights cults and inner demons in Egypt and beyond.",
   "kamala-khan":
     "Kamala Khan is a Jersey City teen and huge hero fan. A family bangle unlocked her cosmic powers. She became Ms. Marvel and later met Captain Marvel and Monica Rambeau in The Marvels.",
   "jennifer-walters":
-    "Jennifer Walters is Bruce Banner's cousin who became She-Hulk after a blood transfusion. She keeps her mind and job as a lawyer while going green. She balances court cases with superhero chaos.",
+    "Jennifer Walters is Bruce Banner's cousin who became She-Hulk when his blood got into her cuts after a car crash. She keeps her mind and job as a lawyer while going green. She balances court cases with superhero chaos.",
   deadpool:
     "Wade Wilson is a wisecracking mercenary with a healing factor. He breaks the fourth wall and fights anyone in his path. He teamed with Wolverine to fix a broken timeline in the multiverse.",
   wolverine:
@@ -106,13 +106,13 @@ export const CHARACTER_STORIES: Record<string, string> = {
   "monica-rambeau":
     "Monica Rambeau is Maria Rambeau's daughter and Carol Danvers' friend. She gained light-based powers in WandaVision. Her abilities tied her to Carol and Kamala in The Marvels.",
   echo:
-    "Maya Lopez is a deaf fighter who can copy any move she sees. Kingpin used her as a weapon until she learned he killed her father. She returned home to heal and reclaim her life.",
+    "Maya Lopez is a deaf Choctaw fighter with a prosthetic leg. Kingpin used her as a weapon until she learned he had ordered her father's death. She returned home to heal and reclaim her life.",
   kingpin:
-    "Wilson Fisk is a huge crime boss who rules New York's underworld. He acts calm in public but is brutal in private. He has fought Daredevil, Hawkeye, and Echo across the city.",
+    "Wilson Fisk is a huge crime boss who rules New York's underworld. He acts calm in public but is brutal in private. He has clashed with Daredevil, Kate Bishop, and Echo, and was elected mayor in Born Again.",
   "red-skull":
-    "Johann Schmidt took the super soldier serum and became the Red Skull. He led HYDRA in World War II and sought the Tesseract. He was sent to guard Vormir as a ghost after touching the Soul Stone.",
+    "Johann Schmidt took the super soldier serum and became the Red Skull. He led HYDRA in World War II and sought the Tesseract. Touching the Tesseract sent him to Vormir, where he guarded the Soul Stone.",
   hela:
-    "Hela is Odin's firstborn and the Goddess of Death. She was locked away until Ragnarok freed her. She destroyed Mjolnir, took Asgard, and was stopped only by Surtur's fire.",
+    "Hela is Odin's firstborn and the Goddess of Death. She was locked away until Odin's death freed her. She destroyed Mjolnir, took Asgard, and was stopped only by Surtur's fire.",
   valkyrie:
     "Brunnhilde was an Asgardian Valkyrie who survived Hela's massacre of her order. She hid on Sakaar until Thor pulled her back into the fight. She now rules New Asgard as king.",
   "jane-foster":
@@ -128,7 +128,7 @@ export const CHARACTER_STORIES: Record<string, string> = {
   sylvie:
     "Sylvie is a Loki variant who grew up running from the TVA. She killed He Who Remains and unleashed the multiverse. She remains a wild card with deep ties to Loki.",
   abomination:
-    "Emil Blonsky is a soldier who took gamma blood and became the Abomination. He fought the Hulk in New York. He later showed up as a fighter in Wong's underground matches.",
+    "Emil Blonsky is a soldier who took gamma blood and became the Abomination. He fought the Hulk in New York. He later fought Wong in an underground match in Macau and became Jennifer Walters' client.",
   ronan:
     "Ronan is a Kree fanatic who waged war on Xandar. He struck a deal with Thanos and used the Power Stone. The Guardians stopped him before he could destroy a whole planet.",
   malekith:
@@ -138,7 +138,7 @@ export const CHARACTER_STORIES: Record<string, string> = {
   odin:
     "Odin is the All-Father and king of Asgard. He hid Hela, banished Thor, and died in Norway. His power and mistakes shaped the fate of the Nine Realms.",
   "happy-hogan":
-    "Happy Hogan is Tony Stark's driver, bodyguard, and loyal friend. He helped raise Peter Parker after Tony's death. He runs security for Stark assets and backs up heroes when needed.",
+    "Happy Hogan is Tony Stark's driver, bodyguard, and loyal friend. He looked out for Peter Parker after Tony's death. He runs security for Stark assets and backs up heroes when needed.",
   "ned-leeds":
     "Ned Leeds is Peter Parker's best friend and the guy in the chair. He helps with tech and keeps Peter's secrets. He got caught up in multiverse magic during No Way Home.",
   mordo:
@@ -148,13 +148,13 @@ export const CHARACTER_STORIES: Record<string, string> = {
   ego:
     "Ego is a Celestial who is also a living planet. He planted seeds on worlds to remake the universe in his image. Peter Quill learned Ego killed his mother and helped destroy him.",
   "high-evolutionary":
-    "The High Evolutionary is a scientist who experiments on animals to create new species. He tortured Rocket and built a perfect society in space. The Guardians freed Rocket's friends and stopped him.",
+    "The High Evolutionary is a scientist who experiments on animals to create new species. He tortured Rocket and built a perfect society in space. He killed Rocket's first friends. The Guardians freed his captives and stopped him.",
   "dar-benn":
     "Dar-Benn is a Kree leader who stole resources from other worlds to save Hala. She clashed with Captain Marvel, Monica Rambeau, and Kamala Khan. Her plan threatened the whole team.",
   "cassandra-nova":
     "Cassandra Nova is Charles Xavier's evil twin from another reality. She is a powerful telepath who threatened the multiverse. Deadpool and Wolverine faced her in their crossover adventure.",
   "red-hulk":
-    "Thaddeus Ross became the Red Hulk with gamma power and burning heat. He clashed with heroes as both general and monster. He represents the danger of military pursuit of super soldiers.",
+    "Thaddeus Ross became the Red Hulk while he was US president, after taking pills laced with gamma radiation. He wrecked the White House before Sam Wilson calmed him down. He then gave up power and went to prison on the Raft.",
   talos:
     "Talos is a Skrull general who fled the Kree and hid on Earth. He worked with Nick Fury and protected his people. He died fighting the Skrull rebel Gravik.",
   gravik:
@@ -172,9 +172,9 @@ export const CHARACTER_STORIES: Record<string, string> = {
   druig:
     "Druig is an Eternal who can control minds and emotions. He led a hidden village in the Amazon. He chose humanity over Arishem when the Emergence arrived.",
   katy:
-    "Katy is Shang-Chi's best friend from San Francisco. She drives buses, shoots arrows, and follows him into danger. She brings humor and heart to his journey.",
+    "Katy is Shang-Chi's best friend from San Francisco. She parks cars with him, learns to shoot arrows, and follows him into danger. She brings humor and heart to his journey.",
   "sharon-carter":
-    "Sharon Carter is Peggy Carter's niece and a S.H.I.E.L.D. agent. She helped Steve Rogers in Winter Soldier. She later worked in the shadows and gave Steve's shield to the government.",
+    "Sharon Carter is Peggy Carter's niece and a S.H.I.E.L.D. agent. She helped Steve Rogers in The Winter Soldier and Civil War, then went on the run. She later ran crime in Madripoor as the Power Broker.",
   "he-who-remains":
     "He Who Remains built the TVA to stop his evil variants, including Kang. He offered Loki and Sylvie a choice at the end of time. Sylvie killed him and unleashed the multiverse.",
   "hank-pym":
@@ -186,7 +186,7 @@ export const CHARACTER_STORIES: Record<string, string> = {
   "elsa-bloodstone":
     "Elsa Bloodstone is a monster hunter from a famous family. She carries the Bloodstone gem and fights creatures of the night. She met Jack Russell at a deadly hunt at Bloodstone Manor.",
   "jack-slash":
-    "Jack Russell is a werewolf hunter drawn into a monster battle at Bloodstone Manor. He transforms under the full moon. He walks the line between beast and hero.",
+    "Jack Russell is a werewolf who poses as a monster hunter. He came to Bloodstone Manor to save his friend Ted, the creature being hunted. He walks the line between beast and hero.",
   "rio-vidal":
     "Rio Vidal is a witch tied to Agatha Harkness and the dark path. She joins Agatha's coven on the Witches' Road. Her past and powers hide deeper secrets.",
   teen: "Teen is a young witch in Agatha's coven with a sharp tongue and real power. He trains on the Witches' Road. His true identity ties into Agatha's larger plans.",

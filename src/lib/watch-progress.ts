@@ -5,7 +5,12 @@ export type WatchedMap = Record<string, true>;
 const EMPTY: WatchedMap = Object.freeze({}) as WatchedMap;
 
 function canUseStorage() {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+  // Reading window.localStorage itself throws when the browser blocks site data.
+  try {
+    return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+  } catch {
+    return false;
+  }
 }
 
 function parseWatched(raw: string | null): WatchedMap {

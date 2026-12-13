@@ -1,15 +1,28 @@
-/** Avengers: Doomsday release. India and Australia open a day before the rest of the world. */
-const WORLDWIDE = { year: 2026, month: 12, day: 18 };
-const EARLY = { year: 2026, month: 12, day: 17 };
-
-function opensEarly(timeZone: string): boolean {
-  return timeZone === "Asia/Kolkata" || timeZone === "Asia/Calcutta" || timeZone.startsWith("Australia/");
-}
+/**
+ * Avengers: Doomsday opens on different days. Countries are told apart by browser time zone.
+ * Anywhere not listed gets the US date, 18 December 2026.
+ */
+const OPENING_DAY: Record<string, number> = {
+  "Europe/London": 16,
+  "Europe/Belfast": 16,
+  "Europe/Paris": 16,
+  "Europe/Berlin": 16,
+  "Europe/Busingen": 16,
+  "Europe/Rome": 16,
+  "Asia/Shanghai": 16,
+  "Asia/Urumqi": 16,
+  "Asia/Seoul": 16,
+  "Asia/Dubai": 16,
+  "Asia/Kolkata": 17,
+  "Asia/Calcutta": 17,
+  "Pacific/Auckland": 17,
+};
 
 /** Midnight, visitor's local time, on their release day. Browser only. */
 export function getDoomsdayRelease(): Date {
-  const d = opensEarly(Intl.DateTimeFormat().resolvedOptions().timeZone ?? "") ? EARLY : WORLDWIDE;
-  return new Date(d.year, d.month - 1, d.day);
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+  const day = zone.startsWith("Australia/") ? 17 : (OPENING_DAY[zone] ?? 18);
+  return new Date(2026, 11, day);
 }
 
 export interface TimeLeft {
