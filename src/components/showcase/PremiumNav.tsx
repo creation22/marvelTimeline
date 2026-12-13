@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { copyText } from "@/lib/clipboard";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
-/** Loaded on first open (or on hover/focus of a Support button) — keeps qrcode.react out of the initial bundle */
+/** Loaded on first open (or on hover/focus of a Support button) — keeps it out of the initial bundle */
 const loadSupportPopup = () => import("./SupportPopup");
 const SupportPopup = dynamic(() => loadSupportPopup().then((m) => m.SupportPopup), {
   ssr: false,
