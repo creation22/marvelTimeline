@@ -2,6 +2,7 @@ import { characterHero } from "@/lib/images";
 import type { CardResult } from "./QuizCard";
 import { lettering } from "./lettering";
 import { TRAIT_LOOKS } from "./traits";
+import type { PictureType } from "./useCardPicture";
 
 /* The same card as QuizCard, drawn on a canvas. Keep the numbers here in step with quiz-card.module.css. */
 
@@ -144,10 +145,10 @@ function drawArt(ctx: Ctx, img: HTMLImageElement, focus: string, x: number, y: n
 }
 
 /**
- * Draws the finished card as a JPEG.
+ * Draws the finished card.
  * `icons` are the <svg> elements of the four traits on the card, in the same order.
  */
-export async function drawCardImage({ character, match, levels, number, total }: CardResult, owner: string, icons: SVGElement[]) {
+export async function drawCardImage({ character, match, levels, number, total }: CardResult, owner: string, icons: SVGElement[], type: PictureType) {
   const hero = character.color;
   const stats = levels.slice(0, 4);
 
@@ -288,6 +289,6 @@ export async function drawCardImage({ character, match, levels, number, total }:
   ctx.fillText("match", badgeLeft + badgeWidth / 2, baseline(ctx, badgeTop + u(1.8 + 6.6 * 0.9 + 0.6), u(3.1) * 0.9));
 
   return new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("No picture"))), "image/jpeg", 0.93)
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("No picture"))), type, 0.93)
   );
 }

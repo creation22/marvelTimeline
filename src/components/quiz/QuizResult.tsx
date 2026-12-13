@@ -1,11 +1,13 @@
-import type { RefObject } from "react";
+import { useState, type RefObject } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { QuizCharacter } from "@/data/quiz-characters";
 import { characterThumb } from "@/lib/images";
 import { DownloadCard } from "./DownloadCard";
 import type { CardResult } from "./QuizCard";
+import { canShareFiles, isTouch } from "./share-support";
 import { ShareResult } from "./ShareResult";
+import { useCardPicture, type PictureType } from "./useCardPicture";
 
 export function QuizResult({
   result,
@@ -25,6 +27,9 @@ export function QuizResult({
 }) {
   const { character } = result;
   const { slug, name, realName, why } = character;
+  // Phones share the file, computers paste from the clipboard
+  const [ahead] = useState<PictureType>(() => (isTouch() && canShareFiles() ? "image/jpeg" : "image/png"));
+  const { getPicture, icons } = useCardPicture(result, owner.trim(), ahead);
   const textLink = "inline-flex min-h-11 items-center underline underline-offset-4";
 
   return (
@@ -75,9 +80,9 @@ export function QuizResult({
         className="mt-2 min-h-12 w-full max-w-sm border-2 border-[var(--pt-ink)] bg-white px-3.5 text-base"
       />
 
-      <DownloadCard result={result} owner={owner.trim()} />
-
-      <ShareResult character={character} />
+      <DownloadCard slug={slug} getPicture={getPicture} />
+      <ShareResult character={character} getPicture={getPicture} />
+      {icons}
 
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] font-bold">
         <Link href={`/characters/${slug}`} className={textLink}>

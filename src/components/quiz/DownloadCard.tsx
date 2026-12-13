@@ -1,27 +1,22 @@
 "use client";
 
 import { Download } from "lucide-react";
-import { useRef, useState } from "react";
-import type { CardResult } from "./QuizCard";
-import { TRAIT_LOOKS } from "./traits";
+import { useState } from "react";
+import type { GetPicture } from "./useCardPicture";
 
-/** Makes the picture in the browser, so the name on the card never leaves the device. */
-export function DownloadCard({ result, owner }: { result: CardResult; owner: string }) {
-  const iconsRef = useRef<HTMLSpanElement>(null);
+export function DownloadCard({ slug, getPicture }: { slug: string; getPicture: GetPicture }) {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
 
   async function download() {
-    if (busy || !iconsRef.current) return;
+    if (busy) return;
     setBusy(true);
     setStatus("");
     try {
-      const { drawCardImage } = await import("./card-image");
-      const blob = await drawCardImage(result, owner, [...iconsRef.current.querySelectorAll("svg")]);
-      const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(await getPicture("image/jpeg"));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${result.character.slug}-card.jpg`;
+      link.download = `${slug}-card.jpg`;
       document.body.append(link);
       link.click();
       link.remove();
@@ -49,13 +44,6 @@ export function DownloadCard({ result, owner }: { result: CardResult; owner: str
       <p role="status" className="mt-2 min-h-5 text-[12px] text-[var(--pt-muted)]">
         {status}
       </p>
-      {/* The picture is drawn with these */}
-      <span ref={iconsRef} hidden>
-        {result.levels.slice(0, 4).map(({ trait }) => {
-          const { Icon } = TRAIT_LOOKS[trait];
-          return <Icon key={trait} strokeWidth={2.5} />;
-        })}
-      </span>
     </div>
   );
 }
