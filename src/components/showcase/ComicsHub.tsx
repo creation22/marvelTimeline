@@ -191,6 +191,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
     <div className="premium-timeline relative overflow-x-hidden">
       <TopBanner />
       <PremiumNav />
+      <SponsorSection placement="comics" className="mx-auto max-w-6xl px-3 pt-5 sm:px-4 md:px-6" />
 
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-6 overflow-hidden sm:mb-8">
@@ -278,8 +279,6 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             </p>
           )}
         </div>
-
-        <SponsorSection placement="comics" className="mt-8 sm:mt-10" />
 
         <footer className="pt-hard mt-8 p-5 text-center sm:mt-10 sm:p-6 md:p-8">
           <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">

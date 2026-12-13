@@ -5,10 +5,10 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import type { CharacterCatalogItem } from "@/types";
 import type { CatalogItem } from "@/data/catalog";
+import { SponsorSection } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { SafeNeoImage } from "./SafeNeoImage";
-import { SponsorSection } from "./SponsorSection";
 import { characterHeroOrFallback, moviePosterOrFallback } from "@/lib/images";
 import { getWatchLinks } from "@/lib/watch";
 import { cn } from "@/lib/utils";
@@ -282,6 +282,7 @@ export function CharacterShowcase({
     <div className="premium-timeline relative">
       <TopBanner />
       <PremiumNav />
+      <SponsorSection placement="characters" className="mx-auto max-w-6xl px-3 pt-5 sm:px-4 md:px-6" />
 
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-8 overflow-hidden">
@@ -342,8 +343,6 @@ export function CharacterShowcase({
             />
           </AnimatePresence>
         </div>
-
-        <SponsorSection placement="characters" className="mb-10" />
 
         <div className="mb-3 flex items-end justify-between gap-3 border-b-2 border-[var(--pt-ink)] pb-3">
           <h3 className="font-display text-lg font-bold tracking-tight md:text-xl">Full roster</h3>

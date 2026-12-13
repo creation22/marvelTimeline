@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, memo, useMemo, useRef, useSyncExternalStore } from "react";
+import { memo, useMemo, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
@@ -40,9 +40,6 @@ const PHASE_ACCENT: Record<number, string> = {
   5: "#c8ff00",
   6: "#1a1a1a",
 };
-
-/** Sponsors sit inside the list after this many titles, where readers are already scrolling */
-const SPONSORS_AFTER = 6;
 
 /** slug → display name, built on the server so the client bundle skips the character catalog */
 export type CharacterNames = Record<string, string>;
@@ -399,6 +396,11 @@ export function AnimatedTimelineShowcase({
       <CharacterPathRail characterSlugs={pathChars} names={characterNames} progress={smooth} />
       <ProgressHud progress={smooth} count={items.length} watchedCount={watchedCount} />
 
+      {/* Same side padding as the title list, which leaves room for the character rail */}
+      <SponsorSection
+        placement="timeline"
+        className="mx-auto max-w-6xl px-3 pt-5 sm:px-4 sm:pr-20 md:px-6 md:pr-28 lg:pr-32"
+      />
       <Hero count={items.length} />
 
       <div className="mx-auto max-w-6xl px-3 pb-28 sm:px-4 sm:pb-28 sm:pr-20 md:px-6 md:pb-32 md:pr-28 lg:pr-32">
@@ -415,18 +417,14 @@ export function AnimatedTimelineShowcase({
             aria-hidden
           />
           {items.map((item, i) => (
-            <Fragment key={item.slug}>
-              <TimelineRow
-                item={item}
-                index={i}
-                total={items.length}
-                watched={Boolean(watched[item.slug])}
-                names={characterNames}
-              />
-              {i + 1 === SPONSORS_AFTER && (
-                <SponsorSection placement="timeline" className="py-4 pl-9 sm:py-5 sm:pl-11 md:pl-12" />
-              )}
-            </Fragment>
+            <TimelineRow
+              key={item.slug}
+              item={item}
+              index={i}
+              total={items.length}
+              watched={Boolean(watched[item.slug])}
+              names={characterNames}
+            />
           ))}
         </div>
 

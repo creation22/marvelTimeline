@@ -83,11 +83,12 @@ export function SponsorSection({
   const slots = SPONSOR_SLOTS[placement];
   if (slots.length === 0) return null;
   const firstOpen = slots.indexOf(null);
+  const onPhones = slots.filter(Boolean).length + (firstOpen === -1 ? 0 : 1);
   const headingId = `sponsors-${placement}`;
 
   return (
     <section aria-labelledby={headingId} className={className}>
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className="mb-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h2 id={headingId} className="font-display text-lg font-bold tracking-tight md:text-xl">
           Sponsors
         </h2>
@@ -95,10 +96,18 @@ export function SponsorSection({
           Paid placements that keep this site free
         </p>
       </div>
-      <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
+      {/* Phones: one swipeable row, so booked slots never push the page down. Padding leaves room for the card shadow. */}
+      <ul className="flex snap-x gap-3 overflow-x-auto pb-1.5 pr-1.5 md:grid md:grid-cols-3 md:overflow-visible md:p-0">
         {slots.map((sponsor, i) => (
-          // Phones stack the cards, so only the first open slot shows there. Booked slots always show.
-          <li key={i} className={cn(!sponsor && i !== firstOpen && "hidden md:block")}>
+          // Phones show only the first open slot. Booked slots always show. A lone card fills the row.
+          <li
+            key={i}
+            className={cn(
+              "min-w-0 shrink-0 snap-start md:w-auto",
+              onPhones > 1 ? "w-[84%]" : "w-full",
+              !sponsor && i !== firstOpen && "hidden md:block"
+            )}
+          >
             {sponsor ? (
               <SponsorCard sponsor={sponsor} placement={placement} />
             ) : (
