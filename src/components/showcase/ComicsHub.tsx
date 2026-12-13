@@ -253,12 +253,9 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             <span className="sm:hidden">Marvel Unlimited ↗</span>
             <span className="hidden sm:inline">Open Marvel Unlimited ↗</span>
           </a>
-          {/* A filtered shop can be empty, so only offer the jump when it is there */}
-          {!searching && (
-            <a href="#shop" className="pt-watch-secondary w-full justify-center sm:w-auto">
-              Shop Marvel ↓
-            </a>
-          )}
+          <a href="#shop" className="pt-watch-secondary w-full justify-center sm:w-auto">
+            Shop Marvel ↓
+          </a>
         </div>
 
         <div className="mb-5 border-2 border-[var(--pt-ink)] bg-[var(--pt-lime)]/40 px-3 py-2.5 text-[11px] leading-relaxed text-[var(--pt-ink)] shadow-[3px_3px_0_var(--pt-ink)] sm:mb-6 sm:px-4 sm:py-3 sm:text-[12px]">
@@ -292,7 +289,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
           ))}
           {filtered.length === 0 && (
             <p className="pt-hard p-5 text-center text-sm text-[var(--pt-muted)] sm:p-6">
-              No comics match your search.
+              No comics in our reading orders match. Try the shop below.
             </p>
           )}
         </div>

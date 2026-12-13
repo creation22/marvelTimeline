@@ -2,19 +2,38 @@
 
 import { useState } from "react";
 import {
+  Archive,
+  Backpack,
+  Bike,
   Blocks,
   BookOpen,
+  Bug,
   Clapperboard,
+  Dices,
+  Dna,
   Gamepad2,
+  Gem,
   Lamp,
   Library,
+  Moon,
+  Package,
+  PartyPopper,
+  PersonStanding,
+  Rocket,
   Shield,
   Shirt,
   Skull,
-  Star,
+  Smile,
   type LucideIcon,
 } from "lucide-react";
-import { SHOP_CATEGORIES, SHOP_PRODUCT_COUNT, type ShopCategoryId } from "@/data/shop-products";
+import { SHOP_HEROES } from "@/data/shop-heroes";
+import {
+  SHOP_CATEGORIES,
+  SHOP_PRODUCT_COUNT,
+  type ShopCategory,
+  type ShopCategoryId,
+  type ShopProduct,
+} from "@/data/shop-products";
 import {
   AMAZON_DISCLOSURE,
   AMAZON_STORE_IDS,
@@ -26,27 +45,70 @@ import {
   useAmazonStore,
 } from "@/lib/amazon";
 import { cn } from "@/lib/utils";
+import { ShopByHero } from "./ShopByHero";
 
 /** Our own icons: Amazon's photos may only be shown through its API */
 const CATEGORY_ICON: Record<ShopCategoryId, LucideIcon> = {
   doomsday: Skull,
-  "graphic-novels": BookOpen,
+  avengers: Shield,
+  "spider-man": Bug,
+  "x-men": Dna,
+  cosmic: Rocket,
+  street: Moon,
   omnibus: Library,
+  young: Smile,
   lego: Blocks,
-  figures: Shield,
+  legends: PersonStanding,
+  funko: Package,
+  props: Gem,
+  tabletop: Dices,
+  "video-games": Gamepad2,
   movies: Clapperboard,
-  games: Gamepad2,
-  books: Star,
+  books: BookOpen,
   clothing: Shirt,
+  accessories: Backpack,
   home: Lamp,
+  collecting: Archive,
+  kids: Bike,
+  costumes: PartyPopper,
 };
 
-const ALL_PRODUCTS = SHOP_CATEGORIES.flatMap((c) =>
-  c.products.map((product) => ({ product, category: c }))
-);
+interface ShopItem {
+  product: ShopProduct;
+  category: ShopCategory;
+  /** Everything the page's search box can match */
+  text: string;
+}
 
-/** "All" starts with this many, so the section doesn't bury the footer */
+/** "Spider-Man", "spiderman" and "spider man" should all find the same things */
+const simplify = (text: string) => text.toLowerCase().replace(/[^a-z0-9 ]/g, "");
+
+/** One product from each category in turn, so "All" opens with a mix */
+const ALL_PRODUCTS: ShopItem[] = Array.from(
+  { length: Math.max(...SHOP_CATEGORIES.map((c) => c.products.length)) },
+  (_, i) =>
+    SHOP_CATEGORIES.filter((c) => i < c.products.length).map((category) => {
+      const product = category.products[i];
+      return {
+        product,
+        category,
+        text: simplify(`${product.title} ${product.note} ${product.query} ${category.name}`),
+      };
+    })
+).flat();
+
 const FIRST_SHOWN = 12;
+const SHOW_MORE = 48;
+
+/** The hero a search is about: "iron", "iron man" and "iron man mug" are Iron Man */
+function heroInSearch(words: string[]): string | undefined {
+  const typed = words.join("");
+  if (typed.length < 3) return undefined;
+  return SHOP_HEROES.find(({ name }) => {
+    const hero = simplify(name).replace(/ /g, "");
+    return hero.startsWith(typed) || typed.includes(hero);
+  })?.name;
+}
 
 const CHIP =
   "shrink-0 whitespace-nowrap border-2 border-[var(--pt-ink)] px-3 py-2 text-[11px] font-bold transition-colors";
@@ -60,19 +122,26 @@ const chipColor = (on: boolean) =>
 export function MarvelShop({ query }: { query: string }) {
   const store = useAmazonStore();
   const [category, setCategory] = useState<ShopCategoryId | "all">("all");
-  const [showAll, setShowAll] = useState(false);
 
   // The page's search box covers the whole shop, whichever category is open
-  const searching = query.length > 0;
-  const matches = ALL_PRODUCTS.filter(({ product, category: c }) =>
+  const words = simplify(query).split(" ").filter(Boolean);
+  const searching = words.length > 0;
+  const matches = ALL_PRODUCTS.filter((item) =>
     searching
-      ? `${product.title} ${product.note} ${product.query} ${c.name}`.toLowerCase().includes(query)
-      : category === "all" || c.id === category
+      ? words.every((word) => item.text.includes(word))
+      : category === "all" || item.category.id === category
   );
-  const collapsed = !searching && category === "all" && !showAll;
-  const shown = collapsed ? matches.slice(0, FIRST_SHOWN) : matches;
+  const foundHero = searching ? heroInSearch(words) : undefined;
 
-  if (searching && matches.length === 0) return null;
+  // "Show more" belongs to one list: a new category or search starts short again
+  const list = searching ? `search ${words.join(" ")}` : category;
+  const [more, setMore] = useState({ list, extra: 0 });
+  const extra = more.list === list ? more.extra : 0;
+  const shown = matches.slice(0, FIRST_SHOWN + extra);
+  const left = matches.length - shown.length;
+
+  // Whatever is not on our list is one Amazon search away
+  const amazonQuery = /marvel/i.test(query) ? query : `Marvel ${query}`;
 
   return (
     <section id="shop" aria-labelledby="shop-title" className="mt-10 scroll-mt-24 sm:mt-14">
@@ -110,6 +179,8 @@ export function MarvelShop({ query }: { query: string }) {
         <p className="mt-2 text-[12px] font-semibold text-[var(--pt-ink)]">{AMAZON_DISCLOSURE}</p>
       )}
 
+      {(!searching || foundHero) && <ShopByHero found={foundHero} />}
+
       {!searching && (
         <div
           role="group"
@@ -142,7 +213,7 @@ export function MarvelShop({ query }: { query: string }) {
         {shown.map(({ product, category: c }) => {
           const Icon = CATEGORY_ICON[c.id];
           return (
-            <li key={`${c.id}-${product.title}`}>
+            <li key={product.query}>
               <a
                 href={amazonSearchUrl(store, product.query)}
                 target="_blank"
@@ -173,15 +244,30 @@ export function MarvelShop({ query }: { query: string }) {
         })}
       </ul>
 
-      {collapsed && matches.length > FIRST_SHOWN && (
-        <button
-          type="button"
-          onClick={() => setShowAll(true)}
-          className="pt-watch-primary mt-5 cursor-pointer"
-        >
-          Show all {matches.length} products
-        </button>
-      )}
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {left > 0 && (
+          <button
+            type="button"
+            onClick={() => setMore({ list, extra: extra + SHOW_MORE })}
+            className="pt-watch-primary cursor-pointer"
+          >
+            Show {Math.min(left, SHOW_MORE)} more of {matches.length}
+          </button>
+        )}
+        {searching && (
+          <a
+            href={amazonSearchUrl(store, amazonQuery)}
+            target="_blank"
+            rel={amazonRel(store)}
+            className="pt-watch-secondary max-w-full"
+          >
+            <span className="truncate">Search Amazon for “{amazonQuery}”</span>
+            <span className="ml-1.5" aria-hidden>
+              ↗
+            </span>
+          </a>
+        )}
+      </div>
     </section>
   );
 }
