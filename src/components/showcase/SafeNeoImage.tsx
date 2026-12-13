@@ -34,6 +34,8 @@ export function SafeNeoImage({
   const [current, setCurrent] = useState(src);
   const [failed, setFailed] = useState(false);
   const allowFallback = Boolean(fallback) && !isCharacterPortraitSrc(src);
+  // Remote fallbacks load straight from TMDB; next.config only optimizes local images.
+  const unoptimized = current.startsWith("https://");
 
   if (failed) {
     return (
@@ -58,6 +60,7 @@ export function SafeNeoImage({
         sizes={sizes}
         className={className}
         priority={priority}
+        unoptimized={unoptimized}
         onError={() => {
           if (allowFallback && fallback && current !== fallback) setCurrent(fallback);
           else setFailed(true);
@@ -75,6 +78,7 @@ export function SafeNeoImage({
       sizes={sizes}
       className={className}
       priority={priority}
+      unoptimized={unoptimized}
       onError={() => {
         if (allowFallback && fallback && current !== fallback) setCurrent(fallback);
         else setFailed(true);
