@@ -111,11 +111,11 @@ export function DoomNext() {
 
         <div className="border-t-2 border-[var(--doom-line)] pt-6 lg:pt-8">
           <p className="max-w-xl text-sm leading-relaxed">
-            Got more time? Our watch guide has the full Disney+ list in order. The planner turns your picks into a daily schedule.
+            Got more time? Our watch guides put the films and shows in order. The planner turns your picks into a daily schedule.
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <Link href="/doomsday" className={`${ctaBase} bg-[var(--doom-green)] text-[var(--doom-bg)] hover:bg-[var(--doom-ink)]`}>
-              See the full watch guide
+            <Link href="/guides" className={`${ctaBase} bg-[var(--doom-green)] text-[var(--doom-bg)] hover:bg-[var(--doom-ink)]`}>
+              See the watch guides
             </Link>
             <Link href="/planner" className={`${ctaBase} text-[var(--doom-ink)] hover:bg-[var(--doom-panel)]`}>
               Plan it day by day
@@ -127,8 +127,8 @@ export function DoomNext() {
       <div className="mt-16 sm:mt-24 lg:grid lg:grid-cols-[4fr_8fr] lg:gap-12">
         <h3 className="font-display text-2xl font-bold leading-tight sm:text-3xl">Quick answers</h3>
         <div className="mt-5 lg:mt-0">
-          {DOOM_FAQ.map(({ q, a, source }) => (
-            <div key={q} className="border-t-2 border-[var(--doom-line)] py-5">
+          {DOOM_FAQ.map(({ id, q, a, source }) => (
+            <div key={q} id={id} className="scroll-mt-24 border-t-2 border-[var(--doom-line)] py-5">
               <h4 className="font-display text-lg font-bold leading-snug sm:text-xl">{q}</h4>
               <p className="mt-2 text-sm leading-relaxed">{a}</p>
               <div className="mt-1">

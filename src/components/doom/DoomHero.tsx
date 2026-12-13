@@ -45,7 +45,7 @@ export function DoomHero() {
             <p className="mt-1 max-w-3xl lg:mt-0 text-sm leading-relaxed">
               In US cinemas 18 December 2026, earlier in some countries.{" "}
               <Link
-                href="/doomsday"
+                href="#release-dates"
                 className="inline-flex min-h-9 items-center font-bold underline decoration-2 underline-offset-4 hover:no-underline"
               >
                 See all release dates

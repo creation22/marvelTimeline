@@ -91,7 +91,7 @@ export default async function TitlePage({ params }: Props) {
                 <WatchedButton slug={slug} title={title} className={ACTION} />
               </>
             ) : (
-              <Link href="/doomsday" className={`pt-watch-primary ${ACTION}`}>
+              <Link href="/doctor-doom" className={`pt-watch-primary ${ACTION}`}>
                 Countdown and what to watch first
               </Link>
             )}

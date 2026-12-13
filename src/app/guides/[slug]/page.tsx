@@ -95,7 +95,7 @@ export default async function GuidePage({ params }: Props) {
       {guide.doomsdayNote && (
         <p className="pt-hard mb-8 p-3 text-[13px] leading-relaxed sm:mb-10 sm:p-4 sm:text-sm">
           {guide.doomsdayNote}{" "}
-          <Link href="/doomsday" className="inline-block py-2 font-bold underline underline-offset-4">
+          <Link href="/doctor-doom#next" className="inline-block py-2 font-bold underline underline-offset-4">
             See what to watch before Doomsday
           </Link>
         </p>
