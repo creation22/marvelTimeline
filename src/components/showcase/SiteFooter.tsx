@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import {
+  COIN_ADDRESS,
+  COIN_NAME,
+  COIN_TICKER,
+  COIN_URL,
   CONTACT_EMAIL,
   CONTACT_X_HANDLE,
   CONTACT_X_URL,
@@ -90,6 +94,40 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
+        </div>
+      </div>
+
+      <div className="border-t-2 border-[var(--pt-ink)]">
+        <div className="mx-auto grid max-w-6xl gap-4 px-3 py-6 sm:px-4 md:grid-cols-[1.2fr_1fr_1fr] md:gap-8 md:px-6">
+          <div>
+            <h2 className="font-display text-base font-bold tracking-tight">
+              {COIN_NAME} coin ({COIN_TICKER})
+            </h2>
+            <a
+              href={COIN_URL}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="mt-2 inline-block text-[13px] font-semibold text-[var(--pt-blue)] underline underline-offset-2 hover:text-[var(--pt-red)]"
+            >
+              See {COIN_TICKER} on pump.fun
+            </a>
+          </div>
+          <div className="min-w-0 max-w-xl text-[12px] md:col-span-2 leading-relaxed text-[var(--pt-muted)] sm:text-[13px]">
+            <p>
+              A meme coin we made for fun. When people trade it, pump.fun pays us a small creator fee.
+              We&apos;ll use that to help keep this site running.
+            </p>
+            <p className="mt-2">
+              It is not an investment and may be worth nothing, so never spend money you need. For
+              over 18s only. Not linked to Marvel or Disney. The whole site stays free without it.
+            </p>
+            <p className="mt-2">
+              Token address:{" "}
+              <code className="select-all break-all font-mono text-[12px] text-[var(--pt-ink)]">
+                {COIN_ADDRESS}
+              </code>
+            </p>
+          </div>
         </div>
       </div>
 
