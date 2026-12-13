@@ -3,8 +3,11 @@
  *
  * Sell a slot:   replace a `null` with the sponsor's details.
  * Free a slot:   put `null` back. It shows as open, with a contact link.
- * Add a slot:    add another `null` to the list (the grid is 3 wide on desktop).
- * Hide a page's section: leave its list empty.
+ * Hide a page's sponsors: leave its list empty.
+ *
+ * Wide screens (1280px and up) show the slots in a sidebar that stays in view
+ * while scrolling. Keep to 3 per page: a 4th falls off the bottom of short
+ * laptop screens. Narrower screens show them as a row above the number boxes.
  *
  * Example:
  *   {
@@ -26,7 +29,7 @@ export interface Sponsor {
   url: string;
   /** Square image, at least 112 x 112. Without one, the first letter of the name is shown. */
   logo?: string;
-  /** Button text. Defaults to "Visit site". */
+  /** Button text, up to about 12 characters. Defaults to "Visit site". */
   cta?: string;
 }
 
