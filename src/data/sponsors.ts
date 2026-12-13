@@ -27,7 +27,7 @@ export interface Sponsor {
   tagline: string;
   /** Full https:// address. Tracking tags are added automatically. */
   url: string;
-  /** Square image, at least 204 x 204. Without one, the first letter of the name is shown. */
+  /** Square image, at least 264 x 264. Without one, the first letter of the name is shown. */
   logo?: string;
 }
 

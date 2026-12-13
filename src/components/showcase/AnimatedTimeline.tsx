@@ -340,7 +340,7 @@ function ProgressHud({
       className={cn(
         "fixed bottom-3 left-3 z-40 flex items-center gap-2 sm:bottom-4 sm:left-4 md:left-6",
         // Beside the sponsor sidebar, not on top of it
-        SPONSOR_SLOTS.timeline.length > 0 && "xl:left-33"
+        SPONSOR_SLOTS.timeline.length > 0 && "xl:left-37"
       )}
     >
       <div className="border-2 border-[var(--pt-ink)] bg-white px-2.5 py-1.5 shadow-[3px_3px_0_var(--pt-ink)] sm:px-3">
@@ -439,7 +439,7 @@ export function AnimatedTimelineShowcase({
         className={cn(
           "mx-auto max-w-6xl px-3 pb-28 sm:px-4 sm:pb-28 sm:pr-20 md:px-6 md:pb-32 md:pr-28 lg:pr-32",
           // The sponsor sidebar moves the list right, so keep it clear of the character rail's labels
-          SPONSOR_SLOTS.timeline.length > 0 && "xl:pr-55 2xl:pr-32"
+          SPONSOR_SLOTS.timeline.length > 0 && "xl:pr-57 2xl:pr-32"
         )}
       >
         <SponsorRow placement="timeline" className="mb-6 sm:mb-8" />
