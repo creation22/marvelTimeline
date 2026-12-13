@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { QUIZ_HEROES, QUIZ_QUESTIONS } from "@/data/quiz";
-import { getMainHero, getQuizResult, getQuizScores } from "@/lib/quiz";
+import { QUIZ_QUESTIONS } from "@/data/quiz";
+import type { QuizCharacter } from "@/data/quiz-characters";
+import { getMainTrait, getTraitLevels, rankCharacters } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
-import { heroColor, QuizCard } from "./QuizCard";
+import { QuizCard, type CardResult } from "./QuizCard";
 import { QuizResult } from "./QuizResult";
 import styles from "./quiz-card.module.css";
+import { TRAIT_LOOKS } from "./traits";
 
 const TOTAL = QUIZ_QUESTIONS.length;
 
-export function Quiz() {
+export function Quiz({ characters }: { characters: QuizCharacter[] }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [owner, setOwner] = useState("");
@@ -47,20 +49,30 @@ export function Quiz() {
     goTo(0);
   }
 
-  const finished = step === TOTAL;
-  const resultSlug = finished ? getQuizResult(QUIZ_QUESTIONS, answers) : null;
-  const result = QUIZ_HEROES.find((h) => h.slug === resultSlug);
-  const scores = resultSlug ? getQuizScores(QUIZ_QUESTIONS, answers, resultSlug) : [];
-  const picked = answers.map((answer, i) => getMainHero(QUIZ_QUESTIONS[i].answers[answer]));
+  const stamps = answers.map((answer, i) => getMainTrait(QUIZ_QUESTIONS[i].answers[answer]));
+  const [best, ...others] = step === TOTAL ? rankCharacters(characters, answers) : [];
+  const result: CardResult | undefined = best && {
+    ...best,
+    levels: getTraitLevels(answers),
+    number: characters.indexOf(best.character) + 1,
+    total: characters.length,
+  };
   const current = QUIZ_QUESTIONS[step];
 
   return (
     <div
       ref={panelRef}
-      className="grid scroll-mt-20 items-start gap-8 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:gap-14"
+      className="grid scroll-mt-20 items-start gap-8 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14"
     >
       {result ? (
-        <QuizResult hero={result} headingRef={headingRef} owner={owner} onOwnerChange={setOwner} onRestart={restart} />
+        <QuizResult
+          character={result.character}
+          others={others.slice(0, 3)}
+          headingRef={headingRef}
+          owner={owner}
+          onOwnerChange={setOwner}
+          onRestart={restart}
+        />
       ) : (
         <div>
           <div className="flex items-center gap-3">
@@ -72,7 +84,7 @@ export function Quiz() {
                 <span
                   key={q.question}
                   className={cn("h-3.5 flex-1 border-2 border-[var(--pt-ink)] bg-white", i === step && "bg-[var(--pt-ink)]")}
-                  style={i !== step && picked[i] ? { background: heroColor(picked[i]) } : undefined}
+                  style={i !== step && stamps[i] ? { background: TRAIT_LOOKS[stamps[i]].color } : undefined}
                 />
               ))}
             </div>
@@ -122,7 +134,7 @@ export function Quiz() {
 
       {/* On a phone the card only appears for the reveal, above the text. */}
       <div className={cn("pr-2", result ? "max-md:order-first" : "hidden md:block")}>
-        <QuizCard picked={picked} hero={result} scores={scores} owner={owner.trim()} />
+        <QuizCard stamps={stamps} result={result} owner={owner.trim()} />
       </div>
     </div>
   );

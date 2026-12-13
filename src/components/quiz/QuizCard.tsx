@@ -2,92 +2,116 @@
 
 import Image from "next/image";
 import { useState, type CSSProperties, type PointerEvent } from "react";
-import { QUIZ_HEROES, QUIZ_QUESTIONS, type HeroSlug, type QuizHero } from "@/data/quiz";
+import { QUIZ_QUESTIONS, type Trait } from "@/data/quiz";
+import type { QuizCharacter } from "@/data/quiz-characters";
 import { characterHero } from "@/lib/images";
-import type { QuizScore } from "@/lib/quiz";
+import type { TraitLevel } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
 import styles from "./quiz-card.module.css";
+import { TRAIT_LOOKS } from "./traits";
 
-/** Most points one hero can get: four answers worth 2 and four worth 1 */
-const MAX_POINTS = 12;
+const LEVELS = Array.from({ length: 10 }, (_, i) => i + 1);
 
-const heroBySlug = new Map(QUIZ_HEROES.map((h) => [h.slug, h]));
-export const heroColor = (slug: HeroSlug) => heroBySlug.get(slug)?.color;
+export interface CardResult {
+  character: QuizCharacter;
+  /** 0 to 100 */
+  match: number;
+  levels: TraitLevel[];
+  /** Place in the full set, starting at 1 */
+  number: number;
+  total: number;
+}
 
 /** Two words, or the halves of Spider-Man, go on two lines. The longest one sets the size. */
 function lettering(title: string) {
   const words = title.replace("-", "- ").split(" ");
   const longest = Math.max(...words.map((w) => w.length));
-  return { words, size: `${Math.min(words.length > 1 ? 20 : 27, 142 / longest)}cqw` };
+  return { words, size: `${Math.min(words.length > 1 ? 18.5 : 25, 130 / longest)}cqw` };
 }
 
-function Front({ hero, scores, owner, onReady }: { hero: QuizHero; scores: QuizScore[]; owner: string; onReady: () => void }) {
-  const { words, size } = lettering(hero.heroName ?? hero.name);
+function Front({ result, owner, onReady }: { result: CardResult; owner: string; onReady: () => void }) {
+  const { character, match, levels, number, total } = result;
+  const { words, size } = lettering(character.name);
   return (
-    <div className={cn(styles.face, styles.front)} style={{ "--hero": hero.color, "--name": size } as CSSProperties}>
-      <div className={styles.picture}>
-        <Image
-          src={characterHero(hero.slug)}
-          alt=""
-          fill
-          loading="eager"
-          sizes="360px"
-          className="object-cover"
-          style={{ objectPosition: hero.focus }}
-          onLoad={onReady}
-          onError={onReady}
-        />
+    <div
+      className={cn(styles.face, styles.front)}
+      style={{ "--hero": character.color, "--name": size } as CSSProperties}
+    >
+      <div className={styles.inner}>
+        <div className={styles.art}>
+          <Image
+            src={characterHero(character.slug)}
+            alt=""
+            fill
+            loading="eager"
+            sizes="384px"
+            className="object-cover"
+            style={{ objectPosition: character.focus ?? "50% 6%" }}
+            onLoad={onReady}
+            onError={onReady}
+          />
+          <span className={styles.foil} />
+        </div>
+
         {owner && <p className={cn("font-display", styles.owner)}>{owner}</p>}
-      </div>
-      <p className={cn("font-display", styles.name)} data-lines={words.length}>
-        {words.map((word) => (
-          <span key={word} className="block">
-            {word}
-          </span>
-        ))}
-      </p>
-      <div className={styles.details}>
-        <p className={cn("font-display", styles.line)}>{hero.line}</p>
-        <ul className={styles.scores}>
-          {scores.slice(0, 3).map(({ slug, points }) => (
-            <li key={slug} className={styles.score}>
-              <span className="truncate">{heroBySlug.get(slug)?.heroName ?? heroBySlug.get(slug)?.name}</span>
-              <span className={styles.track}>
-                <span className={cn("block", styles.bar)} style={{ width: `${(points / MAX_POINTS) * 100}%` }} />
+        <p className={cn("font-display", styles.match)}>
+          {match}%<span>match</span>
+        </p>
+
+        <div className={styles.body}>
+          <p className={cn("font-display", styles.name)}>
+            {words.map((word) => (
+              <span key={word} className="block">
+                {word}
               </span>
-              <span className={styles.points}>{points}</span>
-            </li>
-          ))}
-        </ul>
-        <p className={styles.address}>marveltimeline.space/quiz</p>
+            ))}
+          </p>
+          <p className={cn("font-display", styles.line)}>{character.line}</p>
+          <ul className={styles.stats}>
+            {levels.slice(0, 4).map(({ trait, level }) => {
+              const { label, color, Icon } = TRAIT_LOOKS[trait];
+              return (
+                <li key={trait} style={{ "--trait": color } as CSSProperties}>
+                  <p className={styles.stat}>
+                    <Icon strokeWidth={2.5} />
+                    <span>{label}</span>
+                    <strong>{level}</strong>
+                  </p>
+                  <span className={styles.pips}>
+                    {LEVELS.map((n) => (
+                      <span key={n} data-on={n <= level ? "" : undefined} />
+                    ))}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className={styles.small}>
+            <span>marveltimeline.space/quiz</span>
+            <span>
+              {number} of {total}
+            </span>
+          </p>
+        </div>
+        <span className={styles.sweep} />
       </div>
-      <span className={styles.shine} />
     </div>
   );
 }
 
-/** Lies face down while the quiz runs and collects a colour per answer. Turns over once there is a result. */
-export function QuizCard({
-  picked,
-  hero,
-  scores,
-  owner,
-}: {
-  picked: HeroSlug[];
-  hero?: QuizHero;
-  scores: QuizScore[];
-  owner: string;
-}) {
-  const [readyFor, setReadyFor] = useState<HeroSlug | null>(null);
+/** Lies face down while the quiz runs and gets a stamp per answer. Turns over once there is a result. */
+export function QuizCard({ stamps, result, owner }: { stamps: Trait[]; result?: CardResult; owner: string }) {
+  const [readyFor, setReadyFor] = useState<string | null>(null);
+  const slug = result?.character.slug;
 
   function tilt(e: PointerEvent<HTMLDivElement>) {
-    if (!hero) return;
+    if (!result) return;
     const el = e.currentTarget;
     const box = el.getBoundingClientRect();
     const x = (e.clientX - box.left) / box.width;
     const y = (e.clientY - box.top) / box.height;
-    el.style.setProperty("--rx", `${(0.5 - y) * 14}deg`);
-    el.style.setProperty("--ry", `${(x - 0.5) * 18}deg`);
+    el.style.setProperty("--rx", `${(0.5 - y) * 16}deg`);
+    el.style.setProperty("--ry", `${(x - 0.5) * 20}deg`);
     el.style.setProperty("--mx", `${x * 100}%`);
     el.style.setProperty("--my", `${y * 100}%`);
     el.dataset.held = "";
@@ -95,8 +119,7 @@ export function QuizCard({
 
   function settle(e: PointerEvent<HTMLDivElement>) {
     const el = e.currentTarget;
-    el.style.removeProperty("--rx");
-    el.style.removeProperty("--ry");
+    for (const name of ["--rx", "--ry", "--mx", "--my"]) el.style.removeProperty(name);
     delete el.dataset.held;
   }
 
@@ -105,27 +128,33 @@ export function QuizCard({
       className={styles.stage}
       role="img"
       aria-label={
-        hero
-          ? `Your card: ${hero.heroName ?? hero.name}. ${hero.line}`
-          : `Your card, face down. ${picked.length} of ${QUIZ_QUESTIONS.length} colours collected.`
+        result
+          ? `Your card: ${result.character.name}, ${result.match}% match. ${result.character.line} ` +
+            result.levels
+              .slice(0, 4)
+              .map(({ trait, level }) => `${TRAIT_LOOKS[trait].label} ${level}`)
+              .join(", ")
+          : `Your card, face down. ${stamps.length} of ${QUIZ_QUESTIONS.length} stamps.`
       }
     >
       <div className={styles.tilt} onPointerMove={tilt} onPointerLeave={settle} onPointerCancel={settle}>
-        <div className={styles.flip} data-open={hero && readyFor === hero.slug ? "" : undefined}>
-          {hero && (
-            <Front key={hero.slug} hero={hero} scores={scores} owner={owner} onReady={() => setReadyFor(hero.slug)} />
-          )}
+        <div className={styles.flip} data-open={slug && readyFor === slug ? "" : undefined}>
+          {result && <Front key={slug} result={result} owner={owner} onReady={() => setReadyFor(result.character.slug)} />}
           <div className={cn(styles.face, styles.back)}>
             <p className={cn("font-display", styles.mark)}>?</p>
             <div className={styles.slots}>
-              {QUIZ_QUESTIONS.map((q, i) => (
-                <span
-                  key={q.question}
-                  className={styles.slot}
-                  data-filled={picked[i] ? "" : undefined}
-                  style={picked[i] && { background: heroColor(picked[i]) }}
-                />
-              ))}
+              {QUIZ_QUESTIONS.map((q, i) => {
+                const look = stamps[i] && TRAIT_LOOKS[stamps[i]];
+                return (
+                  <span key={q.question} className={styles.slot}>
+                    {look && (
+                      <span key={stamps[i]} className={styles.stamp} style={{ background: look.color }}>
+                        <look.Icon strokeWidth={2.5} />
+                      </span>
+                    )}
+                  </span>
+                );
+              })}
             </div>
           </div>
         </div>

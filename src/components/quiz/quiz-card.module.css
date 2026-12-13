@@ -3,7 +3,7 @@
   perspective: 1200px;
   container-type: inline-size;
   width: 100%;
-  max-width: 22.5rem;
+  max-width: 24rem;
   margin-inline: auto;
 }
 
@@ -18,7 +18,7 @@
   transition-duration: 0.08s;
 }
 
-/* Face down until the hero's picture is ready. */
+/* Face down until the character's picture is ready. */
 .flip {
   position: relative;
   height: 100%;
@@ -42,119 +42,204 @@
   -webkit-backface-visibility: hidden;
 }
 
+/* Metal frame in the character's colour */
 .front {
-  display: flex;
-  flex-direction: column;
-  padding: 3.4cqw;
-  background: var(--hero);
-  color: var(--pt-ink);
+  padding: 2.6cqw;
+  background: linear-gradient(
+    125deg,
+    var(--hero) 0%,
+    #fff 14%,
+    var(--hero) 26%,
+    var(--hero) 44%,
+    #fff 56%,
+    var(--hero) 66%,
+    var(--hero) 84%,
+    #fff 94%,
+    var(--hero) 100%
+  );
 }
 
-.picture {
+.inner {
+  --base: #14121a;
+  --base: color-mix(in srgb, var(--hero) 16%, #0d0c12);
   position: relative;
-  flex: 1;
-  min-height: 0;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
   overflow: hidden;
   border: 0.8cqw solid var(--pt-ink);
-  border-radius: 2.4cqw;
-  background: var(--pt-ink);
+  border-radius: 3cqw;
+  background: var(--base);
+  color: #fff;
+}
+
+.art {
+  position: absolute;
+  inset: 0 0 auto;
+  isolation: isolate;
+  height: 76%;
+}
+
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 -1px;
+  z-index: 1;
+  background: linear-gradient(transparent, var(--base) 92%);
+}
+
+/* Rainbow that slides with the pointer, strongest while the card is held */
+.foil {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    115deg,
+    #ff5fa8 0%,
+    #ffd24d 7%,
+    #5dffb0 14%,
+    #4dd2ff 21%,
+    #a56bff 28%,
+    #ff5fa8 35%
+  );
+  background-size: 220% 220%;
+  background-position: var(--mx, 20%) var(--my, 20%);
+  mix-blend-mode: overlay;
+  transition: opacity 0.3s ease-out;
+}
+
+.tilt[data-held] .foil {
+  opacity: 0.6;
 }
 
 .owner {
   position: absolute;
-  left: 2.6cqw;
-  top: 2.6cqw;
-  max-width: calc(100% - 5.2cqw);
+  left: 3cqw;
+  top: 3cqw;
+  max-width: 62cqw;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   border: 0.6cqw solid var(--pt-ink);
+  border-radius: 1.4cqw;
   background: #fff;
-  padding: 0.8cqw 2.4cqw;
-  font-size: 4.6cqw;
+  color: var(--pt-ink);
+  padding: 0.7cqw 2.4cqw;
+  font-size: 4.4cqw;
   font-weight: 700;
 }
 
-/* Cover lettering: it sits across the bottom edge of the picture. */
-.name {
+.match {
+  position: absolute;
+  right: 3cqw;
+  top: 3cqw;
+  border: 0.6cqw solid var(--pt-ink);
+  border-radius: 1.4cqw;
+  background: var(--hero);
+  color: var(--pt-ink);
+  padding: 1.2cqw 2.2cqw 1cqw;
+  font-size: 6.6cqw;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.match span {
+  display: block;
+  margin-top: 0.6cqw;
+  font-size: 3.1cqw;
+  letter-spacing: 0;
+}
+
+.body {
   position: relative;
-  margin-top: calc(var(--name) * -0.62);
-  padding-inline: 1.5cqw;
-  color: #fff;
+  padding: 0 4cqw 3cqw;
+}
+
+.name {
+  margin-left: -0.6cqw;
   font-size: var(--name);
   font-weight: 700;
-  line-height: 0.84;
+  line-height: 0.86;
   letter-spacing: -0.045em;
-  -webkit-text-stroke: 2.6cqw var(--pt-ink);
+  -webkit-text-stroke: 2.2cqw var(--pt-ink);
   paint-order: stroke fill;
 }
 
-.name[data-lines="2"] {
-  margin-top: calc(var(--name) * -1.46);
-}
-
-.details {
-  padding: 2.6cqw 1.5cqw 0;
-}
-
 .line {
-  font-size: 4.7cqw;
+  margin-top: 2.6cqw;
+  color: var(--hero);
+  font-size: 4.5cqw;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.scores {
+.stats {
   display: grid;
-  gap: 1.3cqw;
-  margin-top: 2.8cqw;
-  font-size: 3.5cqw;
-  font-weight: 700;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6cqw 5cqw;
+  margin-top: 3cqw;
 }
 
-.score {
-  display: grid;
-  grid-template-columns: 34cqw 1fr 5cqw;
+.stat {
+  display: flex;
   align-items: center;
-  gap: 2cqw;
-  line-height: 1.25;
+  gap: 1.4cqw;
+  font-size: 3.6cqw;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.track {
-  height: 3.2cqw;
-  border: 0.6cqw solid var(--pt-ink);
-  background: #fff;
+.stat svg {
+  width: 4.4cqw;
+  height: 4.4cqw;
+  color: var(--trait);
 }
 
-.bar {
-  height: 100%;
-  background: var(--pt-ink);
+.stat strong {
+  margin-left: auto;
+  color: var(--trait);
+  font-size: 4.4cqw;
 }
 
-.points {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+.pips {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.6cqw;
+  margin-top: 1cqw;
 }
 
-.address {
-  margin-top: 2.6cqw;
-  font-size: 3cqw;
+.pips span {
+  height: 1.7cqw;
+  background: rgba(255, 255, 255, 0.2);
 }
 
-/* Light that follows the pointer */
-.shine {
+.pips span[data-on] {
+  background: var(--trait);
+}
+
+.small {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3cqw;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 2.9cqw;
+}
+
+/* One pass of light just after the card has turned over */
+.sweep {
   position: absolute;
   inset: 0;
-  opacity: 0;
   pointer-events: none;
-  background:
-    radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.55), transparent 42%),
-    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 46%, transparent 54%);
-  mix-blend-mode: soft-light;
-  transition: opacity 0.3s ease-out;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%);
+  transform: translateX(-110%);
 }
 
-.tilt[data-held] .shine {
-  opacity: 1;
+.flip[data-open] .sweep {
+  animation: sweep 0.9s ease-in-out 0.65s;
 }
 
 .back {
@@ -162,14 +247,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 9cqw 7cqw 7cqw;
-  background: var(--pt-lime);
+  padding: 10cqw 6cqw 6cqw;
+  background: repeating-conic-gradient(from 5deg at 50% 38%, #c8ff00 0 10deg, #b4ea00 10deg 20deg);
   color: var(--pt-ink);
   transform: rotateY(180deg);
 }
 
 .mark {
-  font-size: 88cqw;
+  font-size: 86cqw;
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.05em;
@@ -178,28 +263,43 @@
 .slots {
   display: grid;
   width: 100%;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2.4cqw;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2.2cqw;
 }
 
 .slot {
-  height: 11cqw;
+  aspect-ratio: 1.15;
+  overflow: hidden;
   border: 0.8cqw solid var(--pt-ink);
-  border-radius: 1.6cqw;
+  border-radius: 1.8cqw;
   background: #fff;
 }
 
-.slot[data-filled] {
-  animation: stamp 0.28s cubic-bezier(0.3, 1.5, 0.5, 1);
+.stamp {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  animation: stamp 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.stamp svg {
+  width: 8cqw;
+  height: 8cqw;
 }
 
 .step {
   animation: step-in 0.22s ease-out;
 }
 
+@keyframes sweep {
+  to {
+    transform: translateX(110%);
+  }
+}
+
 @keyframes stamp {
   from {
-    transform: scale(0.5);
+    transform: scale(0.4);
   }
 }
 
@@ -217,7 +317,8 @@
   .flip[data-open] {
     transition: none;
   }
-  .slot[data-filled],
+  .flip[data-open] .sweep,
+  .stamp,
   .step {
     animation: none;
   }

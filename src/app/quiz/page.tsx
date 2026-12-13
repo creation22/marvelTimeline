@@ -4,14 +4,20 @@ import Link from "next/link";
 import { FriendNote } from "@/components/quiz/FriendNote";
 import { Quiz } from "@/components/quiz/Quiz";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
-import { QUIZ_HEROES } from "@/data/quiz";
+import { QUIZ_PROFILES, type QuizCharacter } from "@/data/quiz-characters";
+import { getCharacter } from "@/lib/data";
 import { characterThumb } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 
+const characters: QuizCharacter[] = QUIZ_PROFILES.map((profile) => {
+  const entry = getCharacter(profile.slug);
+  if (!entry) throw new Error(`Quiz character ${profile.slug} is not in the catalog`);
+  return { ...profile, name: profile.name ?? entry.name, realName: "realName" in entry ? entry.realName : undefined };
+});
+
 export const metadata = pageMetadata({
-  title: "Which Avenger Are You? Quiz",
-  description:
-    "Eight quick questions about everyday choices. Find out if you are most like Iron Man, Captain America, Thor, Hulk, Black Widow, Hawkeye, Spider-Man or Scarlet Witch.",
+  title: "Which Marvel Character Are You? Quiz",
+  description: `Ten quick questions, ${characters.length} possible results. Find out if you are most like Iron Man, Thor, Spider-Man, Loki, Wolverine, Black Widow or someone you did not expect.`,
   path: "/quiz",
 });
 
@@ -20,38 +26,39 @@ const h2 = "font-display text-xl font-bold tracking-tight sm:text-2xl";
 export default function QuizPage() {
   return (
     <PageShell>
-      <PageIntro title="Which Avenger are you?">
-        <p>Answer eight everyday questions. The last one turns your card over.</p>
+      <PageIntro title="Which Marvel character are you?">
+        <p>
+          Answer ten questions and turn over your card. There are {characters.length} characters you could get, from the
+          Avengers to the villains.
+        </p>
       </PageIntro>
 
       {/* Reads the URL in the browser, so only this note is left out of the static HTML. */}
       <Suspense fallback={null}>
-        <FriendNote />
+        <FriendNote characters={characters} />
       </Suspense>
 
-      <Quiz />
+      <Quiz characters={characters} />
 
       <section className="mt-14 sm:mt-20">
         <h2 className={h2}>Who you could get</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {QUIZ_HEROES.map((hero) => (
-            <li key={hero.slug}>
+        <ul className="mt-4 grid grid-cols-8 gap-1 sm:grid-cols-12 sm:gap-1.5 lg:[grid-template-columns:repeat(18,minmax(0,1fr))]">
+          {characters.map(({ slug, name, color }) => (
+            <li key={slug}>
               <Link
-                href={`/characters/${hero.slug}`}
-                className="flex min-h-16 items-center gap-3 border-2 border-[var(--pt-ink)] p-2 hover:underline"
-                style={{ background: hero.color }}
+                href={`/characters/${slug}`}
+                title={name}
+                className="block aspect-square overflow-hidden border-2 border-[var(--pt-ink)]"
+                style={{ background: color }}
               >
                 <Image
-                  src={characterThumb(hero.slug)}
-                  alt=""
-                  width={48}
-                  height={48}
+                  src={characterThumb(slug)}
+                  alt={name}
+                  width={64}
+                  height={64}
                   unoptimized
-                  className="h-12 w-12 shrink-0 border-2 border-[var(--pt-ink)] object-cover object-top"
+                  className="h-full w-full object-cover object-top transition-transform hover:scale-110"
                 />
-                <span className="min-w-0 font-display text-sm font-bold leading-tight sm:text-base">
-                  {hero.heroName ?? hero.name}
-                </span>
               </Link>
             </li>
           ))}
@@ -61,9 +68,10 @@ export default function QuizPage() {
       <section className="mt-10 max-w-2xl sm:mt-12">
         <h2 className={h2}>How it works</h2>
         <p className="mt-2 text-[13px] leading-relaxed text-[var(--pt-muted)] sm:text-sm">
-          Each answer gives two points to one Avenger and one point to another. The highest score is your result, and the
-          card shows your top three. If there is a tie, your latest answers decide it. Your answers and your name stay on
-          this page and are not saved.
+          Every answer says something about you: courage, brains, heart, humor, calm, loyalty, rebel or ambition. We
+          compare your mix with the personality of each character, and the closest one is your result. The card shows your
+          four strongest traits out of 10, where 5 is average. Your answers and your name stay on this page and are not
+          saved.
         </p>
       </section>
     </PageShell>

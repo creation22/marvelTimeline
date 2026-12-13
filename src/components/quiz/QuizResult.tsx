@@ -1,21 +1,27 @@
 import type { RefObject } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import type { QuizHero } from "@/data/quiz";
+import type { QuizCharacter } from "@/data/quiz-characters";
+import { characterThumb } from "@/lib/images";
 import { ShareResult } from "./ShareResult";
 
 export function QuizResult({
-  hero,
+  character,
+  others,
   headingRef,
   owner,
   onOwnerChange,
   onRestart,
 }: {
-  hero: QuizHero;
+  character: QuizCharacter;
+  /** The next closest characters */
+  others: { character: QuizCharacter; match: number }[];
   headingRef: RefObject<HTMLHeadingElement | null>;
   owner: string;
   onOwnerChange: (name: string) => void;
   onRestart: () => void;
 }) {
+  const { slug, name, realName, why } = character;
   const textLink = "inline-flex min-h-11 items-center underline underline-offset-4";
 
   return (
@@ -25,12 +31,36 @@ export function QuizResult({
         tabIndex={-1}
         className="font-display text-[2.5rem] font-bold leading-[0.98] tracking-[-0.04em] text-balance outline-none sm:text-6xl"
       >
-        You are {hero.heroName ?? hero.name}
+        You are {name}
       </h2>
-      {hero.heroName && <p className="mt-2 text-sm text-[var(--pt-muted)]">{hero.name}</p>}
-      <p className="mt-4 text-sm leading-relaxed sm:text-base">{hero.why}</p>
+      {realName && realName !== name && <p className="mt-2 text-sm text-[var(--pt-muted)]">{realName}</p>}
+      <p className="mt-4 text-sm leading-relaxed sm:text-base">{why}</p>
 
-      <label className="mt-6 block font-display text-base font-bold" htmlFor="card-owner">
+      <h3 className="mt-6 font-display text-base font-bold">You are also close to</h3>
+      <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+        {others.map((other) => (
+          <li key={other.character.slug}>
+            <Link
+              href={`/characters/${other.character.slug}`}
+              className="flex min-h-12 items-center gap-2 text-[13px] leading-tight hover:underline"
+            >
+              <Image
+                src={characterThumb(other.character.slug)}
+                alt=""
+                width={36}
+                height={36}
+                unoptimized
+                className="h-9 w-9 border-2 border-[var(--pt-ink)] object-cover object-top"
+              />
+              <span>
+                <strong>{other.character.name}</strong> {other.match}%
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <label className="mt-5 block font-display text-base font-bold" htmlFor="card-owner">
         Put your name on the card
       </label>
       <input
@@ -42,14 +72,11 @@ export function QuizResult({
         className="mt-2 min-h-12 w-full max-w-sm border-2 border-[var(--pt-ink)] bg-white px-3.5 text-base"
       />
 
-      <ShareResult hero={hero} />
+      <ShareResult character={character} />
 
-      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-[13px] font-bold">
-        <Link href={`/characters/${hero.slug}`} className={textLink}>
-          About {hero.name}
-        </Link>
-        <Link href={hero.watchLink.href} className={textLink}>
-          {hero.watchLink.label}
+      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] font-bold">
+        <Link href={`/characters/${slug}`} className={textLink}>
+          More about {name}
         </Link>
         <button type="button" onClick={onRestart} className={textLink}>
           Take it again

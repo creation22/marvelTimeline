@@ -1,20 +1,20 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { QUIZ_HEROES } from "@/data/quiz";
+import type { QuizCharacter } from "@/data/quiz-characters";
 
 /** Shown when the quiz is opened from a shared link such as /quiz?r=thor. Unknown values show nothing. */
-export function FriendNote() {
+export function FriendNote({ characters }: { characters: QuizCharacter[] }) {
   const slug = useSearchParams().get("r");
-  const hero = QUIZ_HEROES.find((h) => h.slug === slug);
-  if (!hero) return null;
+  const character = characters.find((c) => c.slug === slug);
+  if (!character) return null;
 
   return (
     <p
       className="mb-6 w-fit border-2 border-[var(--pt-ink)] px-3 py-2.5 text-[13px] leading-relaxed sm:px-4 sm:text-sm"
-      style={{ background: hero.color }}
+      style={{ background: character.color }}
     >
-      Your friend got <strong>{hero.heroName ?? hero.name}</strong>. Who will you get?
+      Your friend got <strong>{character.name}</strong>. Who will you get?
     </p>
   );
 }
