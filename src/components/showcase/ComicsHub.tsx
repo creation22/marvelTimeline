@@ -188,9 +188,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
 
   return (
     <div className="premium-timeline relative overflow-x-hidden">
-      <TopBanner
-        extra={`${orders.length} reading orders · ${totalEntries} curated comics`}
-      />
+      <TopBanner />
       <PremiumNav />
 
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">

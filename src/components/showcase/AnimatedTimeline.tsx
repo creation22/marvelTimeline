@@ -390,9 +390,7 @@ export function AnimatedTimelineShowcase({
     <div ref={containerRef} className="premium-timeline relative">
       <TimelineAtmosphere />
       <div className="relative z-10">
-      <TopBanner
-        extra={`MCU Timeline · ${items.length} titles · Tick what you've watched`}
-      />
+      <TopBanner />
       <PremiumNav />
       <CharacterPathRail characterSlugs={pathChars} names={characterNames} progress={smooth} />
       <ProgressHud progress={smooth} count={items.length} watchedCount={watchedCount} />
