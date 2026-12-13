@@ -72,7 +72,7 @@ function PremiumWatch({ title }: { title: string }) {
 
 function Hero({ count }: { count: number }) {
   return (
-    <section className="relative overflow-hidden px-3 pb-8 pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12 xl:overflow-visible">
+    <section className="relative overflow-hidden px-3 pb-8 pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12 lg:pb-9 lg:pt-9 xl:overflow-visible">
       <motion.div
         className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#2b6cff]/15 blur-3xl motion-reduce:hidden"
         animate={{ opacity: [0.4, 0.7, 0.4] }}
@@ -85,7 +85,7 @@ function Hero({ count }: { count: number }) {
       />
 
       {/* The right padding lines the quiz link up with the list below. */}
-      <div className="relative z-10 mx-auto max-w-6xl lg:flex lg:items-start lg:justify-between lg:gap-6 lg:pr-26 xl:pr-56 2xl:pr-32">
+      <div className="relative z-10 mx-auto max-w-6xl lg:flex lg:items-center lg:justify-between lg:gap-6 lg:pr-26 xl:pr-56 2xl:pr-32">
         <div className="lg:shrink-0">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -128,9 +128,9 @@ function Hero({ count }: { count: number }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="mt-6 sm:mr-20 sm:max-w-md md:mr-24 lg:mr-0 lg:mt-1 lg:max-w-68 lg:flex-1"
+          className="mt-6 sm:mr-20 sm:max-w-md md:mr-24 lg:mr-0 lg:mt-6 lg:max-w-68 xl:mt-0 lg:flex-1"
         >
-          <QuizTeaser className="lg:flex-col lg:items-center lg:gap-3 lg:text-center" />
+          <QuizTeaser />
         </motion.div>
       </div>
     </section>
