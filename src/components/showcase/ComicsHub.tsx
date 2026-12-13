@@ -5,6 +5,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ComicReadingOrder, ComicEntry } from "@/data/comic-reading-orders";
 import { getTotalComicEntries } from "@/data/comic-reading-orders";
+import { AMAZON_DISCLOSURE, isAffiliate, useAmazonStore } from "@/lib/amazon";
+import { MarvelShop } from "./MarvelShop";
 import { SponsorRow, SponsorSidebarLayout } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
@@ -19,7 +21,7 @@ const TYPE_LABEL: Record<string, string> = {
 };
 
 function ComicRow({ comic, index }: { comic: ComicEntry; index: number }) {
-  const links = getComicReadLinks(comic);
+  const links = getComicReadLinks(comic, useAmazonStore());
   const primary = links.find((l) => l.primary) ?? links[0];
   const secondary = links.filter((l) => l !== primary);
 
@@ -62,7 +64,7 @@ function ComicRow({ comic, index }: { comic: ComicEntry; index: number }) {
         <a
           href={primary.url}
           target="_blank"
-          rel="noopener noreferrer"
+          rel={primary.rel}
           className="pt-watch-primary min-h-9 justify-center px-2.5 text-[10px] sm:min-h-0 sm:text-[11px]"
         >
           <span className="sm:hidden">Read ↗</span>
@@ -73,13 +75,18 @@ function ComicRow({ comic, index }: { comic: ComicEntry; index: number }) {
             key={link.url}
             href={link.url}
             target="_blank"
-            rel="noopener noreferrer"
+            rel={link.rel}
             className="pt-watch-secondary min-h-9 items-center justify-center px-2.5 text-[10px] sm:min-h-0 sm:text-[11px]"
           >
             {link.platform === "Marvel Unlimited" ? (
               <>
                 <span className="sm:hidden">Unlimited</span>
                 <span className="hidden sm:inline">Marvel Unlimited</span>
+              </>
+            ) : link.platform === "Amazon" ? (
+              <>
+                <span className="sm:hidden">Amazon</span>
+                <span className="hidden sm:inline">Buy on Amazon</span>
               </>
             ) : (
               link.platform
@@ -157,6 +164,7 @@ function OrderPanel({
 }
 
 export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
+  const store = useAmazonStore();
   const [openSlug, setOpenSlug] = useState(orders[0]?.slug ?? "");
   const [filter, setFilter] = useState("");
   const [collapsedInSearch, setCollapsedInSearch] = useState<Set<string>>(() => new Set());
@@ -212,7 +220,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
           </h1>
           <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-[var(--pt-muted)] sm:text-[13px] md:text-sm">
             Curated reading orders that pair with our timeline. We don&apos;t host comics — every
-            link opens official Marvel pages (with Unlimited) or Amazon for print.
+            link opens official Marvel pages (with Unlimited) or Amazon for print and merch.
           </p>
 
           <SponsorRow placement="comics" className="mt-6" />
@@ -228,7 +236,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
         <div className="mb-5 flex flex-col gap-2.5 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <input
             type="search"
-            placeholder="Search comics or orders..."
+            placeholder="Search comics or products..."
             value={filter}
             onChange={(e) => {
               setFilter(e.target.value);
@@ -245,12 +253,19 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             <span className="sm:hidden">Marvel Unlimited ↗</span>
             <span className="hidden sm:inline">Open Marvel Unlimited ↗</span>
           </a>
+          {/* A filtered shop can be empty, so only offer the jump when it is there */}
+          {!searching && (
+            <a href="#shop" className="pt-watch-secondary w-full justify-center sm:w-auto">
+              Shop Marvel ↓
+            </a>
+          )}
         </div>
 
         <div className="mb-5 border-2 border-[var(--pt-ink)] bg-[var(--pt-lime)]/40 px-3 py-2.5 text-[11px] leading-relaxed text-[var(--pt-ink)] shadow-[3px_3px_0_var(--pt-ink)] sm:mb-6 sm:px-4 sm:py-3 sm:text-[12px]">
           <strong className="font-bold uppercase tracking-wide">Disclaimer:</strong> Marvel Timeline
           is a fan showcase. Comics are copyrighted by Marvel. Subscribe to Marvel Unlimited or
           purchase from official retailers — we only link you there.
+          {isAffiliate(store) && <> {AMAZON_DISCLOSURE}</>}
         </div>
 
         <div className="space-y-3 sm:space-y-4">
@@ -281,6 +296,8 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             </p>
           )}
         </div>
+
+        <MarvelShop query={query} />
 
         <footer className="pt-hard mt-8 p-5 text-center sm:mt-10 sm:p-6 md:p-8">
           <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">
