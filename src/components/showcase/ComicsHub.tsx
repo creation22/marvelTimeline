@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { ComicReadingOrder, ComicEntry } from "@/data/comic-reading-orders";
 import { getTotalComicEntries } from "@/data/comic-reading-orders";
 import { AMAZON_DISCLOSURE, isAffiliate, useAmazonStore } from "@/lib/amazon";
-import { SponsorRow, SponsorSidebarLayout } from "./SponsorSection";
+import { SponsorRow } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { getComicReadLinks, MARVEL_COMICS_APP_URL } from "@/lib/comics";
@@ -201,7 +201,6 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
       <TopBanner />
       <PremiumNav />
 
-      <SponsorSidebarLayout placement="comics">
       <main>
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-6 overflow-hidden sm:mb-8">
@@ -315,7 +314,6 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
         </div>
       </div>
       </main>
-      </SponsorSidebarLayout>
       <SiteFooter />
     </div>
   );
