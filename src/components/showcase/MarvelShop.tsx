@@ -2,34 +2,9 @@
 
 import { Suspense, useId, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import {
-  Archive,
-  Backpack,
-  Bike,
-  Blocks,
-  BookOpen,
-  Bug,
-  ChevronDown,
-  Clapperboard,
-  Dices,
-  Dna,
-  Gamepad2,
-  Gem,
-  Lamp,
-  Library,
-  Moon,
-  Package,
-  PartyPopper,
-  PersonStanding,
-  Rocket,
-  Shield,
-  Shirt,
-  Skull,
-  Smile,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { heroSearches, SHOP_HEROES, type ShopHero } from "@/data/shop-heroes";
-import { SHOP_CATEGORIES, type ShopCategoryId } from "@/data/shop-products";
+import { SHOP_CATEGORIES } from "@/data/shop-products";
 import {
   AMAZON_BUDGETS,
   AMAZON_DISCLOSURE,
@@ -55,32 +30,7 @@ import {
   sortItems,
 } from "@/lib/shop";
 import { cn } from "@/lib/utils";
-
-/** Our own icons: Amazon's photos may only be shown through its API */
-const CATEGORY_ICON: Record<ShopCategoryId, LucideIcon> = {
-  doomsday: Skull,
-  avengers: Shield,
-  "spider-man": Bug,
-  "x-men": Dna,
-  cosmic: Rocket,
-  street: Moon,
-  omnibus: Library,
-  young: Smile,
-  lego: Blocks,
-  legends: PersonStanding,
-  funko: Package,
-  props: Gem,
-  tabletop: Dices,
-  "video-games": Gamepad2,
-  movies: Clapperboard,
-  books: BookOpen,
-  clothing: Shirt,
-  accessories: Backpack,
-  home: Lamp,
-  collecting: Archive,
-  kids: Bike,
-  costumes: PartyPopper,
-};
+import { ProductArt } from "./ProductArt";
 
 const FIRST_SHOWN = 24;
 const SHOW_MORE = 48;
@@ -361,7 +311,6 @@ function ShopBrowser({ search }: { search: string }) {
 
       <ul className="mt-2 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3">
         {shown.map(({ product, category }) => {
-          const Icon = CATEGORY_ICON[category.id];
           return (
             <li key={product.query}>
               <a
@@ -371,11 +320,10 @@ function ShopBrowser({ search }: { search: string }) {
                 className="group flex h-full items-start gap-3 border-2 border-[var(--pt-ink)] bg-white p-3 shadow-[3px_3px_0_var(--pt-ink)] transition-[transform,box-shadow] duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:p-4"
               >
                 <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-[var(--pt-ink)]"
-                  style={{ background: `color-mix(in srgb, ${category.accent} 35%, white)` }}
-                  aria-hidden
+                  className="flex h-20 w-20 shrink-0 items-center justify-center border-2 border-[var(--pt-ink)]"
+                  style={{ background: `color-mix(in srgb, ${category.accent} 22%, white)` }}
                 >
-                  <Icon className="h-5 w-5" strokeWidth={2} />
+                  <ProductArt product={product} className="h-[68px] w-[68px]" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col self-stretch">
                   <span className="font-display text-[15px] font-bold leading-tight sm:text-base">
