@@ -396,14 +396,11 @@ export function AnimatedTimelineShowcase({
       <CharacterPathRail characterSlugs={pathChars} names={characterNames} progress={smooth} />
       <ProgressHud progress={smooth} count={items.length} watchedCount={watchedCount} />
 
-      {/* Same side padding as the title list, which leaves room for the character rail */}
-      <SponsorSection
-        placement="timeline"
-        className="mx-auto max-w-6xl px-3 pt-5 sm:px-4 sm:pr-20 md:px-6 md:pr-28 lg:pr-32"
-      />
       <Hero count={items.length} />
 
       <div className="mx-auto max-w-6xl px-3 pb-28 sm:px-4 sm:pb-28 sm:pr-20 md:px-6 md:pb-32 md:pr-28 lg:pr-32">
+        <SponsorSection placement="timeline" className="mb-6 sm:mb-8" />
+
         <div className="mb-6 grid grid-cols-4 gap-2 sm:mb-8 sm:gap-3">
           <Stat value={movies} label="Films" accent="#c8ff00" />
           <Stat value={series} label="Series" accent="#2b6cff" />

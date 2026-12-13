@@ -191,7 +191,6 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
     <div className="premium-timeline relative overflow-x-hidden">
       <TopBanner />
       <PremiumNav />
-      <SponsorSection placement="comics" className="mx-auto max-w-6xl px-3 pt-5 sm:px-4 md:px-6" />
 
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-6 overflow-hidden sm:mb-8">
@@ -214,6 +213,8 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             Curated reading orders that pair with our timeline. We don&apos;t host comics — every
             link opens official Marvel pages (with Unlimited) or Amazon for print.
           </p>
+
+          <SponsorSection placement="comics" className="mt-6" />
 
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
             <Stat value={orders.length} label="Reading orders" accent="#c8ff00" />

@@ -3,7 +3,7 @@ import { sponsorEnquiryHref, sponsorHref } from "@/lib/sponsors";
 import { cn } from "@/lib/utils";
 
 const CARD =
-  "group flex h-full items-center gap-3 border-2 border-[var(--pt-ink)] p-3 text-[var(--pt-ink)] transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pt-blue)] sm:p-4";
+  "group flex h-full items-center gap-3 border-2 border-[var(--pt-ink)] p-3 text-[var(--pt-ink)] transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[var(--pt-blue)] sm:p-4";
 const TILE =
   "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border-2 border-[var(--pt-ink)] font-display text-xl font-bold sm:h-14 sm:w-14";
 const ACTION = "mt-1.5 block text-[11px] font-bold text-[var(--pt-ink)] group-hover:underline";

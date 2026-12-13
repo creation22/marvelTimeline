@@ -282,7 +282,6 @@ export function CharacterShowcase({
     <div className="premium-timeline relative">
       <TopBanner />
       <PremiumNav />
-      <SponsorSection placement="characters" className="mx-auto max-w-6xl px-3 pt-5 sm:px-4 md:px-6" />
 
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-8 overflow-hidden">
@@ -315,6 +314,8 @@ export function CharacterShowcase({
             Tap a character for a simple background story, their powers, and every film or series
             they appear in.
           </p>
+
+          <SponsorSection placement="characters" className="mt-6" />
 
           <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3">
             <Stat value={characters.length} label="Roster" accent="#c8ff00" />
