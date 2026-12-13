@@ -1,6 +1,9 @@
+import { amazonRel, amazonSearchUrl, type AmazonStore } from "@/lib/amazon";
+
 export interface ComicReadLink {
   platform: string;
   url: string;
+  rel: string;
   primary?: boolean;
 }
 
@@ -11,29 +14,28 @@ export function marvelComSearchUrl(query: string): string {
   return `https://www.marvel.com/search?search=${encodeURIComponent(query)}`;
 }
 
-export function amazonComicsSearchUrl(query: string): string {
-  return `https://www.amazon.com/s?k=${encodeURIComponent(query + " Marvel comic")}`;
-}
-
-export function getComicReadLinks(comic: {
-  searchQuery: string;
-  marvelUrl?: string;
-}): ComicReadLink[] {
+export function getComicReadLinks(
+  comic: { searchQuery: string; marvelUrl?: string },
+  store: AmazonStore
+): ComicReadLink[] {
   const marvelSeriesUrl = comic.marvelUrl ?? marvelComSearchUrl(comic.searchQuery);
 
   return [
     {
       platform: "Marvel.com",
       url: marvelSeriesUrl,
+      rel: "noopener noreferrer",
       primary: true,
     },
     {
       platform: "Marvel Unlimited",
       url: MARVEL_UNLIMITED_URL,
+      rel: "noopener noreferrer",
     },
     {
       platform: "Amazon",
-      url: amazonComicsSearchUrl(comic.searchQuery),
+      url: amazonSearchUrl(store, `${comic.searchQuery} Marvel comic`),
+      rel: amazonRel(store),
     },
   ];
 }

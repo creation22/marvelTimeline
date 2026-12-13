@@ -12,6 +12,7 @@ const nav = [
   { href: "/", label: "Timeline" },
   { href: "/characters", label: "Characters" },
   { href: "/comics", label: "Comics" },
+  { href: "/shop", label: "Shop" },
 ];
 
 export function SiteFooter() {
