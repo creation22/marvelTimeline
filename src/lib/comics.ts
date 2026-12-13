@@ -7,7 +7,8 @@ export interface ComicReadLink {
   primary?: boolean;
 }
 
-export const MARVEL_UNLIMITED_URL = "https://www.marvel.com/unlimited";
+/** Replaced Marvel Unlimited, which closed on 7 December 2026. */
+export const MARVEL_COMICS_APP_URL = "https://marvelcomicsapp.com/";
 
 /** Marvel.com site search (SPA — opens search results in browser) */
 export function marvelComSearchUrl(query: string): string {
@@ -28,8 +29,8 @@ export function getComicReadLinks(
       primary: true,
     },
     {
-      platform: "Marvel Unlimited",
-      url: MARVEL_UNLIMITED_URL,
+      platform: "Marvel Comics app",
+      url: MARVEL_COMICS_APP_URL,
       rel: "noopener noreferrer",
     },
     {

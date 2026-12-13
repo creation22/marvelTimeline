@@ -1,0 +1,41 @@
+/* Black armour on a black page: a thin red rim and a red light behind him keep his outline visible. */
+.figure {
+  filter: brightness(1.3) contrast(1.05) drop-shadow(0 0 1px #ff2a36) drop-shadow(0 0 26px rgb(190 10 24 / 0.6));
+}
+
+.title {
+  text-shadow: 0 0 34px rgb(190 10 24 / 0.55);
+}
+
+/* He steps out of the dark once, and the title flickers like a failing light.
+   The resting state is the plain page, so nothing depends on it. */
+@media (prefers-reduced-motion: no-preference) {
+  .figure {
+    animation: step-forward 2.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    transform-origin: 60% 100%;
+  }
+
+  .title {
+    animation: flicker 7s linear infinite;
+  }
+}
+
+@keyframes step-forward {
+  from {
+    transform: scale(0.9);
+    opacity: 0.2;
+  }
+}
+
+/* One short dip every seven seconds, well under the three-flashes-a-second safety limit. */
+@keyframes flicker {
+  0%,
+  91%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.55;
+  }
+}

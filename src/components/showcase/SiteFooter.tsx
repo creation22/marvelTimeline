@@ -11,6 +11,13 @@ import {
 const nav = [
   { href: "/", label: "Timeline" },
   { href: "/characters", label: "Characters" },
+  { href: "/doctor-doom", label: "Doctor Doom" },
+  { href: "/doomsday", label: "Before Doomsday" },
+  { href: "/guides", label: "Watch guides" },
+  { href: "/planner", label: "Binge planner" },
+  { href: "/infinity-stones", label: "Infinity Stones" },
+  { href: "/events", label: "Major events" },
+  { href: "/quiz", label: "Which Avenger are you?" },
   { href: "/comics", label: "Comics" },
   { href: "/shop", label: "Shop" },
 ];

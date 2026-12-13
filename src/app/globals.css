@@ -129,11 +129,11 @@
   --pt-surface: #ffffff;
   --pt-ink: #1a1a1a;
   --pt-muted: #5a5a5a;
-  --pt-faint: #8a8a8a;
+  --pt-faint: #6f6f6f;
   --pt-line: #1a1a1a;
   --pt-lime: #c8ff00;
   --pt-red: #e11d2e;
-  --pt-blue: #2b6cff;
+  --pt-blue: #2466fb;
   --pt-amber: #ffd400;
   --pt-teal: #00c2a8;
   color: var(--pt-ink);
@@ -144,14 +144,75 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Skip offscreen card work while scrolling */
-.premium-timeline article[id] {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 280px;
-}
-
 .premium-timeline .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* One keyboard ring everywhere. Headings focused by script (tabindex -1) do not need it. */
+.premium-timeline :focus-visible:where(:not([tabindex="-1"])) {
+  outline: 3px solid var(--pt-blue);
+  outline-offset: 2px;
+}
+
+/* These touch the screen edge or fill a clipped card, so their ring goes inside. */
+.premium-timeline .pt-hard.overflow-hidden > button:focus-visible,
+.premium-timeline .pt-doomsday-bar:focus-visible {
+  outline-offset: -3px;
+}
+
+/* These cards clip their poster link, so the card draws the ring. */
+.premium-timeline .pt-hard.overflow-hidden:has(> a:focus-visible) {
+  outline: 3px solid var(--pt-blue);
+  outline-offset: 2px;
+}
+
+.premium-timeline .pt-hard.overflow-hidden > a:focus-visible {
+  outline: none;
+}
+
+/* Tabbing scrolls a control clear of the sticky header and the floating corner buttons. */
+.premium-timeline :where(a, button, input, select, summary) {
+  scroll-margin-block: 6rem 4.5rem;
+}
+
+.pt-skip {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 60;
+  border: 2px solid var(--pt-ink);
+  background: #fff;
+  color: var(--pt-ink);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.pt-skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+/* Small buttons on a phone: the touch area is taller than the drawn box. */
+@media (max-width: 639px) {
+  .pt-tap,
+  .pt-watch-primary,
+  .pt-watch-secondary {
+    position: relative;
+  }
+
+  .pt-tap::after,
+  .pt-watch-primary::after,
+  .pt-watch-secondary::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+
+  .pt-watch-primary::after,
+  .pt-watch-secondary::after {
+    inset: -6px 0;
+  }
 }
 
 .pt-hard {
@@ -235,11 +296,52 @@
   background: var(--pt-amber);
 }
 
+/* Doctor Doom page: the one dark page. Same hard borders, his green and steel. */
+.doom {
+  --doom-bg: #07100b;
+  --doom-panel: #0f1c14;
+  --doom-line: #3c6b50;
+  --doom-ink: #edf4ee;
+  --doom-muted: #a9bdaf;
+  --doom-green: #62e58f;
+  --doom-gold: #e0b95f;
+  --doom-red: #f0202f;
+  background: var(--doom-bg);
+  color: var(--doom-ink);
+}
+
+.doom :focus-visible {
+  outline: 3px solid var(--doom-green);
+  outline-offset: 3px;
+}
+
+.pt-doomsday-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--pt-ink);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pt-doomsday-unit {
+  background: var(--pt-red);
+  padding: 0.15rem 0.35rem;
+  text-transform: none;
+}
+
 .pt-top-banner {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
   border-bottom: 2px solid var(--pt-ink);
   background: var(--pt-lime);
   color: var(--pt-ink);
@@ -247,15 +349,15 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.25rem 0.75rem;
+  padding: 0 0.75rem;
 }
 
 .pt-top-banner a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
   color: inherit;
 }
 

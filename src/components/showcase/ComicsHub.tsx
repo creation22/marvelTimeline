@@ -9,7 +9,8 @@ import { AMAZON_DISCLOSURE, isAffiliate, useAmazonStore } from "@/lib/amazon";
 import { SponsorRow, SponsorSidebarLayout } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
-import { getComicReadLinks } from "@/lib/comics";
+import { getComicReadLinks, MARVEL_COMICS_APP_URL } from "@/lib/comics";
+import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
 import { TopBanner } from "./TopBanner";
 
 const TYPE_LABEL: Record<string, string> = {
@@ -77,10 +78,10 @@ function ComicRow({ comic, index }: { comic: ComicEntry; index: number }) {
             rel={link.rel}
             className="pt-watch-secondary min-h-9 items-center justify-center px-2.5 text-[10px] sm:min-h-0 sm:text-[11px]"
           >
-            {link.platform === "Marvel Unlimited" ? (
+            {link.platform === "Marvel Comics app" ? (
               <>
-                <span className="sm:hidden">Unlimited</span>
-                <span className="hidden sm:inline">Marvel Unlimited</span>
+                <span className="sm:hidden">App</span>
+                <span className="hidden sm:inline">Marvel Comics app</span>
               </>
             ) : link.platform === "Amazon" ? (
               <>
@@ -196,19 +197,21 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
 
   return (
     <div className="premium-timeline relative overflow-x-hidden">
+      <DoomsdayBar />
       <TopBanner />
       <PremiumNav />
 
       <SponsorSidebarLayout placement="comics">
+      <main>
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-6 overflow-hidden sm:mb-8">
           <motion.div
-            className="pointer-events-none absolute -left-12 top-0 h-40 w-40 rounded-full bg-[#2b6cff]/10 blur-3xl"
+            className="pointer-events-none absolute -left-12 top-0 h-40 w-40 rounded-full bg-[#2b6cff]/10 blur-3xl motion-reduce:hidden"
             animate={{ opacity: [0.4, 0.7, 0.4] }}
             transition={{ duration: 6, repeat: Infinity }}
           />
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--pt-muted)] sm:mb-3 sm:text-[11px] sm:tracking-[0.28em]">
-            Official reading paths · Marvel Unlimited
+            Reading paths with official links
           </p>
           <h1 className="font-display text-[clamp(2rem,9vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em]">
             MCU{" "}
@@ -218,8 +221,8 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             </span>
           </h1>
           <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-[var(--pt-muted)] sm:text-[13px] md:text-sm">
-            Curated reading orders that pair with our timeline. We don&apos;t host comics — every
-            link opens official Marvel pages (with Unlimited) or Amazon for print and merch.
+            Curated reading orders that pair with our timeline. We don&apos;t host comics. Every
+            link opens an official Marvel page, the Marvel Comics app, or Amazon for print and merch.
           </p>
 
           <SponsorRow placement="comics" className="mt-6" />
@@ -228,7 +231,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             <Stat value={orders.length} label="Reading orders" accent="#c8ff00" />
             <Stat value={totalEntries} label="Curated picks" accent="#2b6cff" />
             <Stat value={orders.length} label="Themes" accent="#e11d2e" />
-            <Stat value={1} label="Platform" accent="#ffd400" subtitle="Marvel Unlimited" />
+            <Stat value={1} label="Platform" accent="#ffd400" subtitle="Marvel Comics app" />
           </div>
         </section>
 
@@ -244,13 +247,13 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             className="w-full border-2 border-[var(--pt-ink)] bg-white px-3.5 py-2.5 text-sm shadow-[3px_3px_0_var(--pt-ink)] placeholder:text-[var(--pt-faint)] focus:outline-none focus:shadow-[4px_4px_0_var(--pt-lime)] sm:max-w-md sm:px-4"
           />
           <a
-            href="https://www.marvel.com/unlimited"
+            href={MARVEL_COMICS_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="pt-watch-primary w-full justify-center sm:w-auto"
           >
-            <span className="sm:hidden">Marvel Unlimited ↗</span>
-            <span className="hidden sm:inline">Open Marvel Unlimited ↗</span>
+            <span className="sm:hidden">Marvel Comics app ↗</span>
+            <span className="hidden sm:inline">Open the Marvel Comics app ↗</span>
           </a>
           <Link href="/shop?type=comics" className="pt-watch-secondary w-full justify-center sm:w-auto">
             Buy comics in the shop →
@@ -259,8 +262,8 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
 
         <div className="mb-5 border-2 border-[var(--pt-ink)] bg-[var(--pt-lime)]/40 px-3 py-2.5 text-[11px] leading-relaxed text-[var(--pt-ink)] shadow-[3px_3px_0_var(--pt-ink)] sm:mb-6 sm:px-4 sm:py-3 sm:text-[12px]">
           <strong className="font-bold uppercase tracking-wide">Disclaimer:</strong> Marvel Timeline
-          is a fan showcase. Comics are copyrighted by Marvel. Subscribe to Marvel Unlimited or
-          purchase from official retailers — we only link you there.
+          is a fan showcase. Comics are copyrighted by Marvel. Read them in the
+          official Marvel Comics app or buy them from official retailers. We only link you there.
           {isAffiliate(store) && <> {AMAZON_DISCLOSURE}</>}
         </div>
 
@@ -299,7 +302,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
           )}
         </div>
 
-        <footer className="pt-hard mt-8 p-5 text-center sm:mt-10 sm:p-6 md:p-8">
+        <div className="pt-hard mt-8 p-5 text-center sm:mt-10 sm:p-6 md:p-8">
           <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">
             Finished a reading order?
           </p>
@@ -309,8 +312,9 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
           <Link href="/" className="pt-watch-primary mt-5 inline-flex">
             Back to timeline →
           </Link>
-        </footer>
+        </div>
       </div>
+      </main>
       </SponsorSidebarLayout>
       <SiteFooter />
     </div>

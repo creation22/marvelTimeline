@@ -541,7 +541,9 @@ export function TimelineAtmosphere() {
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-[var(--pt-ink)] [contain:paint] transform-gpu"
       aria-hidden
     >
-      <div className="pt-atmosphere-wash absolute inset-0" />
+      {/* Own layer: the strokes above repaint on scroll, and repainting these page-tall
+          gradients with them cut desktop scrolling to about 20 fps */}
+      <div className="pt-atmosphere-wash absolute inset-0 will-change-transform" />
 
       {/* Dense path meshes */}
       <PathMesh progress={mesh} variant="web" />

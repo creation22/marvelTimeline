@@ -7,6 +7,7 @@ import { motion, useScroll, useSpring, useTransform, type MotionValue } from "fr
 import type { CatalogItem } from "@/data/catalog";
 import { SPONSOR_SLOTS } from "@/data/sponsors";
 import { characterThumb, moviePosterOrFallback } from "@/lib/images";
+import { isReleased } from "@/lib/release";
 import { getWatchLinks } from "@/lib/watch";
 import { cn } from "@/lib/utils";
 import {
@@ -20,6 +21,7 @@ import { SponsorRow, SponsorSidebarLayout } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { CharacterPathRail, collectPathCharacters } from "./CharacterPathRail";
+import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
 import { TopBanner } from "./TopBanner";
 
 const TimelineAtmosphere = dynamic(
@@ -35,13 +37,16 @@ const MEDIA_LABEL: Record<string, string> = {
 };
 
 const PHASE_ACCENT: Record<number, string> = {
-  1: "#2b6cff",
+  1: "#2466fb",
   2: "#00c2a8",
   3: "#ffd400",
   4: "#e11d2e",
   5: "#c8ff00",
   6: "#1a1a1a",
 };
+
+/** White is unreadable on these phases' teal, yellow and lime. */
+const DARK_TEXT_PHASES = new Set([2, 3, 5]);
 
 /** slug → display name, built on the server so the client bundle skips the character catalog */
 export type CharacterNames = Record<string, string>;
@@ -68,12 +73,12 @@ function Hero({ count }: { count: number }) {
   return (
     <section className="relative overflow-hidden px-3 pb-8 pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12 xl:overflow-visible">
       <motion.div
-        className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#2b6cff]/15 blur-3xl"
+        className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#2b6cff]/15 blur-3xl motion-reduce:hidden"
         animate={{ opacity: [0.4, 0.7, 0.4] }}
         transition={{ duration: 6, repeat: Infinity }}
       />
       <motion.div
-        className="pointer-events-none absolute right-10 top-4 h-36 w-36 rounded-full bg-[#c8ff00]/30 blur-3xl"
+        className="pointer-events-none absolute right-10 top-4 h-36 w-36 rounded-full bg-[#c8ff00]/30 blur-3xl motion-reduce:hidden"
         animate={{ opacity: [0.5, 0.85, 0.5] }}
         transition={{ duration: 5, repeat: Infinity }}
       />
@@ -95,7 +100,7 @@ function Hero({ count }: { count: number }) {
           transition={{ delay: 0.12, duration: 0.5 }}
           className="mt-5 max-w-xl text-[13px] leading-relaxed text-[var(--pt-muted)] md:mt-6 md:text-sm"
         >
-          {`Chronological MCU watch order — ${count} films, series, and specials. Tick what you've seen; progress stays on this device.`}
+          {`Chronological MCU watch order: ${count} films, series, and specials. Tick what you've seen. Your progress stays on this device.`}
         </motion.p>
 
         <motion.div
@@ -170,8 +175,8 @@ function WatchedTick({
       onClick={onToggle}
       aria-pressed={checked}
       aria-label={checked ? `Mark ${title} as not watched` : `Mark ${title} as watched`}
-      title={checked ? "Watched — tap to undo" : "Mark as watched"}
-      className="group/tick absolute left-0 top-5 z-20 flex h-7 w-7 shrink-0 items-center justify-center border-2 border-[var(--pt-ink)] transition-transform hover:scale-105 active:scale-95 sm:top-6 sm:h-8 sm:w-8 md:top-7"
+      title={checked ? "Watched, tap to undo" : "Mark as watched"}
+      className="group/tick absolute left-0 top-5 z-20 flex h-7 w-7 shrink-0 items-center justify-center border-2 border-[var(--pt-ink)] transition-transform after:absolute after:-inset-1.5 after:content-[''] hover:scale-105 active:scale-95 sm:top-6 sm:h-8 sm:w-8 md:top-7"
       style={{
         background: checked ? "#c8ff00" : "#ffffff",
         boxShadow: checked ? "2px 2px 0 #1a1a1a" : "2px 2px 0 #1a1a1a55",
@@ -209,6 +214,8 @@ function TimelineEntry({
   names: CharacterNames;
 }) {
   const accent = PHASE_ACCENT[item.phase] ?? "#e11d2e";
+  const onAccent = DARK_TEXT_PHASES.has(item.phase) ? "#1a1a1a" : "#ffffff";
+  const released = isReleased(item.slug);
 
   return (
     <motion.article
@@ -216,8 +223,6 @@ function TimelineEntry({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15, margin: "40px 0px" }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="scroll-mt-20"
-      id={item.slug}
     >
       <div
         className="pt-hard group grid grid-cols-[108px_minmax(0,1fr)] items-stretch overflow-hidden transition-shadow duration-200 hover:shadow-[6px_6px_0_var(--pt-ink)] sm:grid-cols-[132px_minmax(0,1fr)] md:grid-cols-[152px_minmax(0,1fr)] lg:grid-cols-[168px_minmax(0,1fr)]"
@@ -225,8 +230,8 @@ function TimelineEntry({
       >
         <div className="relative isolate min-h-[168px] w-full self-stretch overflow-hidden border-r-2 border-[var(--pt-ink)] bg-[#111]">
           <div
-            className="absolute left-0 top-0 z-10 border-b-2 border-r-2 border-[var(--pt-ink)] px-1.5 py-0.5 text-[9px] font-bold text-white sm:px-2 sm:py-1 sm:text-[10px]"
-            style={{ background: accent }}
+            className="absolute left-0 top-0 z-10 border-b-2 border-r-2 border-[var(--pt-ink)] px-1.5 py-0.5 text-[9px] font-bold sm:px-2 sm:py-1 sm:text-[10px]"
+            style={{ background: accent, color: onAccent }}
           >
             {String(index + 1).padStart(2, "0")}
           </div>
@@ -239,6 +244,8 @@ function TimelineEntry({
             className="object-cover object-[center_18%] sm:object-center"
             priority={index < 2}
           />
+          {/* The title is the keyboard and screen reader link to the same page */}
+          <Link href={`/movies/${item.slug}`} className="absolute inset-0" tabIndex={-1} aria-hidden />
           {watched && (
             <div className="absolute bottom-0 right-0 z-10 border-l-2 border-t-2 border-[var(--pt-ink)] bg-[var(--pt-lime)] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[var(--pt-ink)]">
               Done
@@ -249,8 +256,8 @@ function TimelineEntry({
         <div className="flex min-w-0 flex-col justify-center p-2.5 sm:p-4 md:p-5">
           <div className="mb-1.5 flex flex-wrap items-center gap-1 sm:mb-2 sm:gap-1.5">
             <span
-              className="border border-[var(--pt-ink)] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white sm:px-2 sm:text-[9px]"
-              style={{ background: accent }}
+              className="border border-[var(--pt-ink)] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider sm:px-2 sm:text-[9px]"
+              style={{ background: accent, color: onAccent }}
             >
               Phase {item.phase}
             </span>
@@ -271,7 +278,9 @@ function TimelineEntry({
           </div>
 
           <h2 className="font-display text-[15px] font-bold leading-snug tracking-tight sm:text-xl md:text-2xl">
-            {item.title}
+            <Link href={`/movies/${item.slug}`} className="hover:underline">
+              {item.title}
+            </Link>
           </h2>
 
           <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[var(--pt-muted)] sm:mt-2 sm:text-[12px] md:text-[13px]">
@@ -279,17 +288,17 @@ function TimelineEntry({
           </p>
 
           <div className="mt-1.5 flex flex-wrap gap-2 text-[10px] text-[var(--pt-faint)] sm:mt-2 sm:gap-3 sm:text-[11px]">
-            <span className="font-semibold text-[var(--pt-ink)]">
-              {item.mediaType === "SERIES" ? `${item.runtime}m` : `${item.runtime} min`}
-            </span>
-            <span style={{ color: accent }} className="font-bold">
-              ★ {item.rating.toFixed(1)}
+            {item.mediaType !== "SERIES" && (
+              <span className="font-semibold text-[var(--pt-ink)]">{item.runtime} min</span>
+            )}
+            <span className="font-bold text-[var(--pt-ink)]">
+              {released ? `★ ${item.rating.toFixed(1)}` : "Not out yet"}
             </span>
             <span className="uppercase tracking-wider">{item.saga}</span>
           </div>
 
           <CharacterStrip slugs={item.featuredCharacters} names={names} />
-          <PremiumWatch title={item.title} />
+          {released && <PremiumWatch title={item.title} />}
         </div>
       </div>
     </motion.article>
@@ -299,10 +308,12 @@ function TimelineEntry({
 function ProgressHud({
   progress,
   count,
+  releasedCount,
   watchedCount,
 }: {
   progress: MotionValue<number>;
   count: number;
+  releasedCount: number;
   watchedCount: number;
 }) {
   const pct = useTransform(progress, (v) => `${Math.round(v * 100)}%`);
@@ -321,7 +332,7 @@ function ProgressHud({
       </div>
       <div className="border-2 border-[var(--pt-ink)] bg-[var(--pt-lime)] px-2.5 py-1.5 shadow-[3px_3px_0_var(--pt-ink)] sm:px-3">
         <span className="text-[10px] font-bold tracking-wide sm:text-[11px]">
-          ✓ {watchedCount}/{count}
+          ✓ {watchedCount}/{releasedCount}
         </span>
       </div>
     </div>
@@ -345,13 +356,17 @@ const TimelineRow = memo(function TimelineRow({
   watched: boolean;
   names: CharacterNames;
 }) {
+  // The link target sits here, not on the article: that one slides 14px into place,
+  // which would leave the row partly under the sticky header.
   return (
-    <div className="relative pl-9 sm:pl-11 md:pl-12">
-      <WatchedTick
-        checked={watched}
-        onToggle={() => toggleWatched(item.slug)}
-        title={item.title}
-      />
+    <div id={item.slug} className="relative scroll-mt-20 pl-9 sm:pl-11 md:pl-12">
+      {isReleased(item.slug) && (
+        <WatchedTick
+          checked={watched}
+          onToggle={() => toggleWatched(item.slug)}
+          title={item.title}
+        />
+      )}
       <TimelineEntry item={item} index={index} total={total} watched={watched} names={names} />
     </div>
   );
@@ -378,12 +393,10 @@ export function AnimatedTimelineShowcase({
     getWatchedServerSnapshot
   );
 
-  // Count only titles that are on the timeline, so slugs left in storage by
+  // Count only released titles on the timeline, so slugs left in storage by
   // older versions of the site can't push the count past the total.
-  const watchedCount = useMemo(
-    () => items.reduce((n, i) => (watched[i.slug] ? n + 1 : n), 0),
-    [items, watched]
-  );
+  const released = useMemo(() => items.filter((i) => isReleased(i.slug)), [items]);
+  const watchedCount = released.filter((i) => watched[i.slug]).length;
   const pathChars = useMemo(() => collectPathCharacters(items), [items]);
   const movies = useMemo(() => items.filter((i) => i.mediaType === "MOVIE").length, [items]);
   const series = useMemo(() => items.filter((i) => i.mediaType === "SERIES").length, [items]);
@@ -393,12 +406,14 @@ export function AnimatedTimelineShowcase({
     <div ref={containerRef} className="premium-timeline relative">
       <TimelineAtmosphere />
       <div className="relative z-10">
+      <DoomsdayBar />
       <TopBanner />
       <PremiumNav />
       <CharacterPathRail characterSlugs={pathChars} names={characterNames} progress={smooth} />
-      <ProgressHud progress={smooth} count={items.length} watchedCount={watchedCount} />
+      <ProgressHud progress={smooth} count={items.length} releasedCount={released.length} watchedCount={watchedCount} />
 
       <SponsorSidebarLayout placement="timeline">
+      <main>
       <Hero count={items.length} />
 
       <div
@@ -428,13 +443,13 @@ export function AnimatedTimelineShowcase({
               item={item}
               index={i}
               total={items.length}
-              watched={Boolean(watched[item.slug])}
+              watched={isReleased(item.slug) && Boolean(watched[item.slug])}
               names={characterNames}
             />
           ))}
         </div>
 
-        <motion.footer
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -449,8 +464,9 @@ export function AnimatedTimelineShowcase({
           <Link href="/characters" className="pt-watch-primary mt-5 inline-flex">
             Meet the characters →
           </Link>
-        </motion.footer>
+        </motion.div>
       </div>
+      </main>
       </SponsorSidebarLayout>
       </div>
       <SiteFooter />

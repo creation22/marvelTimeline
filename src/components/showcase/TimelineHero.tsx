@@ -44,7 +44,7 @@ export function TimelineHero({ itemCount }: { itemCount: number }) {
           className="text-lg md:text-xl max-w-xl text-theme-muted mb-8 leading-relaxed"
         >
           Scroll through {itemCount} films, series & specials. Fire falls from the sky as the saga
-          unfolds — one chapter at a time.
+          unfolds, one chapter at a time.
         </motion.p>
 
         <motion.div
