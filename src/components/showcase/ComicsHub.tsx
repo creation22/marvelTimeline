@@ -8,6 +8,7 @@ import { getTotalComicEntries } from "@/data/comic-reading-orders";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { getComicReadLinks } from "@/lib/comics";
+import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
 import { TopBanner } from "./TopBanner";
 
 const TYPE_LABEL: Record<string, string> = {
@@ -188,6 +189,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
 
   return (
     <div className="premium-timeline relative overflow-x-hidden">
+      <DoomsdayBar />
       <TopBanner />
       <PremiumNav />
 

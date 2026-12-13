@@ -17,6 +17,7 @@ import { SafeNeoImage } from "./SafeNeoImage";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { CharacterPathRail, collectPathCharacters } from "./CharacterPathRail";
+import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
 import { TopBanner } from "./TopBanner";
 
 const TimelineAtmosphere = dynamic(
@@ -390,6 +391,7 @@ export function AnimatedTimelineShowcase({
     <div ref={containerRef} className="premium-timeline relative">
       <TimelineAtmosphere />
       <div className="relative z-10">
+      <DoomsdayBar />
       <TopBanner />
       <PremiumNav />
       <CharacterPathRail characterSlugs={pathChars} names={characterNames} progress={smooth} />

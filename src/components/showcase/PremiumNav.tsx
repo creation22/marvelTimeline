@@ -21,6 +21,16 @@ const SHARE_TEXT = SITE_TAGLINE;
 const links = [
   { href: "/", label: "Timeline" },
   { href: "/characters", label: "Characters" },
+];
+
+/** Everything else lives in the More menu, so the bar still fits a phone. */
+const moreLinks = [
+  { href: "/doomsday", label: "Before Doomsday" },
+  { href: "/guides", label: "Watch guides" },
+  { href: "/planner", label: "Binge planner" },
+  { href: "/infinity-stones", label: "Infinity Stones" },
+  { href: "/events", label: "Major events" },
+  { href: "/quiz", label: "Which Avenger are you?" },
   { href: "/comics", label: "Comics" },
 ];
 
@@ -185,6 +195,61 @@ function ShareMenu() {
  * Sponsor badge. Wide screens: beside the site name, with the tagline.
  * Narrower screens: a thin line under the nav row, so the name and buttons keep their room.
  */
+function MoreMenu({ pathname }: { pathname: string }) {
+  // Remember which page the menu was opened on, so following a link closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const active = moreLinks.some((l) => pathname.startsWith(l.href));
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpenOn(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenOn(null);
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpenOn(open ? null : pathname)}
+        aria-expanded={open}
+        className={cn(
+          "border-2 border-[var(--pt-ink)] px-1.5 py-1 text-[9px] font-semibold uppercase tracking-wider sm:px-3 sm:py-1.5 sm:text-[11px]",
+          active ? "bg-[var(--pt-ink)] text-white" : "bg-white hover:bg-[var(--pt-lime)]"
+        )}
+      >
+        More
+      </button>
+      {open && (
+        <ul className="absolute right-0 top-full z-50 mt-2 w-56 border-2 border-[var(--pt-ink)] bg-white shadow-[4px_4px_0_var(--pt-ink)]">
+          {moreLinks.map((l) => (
+            <li key={l.href} className="border-b border-[var(--pt-ink)]/15 last:border-b-0">
+              <Link
+                href={l.href}
+                onClick={() => setOpenOn(null)}
+                className="block px-3 py-2.5 text-[13px] font-semibold hover:bg-[var(--pt-lime)]"
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function PoweredBySurplus({ compact = false }: { compact?: boolean }) {
   if (compact) {
     return (
@@ -280,6 +345,7 @@ export function PremiumNav() {
                   </Link>
                 );
               })}
+              <MoreMenu pathname={pathname} />
             </nav>
 
             <ShareMenu />

@@ -235,6 +235,28 @@
   background: var(--pt-amber);
 }
 
+.pt-doomsday-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--pt-ink);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pt-doomsday-unit {
+  background: var(--pt-red);
+  padding: 0.15rem 0.35rem;
+  text-transform: none;
+}
+
 .pt-top-banner {
   display: flex;
   align-items: center;

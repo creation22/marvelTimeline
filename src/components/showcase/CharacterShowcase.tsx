@@ -11,6 +11,7 @@ import { SafeNeoImage } from "./SafeNeoImage";
 import { characterHeroOrFallback, moviePosterOrFallback } from "@/lib/images";
 import { getWatchLinks } from "@/lib/watch";
 import { cn } from "@/lib/utils";
+import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
 import { TopBanner } from "./TopBanner";
 
 type Char = CharacterCatalogItem;
@@ -279,6 +280,7 @@ export function CharacterShowcase({
 
   return (
     <div className="premium-timeline relative">
+      <DoomsdayBar />
       <TopBanner />
       <PremiumNav />
 
