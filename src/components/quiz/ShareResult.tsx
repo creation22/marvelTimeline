@@ -4,21 +4,36 @@ import { useState } from "react";
 import type { QuizHero } from "@/data/quiz";
 import { copyText } from "@/lib/clipboard";
 import { SITE_URL } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 /** Only rendered after the quiz is finished, so `navigator` is always there. */
 export function ShareResult({ hero }: { hero: QuizHero }) {
-  const [useNative, setUseNative] = useState(() => typeof navigator.share === "function");
+  const [canShare, setCanShare] = useState(() => typeof navigator.share === "function");
   const [copyStatus, setCopyStatus] = useState("");
 
   const url = `${SITE_URL}/quiz?r=${hero.slug}`;
-  const text = `I got ${hero.name}. Which Avenger are you?`;
+  const text = `I got ${hero.heroName ?? hero.name}. Which Avenger are you?`;
+
+  const links = [
+    { label: "WhatsApp", href: `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, color: "bg-[#25d366]" },
+    {
+      label: "X",
+      href: `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+      color: "bg-[var(--pt-ink)] text-white",
+    },
+    {
+      label: "Facebook",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+      color: "bg-[#0f65d4] text-white",
+    },
+  ];
 
   async function shareNative() {
     try {
       await navigator.share({ title: "Which Avenger are you?", text, url });
     } catch (error) {
-      // AbortError means the person closed the share sheet. Anything else: offer the plain links.
-      if (!(error instanceof DOMException && error.name === "AbortError")) setUseNative(false);
+      // AbortError means the person closed the share sheet. Anything else: the other buttons still work.
+      if (!(error instanceof DOMException && error.name === "AbortError")) setCanShare(false);
     }
   }
 
@@ -26,44 +41,30 @@ export function ShareResult({ hero }: { hero: QuizHero }) {
     setCopyStatus((await copyText(url)) ? "Link copied" : `Could not copy. The link is ${url}`);
   }
 
-  const buttonClass =
-    "inline-flex min-h-11 items-center border-2 border-[var(--pt-ink)] bg-white px-4 text-[13px] font-bold hover:bg-[var(--pt-amber)]";
+  const button =
+    "inline-flex min-h-12 items-center justify-center border-2 border-[var(--pt-ink)] bg-white px-4 text-[13px] font-bold shadow-[3px_3px_0_var(--pt-ink)] transition-[transform,box-shadow] hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_var(--pt-ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
 
   return (
-    <div className="mt-6 border-t-2 border-[var(--pt-ink)] pt-4">
+    <div className="mt-7">
       <h3 className="font-display text-base font-bold">Share your result</h3>
-      <div className="mt-3 flex flex-wrap gap-3">
-        {useNative ? (
-          <button type="button" onClick={shareNative} className={buttonClass}>
-            Share
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+        {links.map(({ label, href, color }) => (
+          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={cn(button, color)}>
+            {label}
+          </a>
+        ))}
+        <button type="button" onClick={copyLink} className={button}>
+          Copy link
+        </button>
+        {canShare && (
+          <button type="button" onClick={shareNative} className={cn(button, "bg-[var(--pt-lime)] max-sm:col-span-2")}>
+            More apps
           </button>
-        ) : (
-          <>
-            <a
-              href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClass}
-            >
-              WhatsApp
-            </a>
-            <a
-              href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClass}
-            >
-              X
-            </a>
-            <button type="button" onClick={copyLink} className={buttonClass}>
-              Copy link
-            </button>
-            <p role="status" className="min-h-5 w-full text-[12px] text-[var(--pt-muted)] [overflow-wrap:anywhere]">
-              {copyStatus}
-            </p>
-          </>
         )}
       </div>
+      <p role="status" className="mt-2 min-h-5 text-[12px] text-[var(--pt-muted)] [overflow-wrap:anywhere]">
+        {copyStatus}
+      </p>
     </div>
   );
 }

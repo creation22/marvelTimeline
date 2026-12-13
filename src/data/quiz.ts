@@ -23,6 +23,12 @@ export interface QuizHero {
   slug: HeroSlug;
   name: string;
   heroName?: string;
+  /** Fills the card frame, the progress slots and the score bars. Ink text has to stay readable on it. */
+  color: string;
+  /** One short line printed on the card */
+  line: string;
+  /** object-position that keeps the face in view on the card */
+  focus: string;
   why: string;
   /** The hero's watch guide, or a good first title when there is no guide */
   watchLink: { href: string; label: string };
@@ -110,6 +116,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
 export const QUIZ_HEROES: QuizHero[] = [
   {
     slug: "tony-stark",
+    color: "#ffc21a",
+    line: "Fixes it before you ask.",
+    focus: "50% 0%",
     name: "Tony Stark",
     heroName: "Iron Man",
     why: "You see a problem and your hands are already moving. You like things to work better than they did yesterday, and you are not shy about saying how. Under the jokes, you worry about the people you are trying to protect.",
@@ -117,6 +126,9 @@ export const QUIZ_HEROES: QuizHero[] = [
   },
   {
     slug: "steve-rogers",
+    color: "#5aa9ff",
+    line: "Shows up early. Stays until the end.",
+    focus: "50% 4%",
     name: "Steve Rogers",
     heroName: "Captain America",
     why: "People trust you because you do what you said you would do. You would rather have an awkward talk than leave something wrong. You do not need to be the loudest person in the room to be the one others follow.",
@@ -124,12 +136,18 @@ export const QUIZ_HEROES: QuizHero[] = [
   },
   {
     slug: "thor",
+    color: "#45e3e0",
+    line: "Walks in and the room gets louder.",
+    focus: "50% 0%",
     name: "Thor",
     why: "You bring energy with you, and a room feels bigger when you walk in. You like good food, good company and saying what you think. When a friend needs you, you turn up in person.",
     watchLink: { href: "/guides/thor", label: "Thor movies in order" },
   },
   {
     slug: "bruce-banner",
+    color: "#6edb4a",
+    line: "Calm, until it really matters.",
+    focus: "60% 10%",
     name: "Bruce Banner",
     heroName: "Hulk",
     why: "You think before you act, and you know when to step back for a minute. You are easy to be around and you notice what could go wrong. People should not mistake your calm for having no strong feelings.",
@@ -137,6 +155,9 @@ export const QUIZ_HEROES: QuizHero[] = [
   },
   {
     slug: "natasha-romanoff",
+    color: "#d5d9e2",
+    line: "Knows more than they let on.",
+    focus: "50% 4%",
     name: "Natasha Romanoff",
     heroName: "Black Widow",
     why: "You read a room quickly and keep most of what you learn to yourself. When a plan falls apart, you carry on as if that was the plan. Only a few people know you well, and you would do a lot for them.",
@@ -144,6 +165,9 @@ export const QUIZ_HEROES: QuizHero[] = [
   },
   {
     slug: "clint-barton",
+    color: "#b98cff",
+    line: "Job done. Home by dinner.",
+    focus: "50% 0%",
     name: "Clint Barton",
     heroName: "Hawkeye",
     why: "You are practical, prepared and hard to impress. You get the job done without a speech, and then you want to go home. The people you love come before everything else on the list.",
@@ -151,6 +175,9 @@ export const QUIZ_HEROES: QuizHero[] = [
   },
   {
     slug: "peter-parker",
+    color: "#ff6b5e",
+    line: "Says yes first. Checks the time later.",
+    focus: "50% 0%",
     name: "Peter Parker",
     heroName: "Spider-Man",
     why: "You say yes to helping before you have checked if you have time. You talk a lot when you are excited and worry a lot when you get something wrong. Both come from the same place: you really care.",
@@ -158,6 +185,9 @@ export const QUIZ_HEROES: QuizHero[] = [
   },
   {
     slug: "wanda-maximoff",
+    color: "#ff5fa8",
+    line: "Feels everything. Forgets nothing.",
+    focus: "50% 100%",
     name: "Wanda Maximoff",
     heroName: "Scarlet Witch",
     why: "You feel things deeply and you remember them. Home matters to you, and home mostly means people. You have a big imagination, and you use it to make life warmer for the ones you love.",
