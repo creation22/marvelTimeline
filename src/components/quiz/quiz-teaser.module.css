@@ -1,0 +1,161 @@
+/* Card sizes are set in em, so --card is the only number that changes between layouts. */
+.box {
+  --card: 11px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  overflow: hidden;
+  border: 2px solid var(--pt-ink);
+  box-shadow: 4px 4px 0 var(--pt-red);
+  padding: 1.1rem 1rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at var(--glow), rgba(255, 190, 70, 0.95), rgba(236, 60, 50, 0.6) 26%, transparent 62%),
+    repeating-conic-gradient(from 4deg at var(--glow), rgba(255, 255, 255, 0.055) 0 8deg, transparent 8deg 16deg),
+    linear-gradient(160deg, #2a1c5e, #120e26 62%);
+  --glow: 24% 50%;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out;
+}
+
+.box:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--pt-red);
+}
+
+.fan {
+  position: relative;
+  flex-shrink: 0;
+  width: 13.2em;
+  height: 10.4em;
+  font-size: var(--card);
+}
+
+.card {
+  position: absolute;
+  top: 0.5em;
+  left: calc(50% - 2.9em);
+  width: 5.8em;
+  height: 9.3em;
+  overflow: hidden;
+  border: 0.16em solid var(--pt-ink);
+  border-radius: 0.6em;
+  padding: 0.24em;
+  background: linear-gradient(125deg, var(--metal), #fff 18%, var(--metal) 34% 52%, #fff 64%, var(--metal) 78%);
+  box-shadow: 0 0.35em 0.8em rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s ease-out;
+}
+
+.left {
+  transform: translate(-3.6em, 0.4em) rotate(-13deg);
+}
+
+.right {
+  transform: translate(3.6em, 0.4em) rotate(13deg);
+}
+
+.middle {
+  transform: translateY(-0.45em);
+}
+
+.box:hover .left {
+  transform: translate(-3.9em, 0.55em) rotate(-17deg);
+}
+
+.box:hover .right {
+  transform: translate(3.9em, 0.55em) rotate(17deg);
+}
+
+.box:hover .middle {
+  transform: translateY(-0.8em) scale(1.05);
+}
+
+.face {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border: 0.1em solid var(--pt-ink);
+  border-radius: 0.34em;
+  background: #14121a;
+}
+
+.mystery {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 0.1em solid var(--pt-ink);
+  border-radius: 0.34em;
+  background: repeating-conic-gradient(from 5deg at 50% 46%, #e11d2e 0 10deg, #c31424 10deg 20deg);
+}
+
+.mystery span {
+  font-size: 5.6em;
+  font-weight: 700;
+  line-height: 1;
+  -webkit-text-stroke: 0.09em var(--pt-ink);
+  paint-order: stroke fill;
+}
+
+.title {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.action {
+  display: inline-block;
+  margin-top: 0.75rem;
+  border: 2px solid var(--pt-ink);
+  background: var(--pt-amber);
+  padding: 0.45rem 0.8rem;
+  color: var(--pt-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.box:hover .action {
+  background: #fff;
+}
+
+@media (max-width: 359px) {
+  .box {
+    --card: 8.5px;
+    gap: 0.8rem;
+  }
+  .title {
+    font-size: 1.05rem;
+  }
+}
+
+/* Beside the heading: cards on top, text underneath */
+@media (min-width: 1024px) {
+  .box {
+    --card: 14px;
+    --glow: 50% 36%;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.2rem 0.9rem 1.15rem;
+    text-align: center;
+  }
+}
+
+@media (min-width: 1400px) {
+  .box {
+    --card: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .card {
+    transition: none;
+  }
+}

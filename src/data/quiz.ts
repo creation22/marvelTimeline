@@ -1,16 +1,11 @@
-export type HeroSlug =
-  | "tony-stark"
-  | "steve-rogers"
-  | "thor"
-  | "bruce-banner"
-  | "natasha-romanoff"
-  | "clint-barton"
-  | "peter-parker"
-  | "wanda-maximoff";
+export const TRAITS = ["courage", "brains", "heart", "humor", "calm", "loyalty", "rebel", "ambition"] as const;
+
+export type Trait = (typeof TRAITS)[number];
 
 export interface QuizAnswer {
   text: string;
-  points: Partial<Record<HeroSlug, number>>;
+  /** What the answer says about you. The first trait is the main one and picks the stamp on the card. */
+  points: Partial<Record<Trait, number>>;
 }
 
 export interface QuizQuestion {
@@ -18,149 +13,95 @@ export interface QuizQuestion {
   answers: QuizAnswer[];
 }
 
-export interface QuizHero {
-  /** Character slug, also used in shared links (/quiz?r=thor) */
-  slug: HeroSlug;
-  name: string;
-  heroName?: string;
-  why: string;
-  /** The hero's watch guide, or a good first title when there is no guide */
-  watchLink: { href: string; label: string };
-}
-
-/**
- * Every question scores all eight heroes once: four get 2 points, four get 1.
- * Across the quiz each hero has four 2s and four 1s, which keeps the results balanced.
- */
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
-    question: "You have a free Saturday and no plans. What happens?",
+    question: "Aliens attack your city. What do you do first?",
     answers: [
-      { text: "Fixing one small thing turns into taking the whole thing apart.", points: { "tony-stark": 2, "bruce-banner": 1 } },
-      { text: "A long walk on your own, with no route in mind.", points: { "natasha-romanoff": 2, "steve-rogers": 1 } },
-      { text: "You message everyone you know. Someone will be up for something.", points: { thor: 2, "peter-parker": 1 } },
-      { text: "Old episodes of a show you have already seen twice.", points: { "wanda-maximoff": 2, "clint-barton": 1 } },
+      { text: "Run in and get people out.", points: { courage: 3, heart: 1 } },
+      { text: "Stop, look, and make a plan.", points: { brains: 2, calm: 2 } },
+      { text: "Call my team. We go in together.", points: { loyalty: 3, courage: 1 } },
+      { text: "Go straight for their leader.", points: { ambition: 2, rebel: 1, courage: 1 } },
     ],
   },
   {
-    question: "The group chat cannot agree on where to eat. What do you do?",
+    question: "You find an Infinity Stone. Now what?",
     answers: [
-      { text: "Say you are happy with anything, and mean it.", points: { "bruce-banner": 2, thor: 1 } },
-      { text: "Start a poll with too many options, then say sorry for the poll.", points: { "peter-parker": 2, "tony-stark": 1 } },
-      { text: "Suggest the usual place. It has never let you down.", points: { "steve-rogers": 2, "wanda-maximoff": 1 } },
-      { text: "Send one place and one time. Whoever comes, comes.", points: { "clint-barton": 2, "natasha-romanoff": 1 } },
+      { text: "Hide it. Nobody should have this much power.", points: { calm: 3, heart: 1 } },
+      { text: "Study it. I need to know how it works.", points: { brains: 3, ambition: 1 } },
+      { text: "Use it. I know what I would fix.", points: { ambition: 3, rebel: 1 } },
+      { text: "Put it on a ring. It looks great on me.", points: { humor: 3, rebel: 1 } },
     ],
   },
   {
-    question: "A friend is moving house. How do you help?",
+    question: "Your best friend joins the other side. What do you do?",
     answers: [
-      { text: "Make the new place feel like home before they have sat down.", points: { "wanda-maximoff": 2, thor: 1 } },
-      { text: "Turn up ten minutes early and stay until the last box is in.", points: { "steve-rogers": 2, "clint-barton": 1 } },
-      { text: "Label the boxes and watch over anything that could break.", points: { "bruce-banner": 2, "natasha-romanoff": 1 } },
-      { text: "Find a faster way to do it, then tell everyone about it.", points: { "tony-stark": 2, "peter-parker": 1 } },
+      { text: "Never give up on them. I will bring them back.", points: { loyalty: 3, heart: 1 } },
+      { text: "Face them, even if it breaks my heart.", points: { courage: 3, calm: 1 } },
+      { text: "Find out why. There is more to this.", points: { brains: 2, heart: 1, calm: 1 } },
+      { text: "Listen. Maybe my side is the wrong one.", points: { rebel: 3, heart: 1 } },
     ],
   },
   {
-    question: "You are at a party where you only know one person.",
+    question: "You are ordered to stay back, but people need help.",
     answers: [
-      { text: "You end up in the kitchen, helping the host.", points: { "peter-parker": 2, "steve-rogers": 1 } },
-      { text: "You have one good chat, then head home while it is still early.", points: { "clint-barton": 2, "wanda-maximoff": 1 } },
-      { text: "You have met half the room before your drink is finished.", points: { thor: 2, "tony-stark": 1 } },
-      { text: "You find a good spot and work out who everyone is.", points: { "natasha-romanoff": 2, "bruce-banner": 1 } },
+      { text: "I go anyway. Orders can wait.", points: { rebel: 3, courage: 1 } },
+      { text: "I find a clever way that breaks no rules.", points: { brains: 3, humor: 1 } },
+      { text: "I stay. My team needs to trust me.", points: { loyalty: 2, calm: 2 } },
+      { text: "I take over. I should be giving the orders.", points: { ambition: 3, courage: 1 } },
     ],
   },
   {
-    question: "The printer dies five minutes before your meeting.",
+    question: "What makes you really angry?",
     answers: [
-      { text: "You already have a spare copy. You always do.", points: { "clint-barton": 2, "steve-rogers": 1 } },
-      { text: "You step away for a minute, then try again calmly.", points: { "bruce-banner": 2, "wanda-maximoff": 1 } },
-      { text: "You do the meeting without the pages. Nobody notices.", points: { "natasha-romanoff": 2, thor: 1 } },
-      { text: "You have the back off it before anyone finds the manual.", points: { "tony-stark": 2, "peter-parker": 1 } },
+      { text: "Strong people hurting weak people.", points: { heart: 3, courage: 1 } },
+      { text: "Someone hurting my family or friends.", points: { loyalty: 3, rebel: 1 } },
+      { text: "Being told what I can and cannot do.", points: { rebel: 2, ambition: 2 } },
+      { text: "Not much. I stay cool.", points: { calm: 3, humor: 1 } },
     ],
   },
   {
-    question: "What are your messages usually like?",
+    question: "You can have one power. Which one?",
     answers: [
-      { text: "Three in a row, because you thought of something else.", points: { "peter-parker": 2, "tony-stark": 1 } },
-      { text: "Rare. You would much rather call.", points: { thor: 2, "clint-barton": 1 } },
-      { text: "Long ones, often late at night.", points: { "wanda-maximoff": 2, "natasha-romanoff": 1 } },
-      { text: "Full sentences, checked before you send them.", points: { "steve-rogers": 2, "bruce-banner": 1 } },
+      { text: "Super strength. I will stand in front.", points: { courage: 3, loyalty: 1 } },
+      { text: "The smartest mind on Earth.", points: { brains: 3, calm: 1 } },
+      { text: "Feeling and healing other people's pain.", points: { heart: 3, calm: 1 } },
+      { text: "Magic that can change anything.", points: { ambition: 2, rebel: 1, humor: 1 } },
     ],
   },
   {
-    question: "You made a mistake at work and nobody has spotted it.",
+    question: "What would your team say about you?",
     answers: [
-      { text: "Put it right quietly and leave it there.", points: { "natasha-romanoff": 2, "clint-barton": 1 } },
-      { text: "Own up straight away, even if it is awkward.", points: { "steve-rogers": 2, thor: 1 } },
-      { text: "Fix it, then set something up so it cannot happen again.", points: { "tony-stark": 2, "bruce-banner": 1 } },
-      { text: "Think about it all weekend, then tell everyone on Monday.", points: { "peter-parker": 2, "wanda-maximoff": 1 } },
+      { text: "The funny one.", points: { humor: 3, heart: 1 } },
+      { text: "The one who is always there.", points: { loyalty: 3, heart: 1 } },
+      { text: "The quiet one who sees everything.", points: { calm: 2, brains: 2 } },
+      { text: "The one in charge.", points: { ambition: 3, courage: 1 } },
     ],
   },
   {
-    question: "What makes a good holiday?",
+    question: "You lost a big fight. What do you do that night?",
     answers: [
-      { text: "Somewhere lively with very good food.", points: { thor: 2, "tony-stark": 1 } },
-      { text: "The same place as last year. You know where everything is.", points: { "clint-barton": 2, "steve-rogers": 1 } },
-      { text: "Wherever the people you miss are.", points: { "wanda-maximoff": 2, "peter-parker": 1 } },
-      { text: "Somewhere quiet, with a few books and no signal.", points: { "bruce-banner": 2, "natasha-romanoff": 1 } },
+      { text: "Make jokes, so nobody sees it hurt.", points: { humor: 3, calm: 1 } },
+      { text: "Check that everyone else is okay.", points: { heart: 3, loyalty: 1 } },
+      { text: "Build something better for next time.", points: { brains: 3, ambition: 1 } },
+      { text: "Go back alone and finish it.", points: { courage: 2, rebel: 2 } },
     ],
   },
-];
-
-export const QUIZ_HEROES: QuizHero[] = [
   {
-    slug: "tony-stark",
-    name: "Tony Stark",
-    heroName: "Iron Man",
-    why: "You see a problem and your hands are already moving. You like things to work better than they did yesterday, and you are not shy about saying how. Under the jokes, you worry about the people you are trying to protect.",
-    watchLink: { href: "/guides/iron-man", label: "Iron Man movies in order" },
+    question: "The fighting is over for good. What do you want now?",
+    answers: [
+      { text: "A quiet house, far away from everyone.", points: { calm: 3, rebel: 1 } },
+      { text: "A long table with all my people around it.", points: { loyalty: 2, heart: 1, humor: 1 } },
+      { text: "To lead, and build a better world.", points: { ambition: 3, brains: 1 } },
+      { text: "The open road and no plan.", points: { rebel: 2, humor: 2 } },
+    ],
   },
   {
-    slug: "steve-rogers",
-    name: "Steve Rogers",
-    heroName: "Captain America",
-    why: "People trust you because you do what you said you would do. You would rather have an awkward talk than leave something wrong. You do not need to be the loudest person in the room to be the one others follow.",
-    watchLink: { href: "/guides/captain-america", label: "Captain America movies in order" },
-  },
-  {
-    slug: "thor",
-    name: "Thor",
-    why: "You bring energy with you, and a room feels bigger when you walk in. You like good food, good company and saying what you think. When a friend needs you, you turn up in person.",
-    watchLink: { href: "/guides/thor", label: "Thor movies in order" },
-  },
-  {
-    slug: "bruce-banner",
-    name: "Bruce Banner",
-    heroName: "Hulk",
-    why: "You think before you act, and you know when to step back for a minute. You are easy to be around and you notice what could go wrong. People should not mistake your calm for having no strong feelings.",
-    watchLink: { href: "/movies/the-incredible-hulk", label: "Start with The Incredible Hulk" },
-  },
-  {
-    slug: "natasha-romanoff",
-    name: "Natasha Romanoff",
-    heroName: "Black Widow",
-    why: "You read a room quickly and keep most of what you learn to yourself. When a plan falls apart, you carry on as if that was the plan. Only a few people know you well, and you would do a lot for them.",
-    watchLink: { href: "/guides/black-widow", label: "Black Widow movies in order" },
-  },
-  {
-    slug: "clint-barton",
-    name: "Clint Barton",
-    heroName: "Hawkeye",
-    why: "You are practical, prepared and hard to impress. You get the job done without a speech, and then you want to go home. The people you love come before everything else on the list.",
-    watchLink: { href: "/movies/the-avengers", label: "Start with The Avengers" },
-  },
-  {
-    slug: "peter-parker",
-    name: "Peter Parker",
-    heroName: "Spider-Man",
-    why: "You say yes to helping before you have checked if you have time. You talk a lot when you are excited and worry a lot when you get something wrong. Both come from the same place: you really care.",
-    watchLink: { href: "/guides/spider-man", label: "Spider-Man movies in order" },
-  },
-  {
-    slug: "wanda-maximoff",
-    name: "Wanda Maximoff",
-    heroName: "Scarlet Witch",
-    why: "You feel things deeply and you remember them. Home matters to you, and home mostly means people. You have a big imagination, and you use it to make life warmer for the ones you love.",
-    watchLink: { href: "/movies/avengers-age-of-ultron", label: "Start with Avengers: Age of Ultron" },
+    question: "To save everyone, one person must give up everything.",
+    answers: [
+      { text: "It is me. I do not even think about it.", points: { courage: 3, heart: 1 } },
+      { text: "It is me, and I go out with a joke.", points: { humor: 3, courage: 1 } },
+      { text: "Nobody goes alone. We stand together.", points: { loyalty: 3, heart: 1 } },
+      { text: "I do not accept that. I will find another way.", points: { rebel: 2, brains: 2 } },
+    ],
   },
 ];

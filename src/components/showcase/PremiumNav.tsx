@@ -31,7 +31,7 @@ const moreLinks = [
   { href: "/planner", label: "Binge planner" },
   { href: "/infinity-stones", label: "Infinity Stones" },
   { href: "/events", label: "Major events" },
-  { href: "/quiz", label: "Which Avenger are you?" },
+  { href: "/quiz", label: "Character quiz" },
   { href: "/comics", label: "Comics" },
 ];
 
