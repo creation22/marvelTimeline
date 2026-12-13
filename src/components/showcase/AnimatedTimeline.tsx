@@ -5,9 +5,11 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import type { CatalogItem } from "@/data/catalog";
+import { SPONSOR_SLOTS } from "@/data/sponsors";
 import { characterThumb, moviePosterOrFallback } from "@/lib/images";
 import { isReleased } from "@/lib/release";
 import { getWatchLinks } from "@/lib/watch";
+import { cn } from "@/lib/utils";
 import {
   getWatchedServerSnapshot,
   getWatchedSnapshot,
@@ -15,7 +17,7 @@ import {
   toggleWatched,
 } from "@/lib/watch-progress";
 import { SafeNeoImage } from "./SafeNeoImage";
-import { SponsorRow } from "./SponsorSection";
+import { SponsorRow, SponsorSidebarLayout } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { CharacterPathRail, collectPathCharacters } from "./CharacterPathRail";
@@ -70,7 +72,7 @@ function PremiumWatch({ title }: { title: string }) {
 
 function Hero({ count }: { count: number }) {
   return (
-    <section className="relative overflow-hidden px-3 pb-8 pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12 lg:pb-9 lg:pt-9">
+    <section className="relative overflow-hidden px-3 pb-8 pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12 lg:pb-9 lg:pt-9 xl:overflow-visible">
       <motion.div
         className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#2b6cff]/15 blur-3xl motion-reduce:hidden"
         animate={{ opacity: [0.4, 0.7, 0.4] }}
@@ -83,13 +85,13 @@ function Hero({ count }: { count: number }) {
       />
 
       {/* The right padding lines the quiz link up with the list below. */}
-      <div className="relative z-10 mx-auto max-w-6xl lg:flex lg:items-center lg:justify-between lg:gap-6 lg:pr-26 xl:pr-32">
+      <div className="relative z-10 mx-auto max-w-6xl lg:flex lg:items-center lg:justify-between lg:gap-6 lg:pr-26 xl:pr-56 2xl:pr-32">
         <div className="lg:shrink-0">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[clamp(2.1rem,9vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] lg:max-xl:text-[4.75rem]"
+            className="font-display text-[clamp(2.1rem,9vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] lg:max-2xl:text-[4.75rem]"
           >
             MARVEL{" "}
             <span className="text-[var(--pt-red)]">TIMELINE</span>
@@ -126,7 +128,7 @@ function Hero({ count }: { count: number }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="mt-6 sm:mr-20 sm:max-w-md md:mr-24 lg:mr-0 lg:mt-6 lg:max-w-68 lg:flex-1 min-[85rem]:mt-0"
+          className="mt-6 sm:mr-20 sm:max-w-md md:mr-24 lg:mr-0 lg:mt-6 lg:max-w-68 lg:flex-1 xl:mt-0"
         >
           <QuizTeaser />
         </motion.div>
@@ -423,10 +425,17 @@ export function AnimatedTimelineShowcase({
       <CharacterPathRail characterSlugs={pathChars} names={characterNames} progress={smooth} />
       <ProgressHud progress={smooth} count={items.length} releasedCount={released.length} watchedCount={watchedCount} />
 
+      <SponsorSidebarLayout placement="timeline">
       <main>
       <Hero count={items.length} />
 
-      <div className="mx-auto max-w-6xl px-3 pb-28 sm:px-4 sm:pb-28 sm:pr-20 md:px-6 md:pb-32 md:pr-28 lg:pr-32">
+      <div
+        className={cn(
+          "mx-auto max-w-6xl px-3 pb-28 sm:px-4 sm:pb-28 sm:pr-20 md:px-6 md:pb-32 md:pr-28 lg:pr-32",
+          // The sponsor sidebar moves the list right, so keep it clear of the character rail's labels
+          SPONSOR_SLOTS.timeline.length > 0 && "xl:pr-56 2xl:pr-32"
+        )}
+      >
         <SponsorRow placement="timeline" className="mb-6 sm:mb-8" />
 
         <div className="mb-6 grid grid-cols-4 gap-2 sm:mb-8 sm:gap-3">
@@ -471,6 +480,7 @@ export function AnimatedTimelineShowcase({
         </motion.div>
       </div>
       </main>
+      </SponsorSidebarLayout>
       </div>
       <SiteFooter />
     </div>

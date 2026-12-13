@@ -5,7 +5,9 @@
  * Free a slot:   put `null` back. It shows as open, with a contact link.
  * Hide a page's sponsors: leave its list empty.
  *
- * The slots show as a row on screens below 1280px. Wider screens show no sponsors.
+ * Wide screens (1280px and up) show the slots in a sidebar that stays in view
+ * while scrolling. Keep to 3 per page: a 4th falls off the bottom of short
+ * laptop screens. Narrower screens show them as a row above the number boxes.
  *
  * Example:
  *   {
