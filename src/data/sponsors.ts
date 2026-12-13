@@ -33,10 +33,11 @@ export interface Sponsor {
   cta?: string;
 }
 
-export type SponsorPlacement = "timeline" | "characters" | "comics";
+export type SponsorPlacement = "timeline" | "characters" | "comics" | "shop";
 
 export const SPONSOR_SLOTS: Record<SponsorPlacement, (Sponsor | null)[]> = {
   timeline: [null, null, null],
   characters: [null, null, null],
   comics: [null, null, null],
+  shop: [null, null, null],
 };

@@ -1,61 +1,63 @@
 /**
- * "Shop by hero" on the comics page. Every hero gets the same list of product
- * types, and the Amazon searches are built from the two lists below.
+ * The shop's hero filter. Picking a hero shows our products about them, plus
+ * Amazon searches for every product type in the second list below.
  *
  * Add a hero: one line. `search` is only needed when the name alone finds the
- * wrong things ("Vision", "The Thing").
+ * wrong things on Amazon ("Vision", "The Thing").
  */
 export interface ShopHero {
   name: string;
   search?: string;
+  /** Other words in our product list that mean this hero */
+  also?: string[];
   /** LEGO has made sets or minifigures of this hero */
   lego?: boolean;
 }
 
 export const SHOP_HEROES: ShopHero[] = [
   { name: "Spider-Man", lego: true },
-  { name: "Iron Man", lego: true },
+  { name: "Iron Man", also: ["Tony", "Hulkbuster", "Arc reactor"], lego: true },
   { name: "Captain America", lego: true },
-  { name: "Thor", search: "Thor Marvel", lego: true },
-  { name: "Hulk", lego: true },
-  { name: "Black Widow", search: "Black Widow Marvel", lego: true },
-  { name: "Hawkeye", search: "Hawkeye Marvel", lego: true },
-  { name: "Doctor Doom", lego: true },
+  { name: "Thor", also: ["Mjolnir", "Stormbreaker"], search: "Thor Marvel", lego: true },
+  { name: "Hulk", also: ["Hulkbuster", "Maestro"], lego: true },
+  { name: "Black Widow", also: ["Natasha"], search: "Black Widow Marvel", lego: true },
+  { name: "Hawkeye", also: ["Clint"], search: "Hawkeye Marvel", lego: true },
+  { name: "Doctor Doom", also: ["Doom"], lego: true },
   { name: "Doctor Strange", lego: true },
-  { name: "Scarlet Witch", lego: true },
-  { name: "Vision", search: "Vision Marvel Avengers", lego: true },
-  { name: "Black Panther", search: "Black Panther Marvel", lego: true },
-  { name: "Winter Soldier", lego: true },
-  { name: "Sam Wilson", search: "Sam Wilson Captain America", lego: true },
+  { name: "Scarlet Witch", also: ["Wanda", "WandaVision"], lego: true },
+  { name: "Vision", also: ["WandaVision"], search: "Vision Marvel Avengers", lego: true },
+  { name: "Black Panther", also: ["Wakanda"], search: "Black Panther Marvel", lego: true },
+  { name: "Winter Soldier", also: ["Bucky"], lego: true },
+  { name: "Sam Wilson", also: ["Falcon", "Brave New World"], search: "Sam Wilson Captain America", lego: true },
   { name: "Loki", search: "Loki Marvel", lego: true },
-  { name: "Thanos", lego: true },
-  { name: "Wolverine", search: "Wolverine Marvel", lego: true },
+  { name: "Thanos", also: ["Infinity Gauntlet"], lego: true },
+  { name: "Wolverine", also: ["Logan", "X-23"], search: "Wolverine Marvel", lego: true },
   { name: "Deadpool", lego: true },
-  { name: "Miles Morales", lego: true },
-  { name: "Spider-Gwen", lego: true },
-  { name: "Venom", search: "Venom Marvel", lego: true },
+  { name: "Miles Morales", also: ["Miles", "Spider-Verse"], lego: true },
+  { name: "Spider-Gwen", also: ["Spider-Verse"], lego: true },
+  { name: "Venom", also: ["Venomnibus"], search: "Venom Marvel", lego: true },
   { name: "Carnage", search: "Carnage Marvel", lego: true },
   { name: "Green Goblin", lego: true },
-  { name: "Mr. Fantastic", search: "Mister Fantastic", lego: true },
-  { name: "Invisible Woman", search: "Invisible Woman Marvel", lego: true },
-  { name: "Human Torch", search: "Human Torch Marvel", lego: true },
-  { name: "The Thing", search: "The Thing Fantastic Four", lego: true },
+  { name: "Mr. Fantastic", also: ["Fantastic Four", "Reed"], search: "Mister Fantastic", lego: true },
+  { name: "Invisible Woman", also: ["Fantastic Four"], search: "Invisible Woman Marvel", lego: true },
+  { name: "Human Torch", also: ["Fantastic Four"], search: "Human Torch Marvel", lego: true },
+  { name: "The Thing", also: ["Fantastic Four"], search: "The Thing Fantastic Four", lego: true },
   { name: "Silver Surfer", lego: true },
   { name: "Galactus", lego: true },
   { name: "Cyclops", search: "Cyclops X-Men", lego: true },
-  { name: "Jean Grey", search: "Jean Grey X-Men", lego: true },
+  { name: "Jean Grey", also: ["Phoenix"], search: "Jean Grey X-Men", lego: true },
   { name: "Storm", search: "Storm X-Men", lego: true },
   { name: "Rogue", search: "Rogue X-Men", lego: true },
   { name: "Gambit", search: "Gambit X-Men", lego: true },
   { name: "Magneto", lego: true },
   { name: "Nightcrawler", search: "Nightcrawler X-Men" },
-  { name: "Star-Lord", lego: true },
-  { name: "Gamora", lego: true },
-  { name: "Rocket", search: "Rocket Raccoon", lego: true },
-  { name: "Groot", lego: true },
+  { name: "Star-Lord", also: ["Guardians of the Galaxy"], lego: true },
+  { name: "Gamora", also: ["Guardians of the Galaxy"], lego: true },
+  { name: "Rocket", also: ["Guardians of the Galaxy"], search: "Rocket Raccoon", lego: true },
+  { name: "Groot", also: ["Guardians of the Galaxy"], lego: true },
   { name: "Ant-Man", lego: true },
-  { name: "Captain Marvel", lego: true },
-  { name: "Ms. Marvel", search: "Ms Marvel Kamala Khan", lego: true },
+  { name: "Captain Marvel", also: ["Carol", "Marvels 2023"], lego: true },
+  { name: "Ms. Marvel", also: ["Kamala", "Marvels 2023"], search: "Ms Marvel Kamala Khan", lego: true },
   { name: "War Machine", search: "War Machine Marvel", lego: true },
   { name: "Daredevil", lego: true },
   { name: "Punisher", search: "Punisher Marvel" },
@@ -63,10 +65,10 @@ export const SHOP_HEROES: ShopHero[] = [
   { name: "Ghost Rider", search: "Ghost Rider Marvel", lego: true },
   { name: "Blade", search: "Blade Marvel", lego: true },
   { name: "She-Hulk", lego: true },
-  { name: "Yelena Belova", lego: true },
-  { name: "Sentry", search: "Sentry Marvel", lego: true },
+  { name: "Yelena Belova", also: ["Yelena", "Thunderbolts Marvel"], lego: true },
+  { name: "Sentry", also: ["Thunderbolts Marvel"], search: "Sentry Marvel", lego: true },
   { name: "Shang-Chi", lego: true },
-  { name: "Agatha Harkness", lego: true },
+  { name: "Agatha Harkness", also: ["Agatha"], lego: true },
   { name: "Kang", search: "Kang the Conqueror", lego: true },
   { name: "Ultron", lego: true },
 ];

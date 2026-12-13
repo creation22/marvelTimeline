@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { ComicReadingOrder, ComicEntry } from "@/data/comic-reading-orders";
 import { getTotalComicEntries } from "@/data/comic-reading-orders";
 import { AMAZON_DISCLOSURE, isAffiliate, useAmazonStore } from "@/lib/amazon";
-import { MarvelShop } from "./MarvelShop";
 import { SponsorRow, SponsorSidebarLayout } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
@@ -236,7 +235,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
         <div className="mb-5 flex flex-col gap-2.5 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <input
             type="search"
-            placeholder="Search comics or products..."
+            placeholder="Search comics or orders..."
             value={filter}
             onChange={(e) => {
               setFilter(e.target.value);
@@ -253,9 +252,9 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             <span className="sm:hidden">Marvel Unlimited ↗</span>
             <span className="hidden sm:inline">Open Marvel Unlimited ↗</span>
           </a>
-          <a href="#shop" className="pt-watch-secondary w-full justify-center sm:w-auto">
-            Shop Marvel ↓
-          </a>
+          <Link href="/shop?type=comics" className="pt-watch-secondary w-full justify-center sm:w-auto">
+            Buy comics in the shop →
+          </Link>
         </div>
 
         <div className="mb-5 border-2 border-[var(--pt-ink)] bg-[var(--pt-lime)]/40 px-3 py-2.5 text-[11px] leading-relaxed text-[var(--pt-ink)] shadow-[3px_3px_0_var(--pt-ink)] sm:mb-6 sm:px-4 sm:py-3 sm:text-[12px]">
@@ -289,12 +288,16 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
           ))}
           {filtered.length === 0 && (
             <p className="pt-hard p-5 text-center text-sm text-[var(--pt-muted)] sm:p-6">
-              No comics in our reading orders match. Try the shop below.
+              No comics in our reading orders match.{" "}
+              <Link
+                href={`/shop?q=${encodeURIComponent(filter.trim())}`}
+                className="font-bold text-[var(--pt-ink)] underline underline-offset-2"
+              >
+                Look in the shop
+              </Link>
             </p>
           )}
         </div>
-
-        <MarvelShop query={query} />
 
         <footer className="pt-hard mt-8 p-5 text-center sm:mt-10 sm:p-6 md:p-8">
           <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">

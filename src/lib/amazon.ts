@@ -27,10 +27,51 @@ export function isAffiliate(store: AmazonStore): boolean {
   return AMAZON_STORES[store].tag !== "";
 }
 
-export function amazonSearchUrl(store: AmazonStore, query: string): string {
+/**
+ * Price ranges a link can open Amazon with, in each store's own currency. These
+ * are filters, not product prices, so they are fine to show.
+ */
+export interface AmazonBudget {
+  id: string;
+  label: string;
+  low?: number;
+  high?: number;
+}
+
+export const AMAZON_BUDGETS: Record<AmazonStore, AmazonBudget[]> = {
+  us: [
+    { id: "1", label: "Under $15", high: 15 },
+    { id: "2", label: "$15 to $40", low: 15, high: 40 },
+    { id: "3", label: "$40 to $100", low: 40, high: 100 },
+    { id: "4", label: "Over $100", low: 100 },
+  ],
+  in: [
+    { id: "1", label: "Under ₹500", high: 500 },
+    { id: "2", label: "₹500 to ₹1,500", low: 500, high: 1500 },
+    { id: "3", label: "₹1,500 to ₹5,000", low: 1500, high: 5000 },
+    { id: "4", label: "Over ₹5,000", low: 5000 },
+  ],
+};
+
+/** Amazon's own sort orders, by the name its search address uses. Without one it shows its best match. */
+export const AMAZON_ORDERS: { id: string; label: string }[] = [
+  { id: "price-asc-rank", label: "Lowest price" },
+  { id: "price-desc-rank", label: "Highest price" },
+  { id: "review-rank", label: "Best reviews" },
+  { id: "date-desc-rank", label: "Newest" },
+];
+
+export function amazonSearchUrl(
+  store: AmazonStore,
+  query: string,
+  { budget, order }: { budget?: AmazonBudget; order?: string } = {}
+): string {
   const { host, tag } = AMAZON_STORES[store];
   const url = new URL(`https://${host}/s`);
   url.searchParams.set("k", query);
+  if (budget?.low) url.searchParams.set("low-price", String(budget.low));
+  if (budget?.high) url.searchParams.set("high-price", String(budget.high));
+  if (order) url.searchParams.set("s", order);
   if (tag) url.searchParams.set("tag", tag);
   return url.toString();
 }

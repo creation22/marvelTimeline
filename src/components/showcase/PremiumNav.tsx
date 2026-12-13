@@ -22,6 +22,7 @@ const links = [
   { href: "/", label: "Timeline" },
   { href: "/characters", label: "Characters" },
   { href: "/comics", label: "Comics" },
+  { href: "/shop", label: "Shop" },
 ];
 
 function getShareUrl() {
@@ -114,7 +115,7 @@ function ShareMenu() {
   ];
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="relative max-[359px]:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -251,10 +252,12 @@ export function PremiumNav() {
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
-              className="min-w-0 truncate font-display text-sm font-bold tracking-tight sm:text-base md:text-lg"
+              className="min-w-0 truncate font-display text-[13px] font-bold leading-[1.05] tracking-tight sm:text-base md:text-lg"
               aria-label="Marvel Timeline — home"
             >
-              MARVEL <span className="text-[var(--pt-red)]">TIMELINE</span>
+              MARVEL{" "}
+              {/* Two lines on small screens, so the name fits beside four page links */}
+              <span className="block text-[var(--pt-red)] md:inline">TIMELINE</span>
             </Link>
             <PoweredBySurplus />
           </div>
@@ -291,7 +294,8 @@ export function PremiumNav() {
               onFocus={prefetchSupport}
               title="Support this website"
               aria-label="Open support options"
-              className="inline-flex items-center gap-1 border-2 border-[var(--pt-ink)] bg-[#ffdd00] px-1.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[var(--pt-ink)] shadow-[2px_2px_0_var(--pt-ink)] transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[11px] sm:shadow-[3px_3px_0_var(--pt-ink)]"
+              // Phones have the floating Support button instead
+              className="hidden items-center gap-1 border-2 border-[var(--pt-ink)] bg-[#ffdd00] px-1.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[var(--pt-ink)] shadow-[2px_2px_0_var(--pt-ink)] transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:inline-flex sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[11px] sm:shadow-[3px_3px_0_var(--pt-ink)]"
             >
               <Coffee className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={2.5} aria-hidden />
               <span className="hidden sm:inline">Support</span>

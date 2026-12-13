@@ -1,5 +1,5 @@
 /**
- * Marvel products for the shop on the comics page. Each one opens an Amazon
+ * Marvel products for the shop page. Each one opens an Amazon
  * search, so visitors see what is in stock in their country instead of a dead
  * product page.
  *
@@ -272,7 +272,7 @@ export const SHOP_CATEGORIES: ShopCategory[] = [
       { title: "Luke Cage", note: "Harlem's hero, from the seventies on.", query: "Luke Cage Hero for Hire graphic novel" },
       { title: "The Immortal Iron Fist", note: "Secret tournaments and older Iron Fists.", query: "Immortal Iron Fist Brubaker Fraction Complete Collection" },
       { title: "Power Man and Iron Fist", note: "Best friends, worst luck.", query: "Power Man and Iron Fist David Walker" },
-      { title: "Daredevil / Echo: Vision Quest", note: "Maya Lopez tells her own story.", query: "Daredevil Echo Vision Quest David Mack" },
+      { title: "Daredevil / Echo by David Mack", note: "Maya Lopez tells her own story.", query: "Daredevil Echo David Mack graphic novel" },
       { title: "Doctor Strange: The Oath", note: "A mystery about a cure for everything.", query: "Doctor Strange The Oath Brian K Vaughan" },
       { title: "Doctor Strange by Jason Aaron", note: "Magic has a bill, and it is due.", query: "Doctor Strange Jason Aaron Way of the Weird" },
       { title: "Ghost Rider: Road to Damnation", note: "A short, nasty ride.", query: "Ghost Rider Road to Damnation Garth Ennis" },

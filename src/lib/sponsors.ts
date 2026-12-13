@@ -5,6 +5,7 @@ const PLACEMENT_LABEL: Record<SponsorPlacement, string> = {
   timeline: "Timeline page",
   characters: "Characters page",
   comics: "Comics page",
+  shop: "Shop page",
 };
 
 /**
