@@ -72,7 +72,7 @@ function PremiumWatch({ title }: { title: string }) {
 
 function Hero({ count }: { count: number }) {
   return (
-    <section className="relative overflow-hidden px-3 pb-8 pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12 lg:pb-9 lg:pt-9 xl:overflow-visible">
+    <section className="relative overflow-hidden px-3 pb-8 pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12 lg:pb-9 lg:pt-9">
       <motion.div
         className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#2b6cff]/15 blur-3xl motion-reduce:hidden"
         animate={{ opacity: [0.4, 0.7, 0.4] }}
@@ -85,13 +85,13 @@ function Hero({ count }: { count: number }) {
       />
 
       {/* The right padding lines the quiz link up with the list below. */}
-      <div className="relative z-10 mx-auto max-w-6xl lg:flex lg:items-center lg:justify-between lg:gap-6 lg:pr-26 xl:pr-56 2xl:pr-32">
+      <div className="relative z-10 mx-auto max-w-6xl lg:flex lg:items-center lg:justify-between lg:gap-6 lg:pr-26 xl:pr-[max(8.5rem,50rem-50vw)] 2xl:pr-32">
         <div className="lg:shrink-0">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[clamp(2.1rem,9vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] lg:max-2xl:text-[4.75rem]"
+            className="font-display text-[clamp(2.1rem,9vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] lg:max-xl:text-[4.75rem]"
           >
             MARVEL{" "}
             <span className="text-[var(--pt-red)]">TIMELINE</span>
@@ -336,7 +336,13 @@ function ProgressHud({
   });
 
   return (
-    <div className="fixed bottom-3 left-3 z-40 flex items-center gap-2 sm:bottom-4 sm:left-4 md:left-6">
+    <div
+      className={cn(
+        "fixed bottom-3 left-3 z-40 flex items-center gap-2 sm:bottom-4 sm:left-4 md:left-6",
+        // Beside the sponsor sidebar, not on top of it
+        SPONSOR_SLOTS.timeline.length > 0 && "xl:left-50"
+      )}
+    >
       <div className="border-2 border-[var(--pt-ink)] bg-white px-2.5 py-1.5 shadow-[3px_3px_0_var(--pt-ink)] sm:px-3">
         <motion.span className="text-[10px] font-bold tracking-wide sm:text-[11px]">{indexLabel}</motion.span>
       </div>
@@ -425,10 +431,10 @@ export function AnimatedTimelineShowcase({
       <CharacterPathRail characterSlugs={pathChars} names={characterNames} progress={smooth} />
       <ProgressHud progress={smooth} count={items.length} releasedCount={released.length} watchedCount={watchedCount} />
 
-      <SponsorSidebarLayout placement="timeline">
       <main>
       <Hero count={items.length} />
 
+      <SponsorSidebarLayout placement="timeline">
       <div
         className={cn(
           "mx-auto max-w-6xl px-3 pb-28 sm:px-4 sm:pb-28 sm:pr-20 md:px-6 md:pb-32 md:pr-28 lg:pr-32",
@@ -479,8 +485,8 @@ export function AnimatedTimelineShowcase({
           </Link>
         </motion.div>
       </div>
-      </main>
       </SponsorSidebarLayout>
+      </main>
       </div>
       <SiteFooter />
     </div>

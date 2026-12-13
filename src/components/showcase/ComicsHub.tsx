@@ -201,10 +201,9 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
       <TopBanner />
       <PremiumNav />
 
-      <SponsorSidebarLayout placement="comics">
       <main>
-      <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
-        <section className="relative mb-6 overflow-hidden sm:mb-8">
+      <div className="mx-auto max-w-6xl px-3 pt-6 sm:px-4 sm:pt-8 md:px-6">
+        <section className="relative overflow-hidden">
           <motion.div
             className="pointer-events-none absolute -left-12 top-0 h-40 w-40 rounded-full bg-[#2b6cff]/10 blur-3xl motion-reduce:hidden"
             animate={{ opacity: [0.4, 0.7, 0.4] }}
@@ -225,15 +224,19 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             link opens an official Marvel page, the Marvel Comics app, or Amazon for print and merch.
           </p>
 
-          <SponsorRow placement="comics" className="mt-6" />
-
-          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-            <Stat value={orders.length} label="Reading orders" accent="#c8ff00" />
-            <Stat value={totalEntries} label="Curated picks" accent="#2b6cff" />
-            <Stat value={orders.length} label="Themes" accent="#e11d2e" />
-            <Stat value={1} label="Platform" accent="#ffd400" subtitle="Marvel Comics app" />
-          </div>
         </section>
+      </div>
+
+      <SponsorSidebarLayout placement="comics">
+      <div className="mx-auto max-w-6xl px-3 pb-28 sm:px-4 sm:pb-28 md:px-6 md:pb-32">
+        <SponsorRow placement="comics" className="mt-6" />
+
+        <div className="mb-6 mt-5 grid grid-cols-2 gap-2 sm:mb-8 sm:grid-cols-4 sm:gap-3">
+          <Stat value={orders.length} label="Reading orders" accent="#c8ff00" />
+          <Stat value={totalEntries} label="Curated picks" accent="#2b6cff" />
+          <Stat value={orders.length} label="Themes" accent="#e11d2e" />
+          <Stat value={1} label="Platform" accent="#ffd400" subtitle="Marvel Comics app" />
+        </div>
 
         <div className="mb-5 flex flex-col gap-2.5 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <input
@@ -314,8 +317,8 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
           </Link>
         </div>
       </div>
-      </main>
       </SponsorSidebarLayout>
+      </main>
       <SiteFooter />
     </div>
   );

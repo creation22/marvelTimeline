@@ -158,7 +158,8 @@ export function SponsorRow({
 }
 
 /**
- * Page body with sponsors at the left edge of the screen, in view while scrolling.
+ * Page content with sponsors at the left edge of the screen, in view while scrolling.
+ * Put it below the page's heading, so the slots start beside the content and not beside the title.
  * Left side, because the timeline's character rail uses the right.
  * Below 1280px there is no room, so only the page body renders; use SponsorRow there.
  */
@@ -176,9 +177,8 @@ export function SponsorSidebarLayout({
   return (
     // From 1536px an equal empty column on the right keeps the page body centred under the header
     <div className="xl:grid xl:grid-cols-[176px_minmax(0,1fr)] 2xl:grid-cols-[176px_minmax(0,1fr)_176px]">
-      <aside aria-labelledby={headingId} className="relative z-10 hidden pl-3 pt-6 xl:block">
+      <aside aria-labelledby={headingId} className="relative z-10 hidden pl-3 pt-5 xl:block">
         <div className="sticky top-[4.5rem]">
-          {/* Not a heading tag: the sidebar comes before the page's h1 in the HTML */}
           <p id={headingId} className="font-display text-base font-bold leading-tight tracking-tight">
             Sponsors
           </p>

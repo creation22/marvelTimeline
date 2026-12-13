@@ -26,8 +26,8 @@ export default function ShopPage() {
       <TopBanner />
       <PremiumNav />
 
-      <SponsorSidebarLayout placement="shop">
-        <main className="mx-auto max-w-6xl px-3 pb-20 pt-5 sm:px-4 sm:pt-7 md:px-6">
+      <main>
+        <div className="mx-auto max-w-6xl px-3 pt-5 sm:px-4 sm:pt-7 md:px-6">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
             <div>
               <h1 className="font-display text-[clamp(1.9rem,7vw,3.25rem)] font-bold leading-none tracking-[-0.03em]">
@@ -40,13 +40,17 @@ export default function ShopPage() {
             </div>
             <ShopStoreSwitch />
           </div>
+        </div>
 
-          <MarvelShop />
+        <SponsorSidebarLayout placement="shop">
+          <div className="mx-auto max-w-6xl px-3 pb-20 sm:px-4 md:px-6">
+            <MarvelShop />
 
-          {/* Below the products on smaller screens, so the shop stays at the top */}
-          <SponsorRow placement="shop" className="mt-10" />
-        </main>
-      </SponsorSidebarLayout>
+            {/* Below the products on smaller screens, so the shop stays at the top */}
+            <SponsorRow placement="shop" className="mt-10" />
+          </div>
+        </SponsorSidebarLayout>
+      </main>
       <SiteFooter />
     </div>
   );
