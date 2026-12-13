@@ -3,17 +3,19 @@ import Image from "next/image";
 import Link from "next/link";
 import type { QuizCharacter } from "@/data/quiz-characters";
 import { characterThumb } from "@/lib/images";
+import { DownloadCard } from "./DownloadCard";
+import type { CardResult } from "./QuizCard";
 import { ShareResult } from "./ShareResult";
 
 export function QuizResult({
-  character,
+  result,
   others,
   headingRef,
   owner,
   onOwnerChange,
   onRestart,
 }: {
-  character: QuizCharacter;
+  result: CardResult;
   /** The next closest characters */
   others: { character: QuizCharacter; match: number }[];
   headingRef: RefObject<HTMLHeadingElement | null>;
@@ -21,6 +23,7 @@ export function QuizResult({
   onOwnerChange: (name: string) => void;
   onRestart: () => void;
 }) {
+  const { character } = result;
   const { slug, name, realName, why } = character;
   const textLink = "inline-flex min-h-11 items-center underline underline-offset-4";
 
@@ -71,6 +74,8 @@ export function QuizResult({
         autoComplete="nickname"
         className="mt-2 min-h-12 w-full max-w-sm border-2 border-[var(--pt-ink)] bg-white px-3.5 text-base"
       />
+
+      <DownloadCard result={result} owner={owner.trim()} />
 
       <ShareResult character={character} />
 

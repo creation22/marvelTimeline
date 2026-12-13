@@ -1,4 +1,5 @@
-/* The card is drawn in cqw (1% of its own width), so it looks the same at every size. */
+/* The card is drawn in cqw (1% of its own width), so it looks the same at every size.
+   card-image.ts draws the downloaded picture with the same numbers. Change both together. */
 .stage {
   perspective: 1200px;
   container-type: inline-size;

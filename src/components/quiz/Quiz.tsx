@@ -66,7 +66,7 @@ export function Quiz({ characters }: { characters: QuizCharacter[] }) {
     >
       {result ? (
         <QuizResult
-          character={result.character}
+          result={result}
           others={others.slice(0, 3)}
           headingRef={headingRef}
           owner={owner}

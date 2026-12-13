@@ -7,6 +7,7 @@ import type { QuizCharacter } from "@/data/quiz-characters";
 import { characterHero } from "@/lib/images";
 import type { TraitLevel } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
+import { lettering } from "./lettering";
 import styles from "./quiz-card.module.css";
 import { TRAIT_LOOKS } from "./traits";
 
@@ -22,20 +23,13 @@ export interface CardResult {
   total: number;
 }
 
-/** Two words, or the halves of Spider-Man, go on two lines. The longest one sets the size. */
-function lettering(title: string) {
-  const words = title.replace("-", "- ").split(" ");
-  const longest = Math.max(...words.map((w) => w.length));
-  return { words, size: `${Math.min(words.length > 1 ? 18.5 : 25, 130 / longest)}cqw` };
-}
-
 function Front({ result, owner, onReady }: { result: CardResult; owner: string; onReady: () => void }) {
   const { character, match, levels, number, total } = result;
   const { words, size } = lettering(character.name);
   return (
     <div
       className={cn(styles.face, styles.front)}
-      style={{ "--hero": character.color, "--name": size } as CSSProperties}
+      style={{ "--hero": character.color, "--name": `${size}cqw` } as CSSProperties}
     >
       <div className={styles.inner}>
         <div className={styles.art}>

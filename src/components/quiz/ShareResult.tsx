@@ -47,7 +47,7 @@ export function ShareResult({ character }: { character: QuizCharacter }) {
     "inline-flex min-h-12 items-center justify-center border-2 border-[var(--pt-ink)] bg-white px-4 text-[13px] font-bold shadow-[3px_3px_0_var(--pt-ink)] transition-[transform,box-shadow] hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_var(--pt-ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
 
   return (
-    <div className="mt-7">
+    <div className="mt-4">
       <h3 className="font-display text-base font-bold">Share your result</h3>
       <div className="mt-3 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
         {links.map(({ label, href, color }) => (
