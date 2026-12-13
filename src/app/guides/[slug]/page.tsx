@@ -4,14 +4,14 @@ import { notFound } from "next/navigation";
 import { GuideLink } from "@/components/guides/GuideLink";
 import { GuideProgress } from "@/components/guides/GuideProgress";
 import { TYPE_LABEL } from "@/components/movies/title-info";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { TitleCard, TitleGrid } from "@/components/site/TitleCard";
 import { WatchedButton } from "@/components/site/WatchedButton";
 import type { CatalogItem } from "@/data/catalog";
 import { WATCH_GUIDES, getGuideEntries, getGuideSummary, getWatchGuide } from "@/data/watch-guides";
 import { moviePoster } from "@/lib/images";
-import { jsonLd, pageMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { breadcrumbs, pageMetadata, titleList } from "@/lib/seo";
 import { getTitleDetails } from "@/lib/title-details";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -45,21 +45,13 @@ export default async function GuidePage({ params }: Props) {
 
   const entries = getGuideEntries(guide);
   const position = new Map(entries.map(({ item }, i) => [item.slug, i + 1]));
-  const itemList = {
-    "@type": "ItemList",
-    name: guide.title,
-    numberOfItems: entries.length,
-    itemListElement: entries.map(({ item }, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: item.title,
-      url: `${SITE_URL}/movies/${item.slug}`,
-    })),
-  };
 
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(itemList) }} />
+      <JsonLd data={titleList(guide.title, entries.map(({ item }) => item))} />
+      <JsonLd
+        data={breadcrumbs({ name: "Watch guides", path: "/guides" }, { name: guide.title, path: `/guides/${guide.slug}` })}
+      />
       <Link
         href="/guides"
         className="mb-2 inline-flex min-h-9 items-center text-[13px] font-semibold underline underline-offset-4"

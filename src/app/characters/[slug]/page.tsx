@@ -7,12 +7,13 @@ import { DoomPageLink } from "@/components/characters/DoomPageLink";
 import { RelatedCharacters } from "@/components/characters/RelatedCharacters";
 import { SoleAppearance } from "@/components/characters/SoleAppearance";
 import { SafeNeoImage } from "@/components/showcase/SafeNeoImage";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { TitleCard, TitleGrid } from "@/components/site/TitleCard";
 import { WatchedButton } from "@/components/site/WatchedButton";
 import { getAllCharacters, getCharacter, getCharacterPowers, getCharacterStory } from "@/lib/data";
 import { characterHero } from "@/lib/images";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs, pageMetadata, titleList } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -82,6 +83,10 @@ export default async function CharacterPage({ params }: Props) {
 
   return (
     <PageShell>
+      <JsonLd
+        data={breadcrumbs({ name: "Characters", path: "/characters" }, { name: uniqueName(slug), path: `/characters/${slug}` })}
+      />
+      <JsonLd data={titleList(`${uniqueName(slug)}: movies and shows in order`, titles)} />
       <Link
         href="/characters"
         className="mb-4 inline-flex min-h-9 items-center gap-2 text-[13px] font-bold"

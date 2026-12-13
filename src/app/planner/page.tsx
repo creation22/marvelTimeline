@@ -1,9 +1,10 @@
 import { Planner } from "@/components/planner/Planner";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { getTimelineItems } from "@/lib/data";
 import type { PlannerTitle } from "@/lib/planner";
 import { isReleased } from "@/lib/release";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 import { getTitleDetails } from "@/lib/title-details";
 
 export const metadata = pageMetadata({
@@ -29,6 +30,7 @@ function getPlannerTitles(): PlannerTitle[] {
 export default function PlannerPage() {
   return (
     <PageShell>
+      <JsonLd data={breadcrumbs({ name: "Binge planner", path: "/planner" })} />
       <PageIntro eyebrow="Watch schedule" title="Marvel binge planner">
         <p>
           Choose what to watch and how much time you have each day. You get a finish date and a plan for every day.

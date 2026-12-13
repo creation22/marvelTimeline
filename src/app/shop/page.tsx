@@ -5,23 +5,20 @@ import { SiteFooter } from "@/components/showcase/SiteFooter";
 import { SponsorRow } from "@/components/showcase/SponsorSection";
 import { TopBanner } from "@/components/showcase/TopBanner";
 import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
-import { DEFAULT_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
-const TITLE = `Marvel Shop: MCU Comics, LEGO, Figures and Merch | ${SITE_NAME}`;
-const DESCRIPTION =
-  "Marvel comics, omnibus editions, LEGO, Marvel Legends, Funko Pop, films, games, clothing and gifts in one place. Filter by hero, type and price.";
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/shop" },
-  openGraph: { type: "website", url: `${SITE_URL}/shop`, title: TITLE, description: DESCRIPTION, siteName: SITE_NAME, images: [DEFAULT_SHARE_IMAGE] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [DEFAULT_SHARE_IMAGE] },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Marvel Shop: Comics, LEGO, Figures and Merch",
+  description:
+    "Marvel comics, omnibus editions, LEGO, Marvel Legends, Funko Pop, films, games, clothing and gifts in one place. Filter by hero, type and price.",
+  path: "/shop",
+});
 
 export default function ShopPage() {
   return (
     <div className="premium-timeline relative overflow-x-clip">
+      <JsonLd data={breadcrumbs({ name: "Shop", path: "/shop" })} />
       <DoomsdayBar />
       <TopBanner />
       <PremiumNav />

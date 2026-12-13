@@ -1,34 +1,52 @@
 import type { MetadataRoute } from "next";
 import { WATCH_GUIDES } from "@/data/watch-guides";
 import { getAllCharacters, getTimelineItems } from "@/lib/data";
+import { characterHero, moviePoster } from "@/lib/images";
 import { SITE_URL } from "@/lib/site";
 
+/**
+ * The day each part of the site last changed in a way readers would notice. Update the date when you
+ * change the content. Do not use the build date: Google ignores these dates once they prove wrong.
+ *
+ * A new page needs a line here. Titles, characters and guides are added on their own.
+ */
+const UPDATED = {
+  "": "2026-12-13",
+  "/doctor-doom": "2026-12-13",
+  "/characters": "2026-12-13",
+  "/guides": "2026-12-13",
+  "/infinity-stones": "2026-12-13",
+  "/events": "2026-12-13",
+  "/planner": "2026-12-13",
+  "/quiz": "2026-12-13",
+  "/comics": "2026-12-13",
+  "/shop": "2026-12-13",
+  "/movies": "2026-12-13",
+};
+
+/** There is no /movies page, only the title pages under it. */
+const { "/movies": MOVIES_UPDATED, ...PAGES } = UPDATED;
+
+const SHARE_IMAGES: Record<string, string> = { "/doctor-doom": "/images/share/doctor-doom.jpg" };
+
+/** Google ignores priority and changeFrequency, so they are left out. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/doctor-doom`, changeFrequency: "daily", priority: 0.95 },
-    { url: `${SITE_URL}/characters`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/guides`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/infinity-stones`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/events`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/planner`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/quiz`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/comics`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/shop`, changeFrequency: "weekly", priority: 0.8 },
-    ...WATCH_GUIDES.map((g) => ({
-      url: `${SITE_URL}/guides/${g.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+    ...Object.entries(PAGES).map(([path, lastModified]) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified,
+      ...(SHARE_IMAGES[path] && { images: [`${SITE_URL}${SHARE_IMAGES[path]}`] }),
     })),
-    ...getTimelineItems().map((t) => ({
-      url: `${SITE_URL}/movies/${t.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+    ...WATCH_GUIDES.map(({ slug }) => ({ url: `${SITE_URL}/guides/${slug}`, lastModified: UPDATED["/guides"] })),
+    ...getTimelineItems().map(({ slug }) => ({
+      url: `${SITE_URL}/movies/${slug}`,
+      lastModified: MOVIES_UPDATED,
+      images: [`${SITE_URL}${moviePoster(slug)}`],
     })),
-    ...getAllCharacters().map((c) => ({
-      url: `${SITE_URL}/characters/${c.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
+    ...getAllCharacters().map(({ slug }) => ({
+      url: `${SITE_URL}/characters/${slug}`,
+      lastModified: UPDATED["/characters"],
+      images: [`${SITE_URL}${characterHero(slug)}`],
     })),
   ];
 }

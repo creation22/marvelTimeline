@@ -3,10 +3,11 @@ import { Gauntlet } from "@/components/lore/Gauntlet";
 import { LINK, TitleLink } from "@/components/lore/LoreLinks";
 import { StoneImage } from "@/components/lore/StoneImage";
 import { StoneSection } from "@/components/lore/StoneSection";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { INFINITY_STONES } from "@/data/infinity-stones";
 import { moviePoster } from "@/lib/images";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Infinity Stones Explained: Who Held Each One",
@@ -21,6 +22,7 @@ const THANOS_ORDER = ["power", "space", "reality", "soul", "time", "mind"];
 export default function InfinityStonesPage() {
   return (
     <PageShell>
+      <JsonLd data={breadcrumbs({ name: "Infinity Stones", path: "/infinity-stones" })} />
       <div className="mb-10 grid items-center gap-6 lg:mb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10">
         <PageIntro title="Infinity Stones explained">
           <p>

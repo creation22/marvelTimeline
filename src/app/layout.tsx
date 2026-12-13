@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // Lets Google show posters and portraits at full size beside results
+  robots: { "max-image-preview": "large" },
   openGraph: {
     type: "website",
     url: SITE_URL,

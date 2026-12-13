@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 import { ComicsHub } from "@/components/showcase/ComicsHub";
+import { JsonLd } from "@/components/site/JsonLd";
 import { getComicReadingOrders } from "@/data/comic-reading-orders";
-import { pageMetadata } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "MCU Comics: Reading Orders",
-  description: `Curated Marvel comic reading orders with official Marvel links, a companion to ${SITE_NAME}.`,
+  title: "Marvel Comics Reading Order for MCU Fans",
+  description:
+    "Which Marvel comics to read if you like the MCU. Reading orders for the Infinity Saga, Spider-Man, X-Men, the Fantastic Four and more, with official links.",
   path: "/comics",
 });
 
 export default function ComicsPage() {
   const orders = getComicReadingOrders();
-  return <ComicsHub orders={orders} />;
+  return (
+    <>
+      <JsonLd data={breadcrumbs({ name: "Comics", path: "/comics" })} />
+      <ComicsHub orders={orders} />
+    </>
+  );
 }

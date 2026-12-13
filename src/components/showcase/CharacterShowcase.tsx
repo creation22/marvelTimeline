@@ -307,16 +307,16 @@ export function CharacterShowcase({
           />
 
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--pt-muted)]">
-            Full MCU roster · {characters.length} heroes
+            Full MCU roster · {characters.length} characters
           </p>
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             className="font-display text-[clamp(2.4rem,7vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.04em]"
           >
             MCU{" "}
             <span className="relative inline-block">
-              HEROES
+              CHARACTERS
               <span className="absolute -right-2 -top-1 h-3 w-3 rotate-12 bg-[var(--pt-lime)]" />
             </span>
           </motion.h1>

@@ -1,7 +1,8 @@
 import { GuideLink } from "@/components/guides/GuideLink";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { WATCH_GUIDES, getGuideSummary, type WatchGuide } from "@/data/watch-guides";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Marvel Watch Guides",
@@ -19,6 +20,7 @@ const GROUPS: { id: WatchGuide["group"]; heading: string }[] = [
 export default function GuidesPage() {
   return (
     <PageShell>
+      <JsonLd data={breadcrumbs({ name: "Watch guides", path: "/guides" })} />
       <PageIntro title="Watch guides">
         Pick a list and tick titles off as you go. Your ticks are shared with the timeline and saved in this browser.
       </PageIntro>

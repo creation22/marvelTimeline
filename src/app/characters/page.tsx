@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { CharacterShowcase } from "@/components/showcase/CharacterShowcase";
+import { JsonLd } from "@/components/site/JsonLd";
 import {
   getAllCharacters,
   getCharacterAppearances,
   getCharacterPowers,
   getCharacterStory,
 } from "@/lib/data";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "MCU Characters: Stories, Powers & Appearances",
@@ -44,11 +45,14 @@ export default function CharactersPage() {
   }
 
   return (
-    <CharacterShowcase
-      characters={characters}
-      stories={stories}
-      powersBySlug={powersBySlug}
-      appearancesBySlug={appearancesBySlug}
-    />
+    <>
+      <JsonLd data={breadcrumbs({ name: "Characters", path: "/characters" })} />
+      <CharacterShowcase
+        characters={characters}
+        stories={stories}
+        powersBySlug={powersBySlug}
+        appearancesBySlug={appearancesBySlug}
+      />
+    </>
   );
 }

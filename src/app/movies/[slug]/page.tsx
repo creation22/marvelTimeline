@@ -10,11 +10,12 @@ import {
   TitleFacts,
 } from "@/components/movies/TitleSections";
 import { SafeNeoImage } from "@/components/showcase/SafeNeoImage";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { WatchedButton } from "@/components/site/WatchedButton";
 import { getTimelineItems } from "@/lib/data";
 import { moviePoster } from "@/lib/images";
-import { jsonLd, pageMetadata } from "@/lib/seo";
+import { MAX_TITLE_LENGTH, breadcrumbs, pageMetadata } from "@/lib/seo";
 import { getPrimaryWatchLink } from "@/lib/watch";
 
 export const dynamicParams = false;
@@ -25,16 +26,25 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Most detailed first. The page title uses the first one that fits in search results. */
+const CREDIT_SCENE_TOPICS = [
+  "Story, Timeline Order and Credit Scenes",
+  "Timeline Order and Credit Scenes",
+  "Timeline and Credit Scenes",
+];
+const TOPICS = ["Story and Timeline Order", "Timeline Order"];
+const UPCOMING_TOPICS = ["Release Date and What to Watch First", "Release Date"];
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const info = getTitleInfo(slug);
   if (!info) notFound();
 
   const year = info.details ? ` (${info.details.releaseDate.slice(0, 4)})` : "";
-  const releasedTopics = info.creditScenes ? "Story, Timeline Order and Credit Scenes" : "Story and Timeline Order";
-  const topics = info.released ? releasedTopics : "Release Date and What to Watch First";
+  const releasedTopics = info.creditScenes ? [...CREDIT_SCENE_TOPICS, ...TOPICS] : TOPICS;
+  const titles = (info.released ? releasedTopics : UPCOMING_TOPICS).map((t) => `${info.title}${year}: ${t}`);
   return pageMetadata({
-    title: `${info.title}${year}: ${topics}`,
+    title: titles.find((t) => t.length <= MAX_TITLE_LENGTH) ?? titles[titles.length - 1],
     description: info.description,
     path: `/movies/${slug}`,
     image: moviePoster(slug),
@@ -53,7 +63,8 @@ export default async function TitlePage({ params }: Props) {
 
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(titleSchema(info)) }} />
+      <JsonLd data={titleSchema(info)} />
+      <JsonLd data={breadcrumbs({ name: title, path: `/movies/${slug}` })} />
 
       <Link
         href={`/#${slug}`}
@@ -100,6 +111,12 @@ export default async function TitlePage({ params }: Props) {
           <Section title={released ? "Story" : "About this film"}>
             <p className="max-w-2xl text-sm leading-relaxed sm:text-[15px]">{info.story}</p>
           </Section>
+
+          {info.placement && (
+            <Section title={`When does ${title} take place?`}>
+              <p className="max-w-2xl text-sm leading-relaxed sm:text-[15px]">{info.placement}</p>
+            </Section>
+          )}
 
           <Section title={released ? "Main characters" : "Some of the confirmed characters"}>
             <TitleCharacters slugs={item.featuredCharacters} />

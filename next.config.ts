@@ -47,20 +47,20 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Canonical timeline is /
-      { source: "/timeline", destination: "/", permanent: false },
+      { source: "/timeline", destination: "/", permanent: true },
       // Old / unused routes from earlier app shells → live pages
       { source: "/movies", destination: "/", permanent: false },
-      { source: "/watch-guide", destination: "/guides", permanent: false },
+      { source: "/watch-guide", destination: "/guides", permanent: true },
       { source: "/dashboard", destination: "/", permanent: false },
       { source: "/admin", destination: "/", permanent: false },
-      { source: "/events/:path+", destination: "/events", permanent: false },
-      { source: "/infinity-stones/:path+", destination: "/infinity-stones", permanent: false },
+      { source: "/events/:path+", destination: "/events", permanent: true },
+      { source: "/infinity-stones/:path+", destination: "/infinity-stones", permanent: true },
       { source: "/locations", destination: "/characters", permanent: false },
       { source: "/locations/:path*", destination: "/characters", permanent: false },
       { source: "/organizations", destination: "/characters", permanent: false },
       { source: "/organizations/:path*", destination: "/characters", permanent: false },
       { source: "/multiverse", destination: "/", permanent: false },
-      { source: "/doomsday", destination: "/doctor-doom", permanent: false },
+      { source: "/doomsday", destination: "/doctor-doom", permanent: true },
     ];
   },
 };

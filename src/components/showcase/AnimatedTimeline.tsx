@@ -86,8 +86,9 @@ function Hero({ count }: { count: number }) {
       <div className="relative z-10 mx-auto max-w-6xl lg:flex lg:items-center lg:justify-between lg:gap-6 lg:pr-26 xl:pr-32">
         <div className="lg:shrink-0">
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            // Moves but does not fade: hidden text would wait for the JavaScript, about 3 seconds on a slow phone
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="font-display text-[clamp(2.1rem,9vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.04em] lg:max-xl:text-[4.75rem]"
           >
@@ -96,8 +97,8 @@ function Hero({ count }: { count: number }) {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
             transition={{ delay: 0.12, duration: 0.5 }}
             className="mt-5 max-w-xl text-[13px] leading-relaxed text-[var(--pt-muted)] md:mt-6 md:text-sm"
           >
