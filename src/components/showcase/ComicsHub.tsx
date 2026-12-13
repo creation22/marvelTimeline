@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ComicReadingOrder, ComicEntry } from "@/data/comic-reading-orders";
 import { getTotalComicEntries } from "@/data/comic-reading-orders";
-import { SponsorSection } from "./SponsorSection";
+import { SponsorRow, SponsorSidebarLayout } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { getComicReadLinks } from "@/lib/comics";
@@ -192,6 +192,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
       <TopBanner />
       <PremiumNav />
 
+      <SponsorSidebarLayout placement="comics">
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-6 overflow-hidden sm:mb-8">
           <motion.div
@@ -214,7 +215,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
             link opens official Marvel pages (with Unlimited) or Amazon for print.
           </p>
 
-          <SponsorSection placement="comics" className="mt-6" />
+          <SponsorRow placement="comics" className="mt-6" />
 
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
             <Stat value={orders.length} label="Reading orders" accent="#c8ff00" />
@@ -293,6 +294,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
           </Link>
         </footer>
       </div>
+      </SponsorSidebarLayout>
       <SiteFooter />
     </div>
   );

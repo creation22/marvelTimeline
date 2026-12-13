@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import type { CharacterCatalogItem } from "@/types";
 import type { CatalogItem } from "@/data/catalog";
-import { SponsorSection } from "./SponsorSection";
+import { SponsorRow, SponsorSidebarLayout } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { SafeNeoImage } from "./SafeNeoImage";
@@ -283,6 +283,7 @@ export function CharacterShowcase({
       <TopBanner />
       <PremiumNav />
 
+      <SponsorSidebarLayout placement="characters">
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-8 overflow-hidden">
           <motion.div
@@ -315,7 +316,7 @@ export function CharacterShowcase({
             they appear in.
           </p>
 
-          <SponsorSection placement="characters" className="mt-6" />
+          <SponsorRow placement="characters" className="mt-6" />
 
           <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3">
             <Stat value={characters.length} label="Roster" accent="#c8ff00" />
@@ -370,6 +371,7 @@ export function CharacterShowcase({
           ))}
         </div>
       </div>
+      </SponsorSidebarLayout>
       <SiteFooter />
     </div>
   );

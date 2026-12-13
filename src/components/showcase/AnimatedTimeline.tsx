@@ -14,7 +14,7 @@ import {
   toggleWatched,
 } from "@/lib/watch-progress";
 import { SafeNeoImage } from "./SafeNeoImage";
-import { SponsorSection } from "./SponsorSection";
+import { SponsorRow, SponsorSidebarLayout } from "./SponsorSection";
 import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { CharacterPathRail, collectPathCharacters } from "./CharacterPathRail";
@@ -64,7 +64,7 @@ function PremiumWatch({ title }: { title: string }) {
 
 function Hero({ count }: { count: number }) {
   return (
-    <section className="relative overflow-hidden px-3 pb-8 pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12">
+    <section className="relative overflow-hidden px-3 pb-8 xl:overflow-visible pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12">
       <motion.div
         className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#2b6cff]/15 blur-3xl"
         animate={{ opacity: [0.4, 0.7, 0.4] }}
@@ -396,10 +396,11 @@ export function AnimatedTimelineShowcase({
       <CharacterPathRail characterSlugs={pathChars} names={characterNames} progress={smooth} />
       <ProgressHud progress={smooth} count={items.length} watchedCount={watchedCount} />
 
+      <SponsorSidebarLayout placement="timeline">
       <Hero count={items.length} />
 
-      <div className="mx-auto max-w-6xl px-3 pb-28 sm:px-4 sm:pb-28 sm:pr-20 md:px-6 md:pb-32 md:pr-28 lg:pr-32">
-        <SponsorSection placement="timeline" className="mb-6 sm:mb-8" />
+      <div className="mx-auto max-w-6xl px-3 pb-28 sm:px-4 sm:pb-28 sm:pr-20 md:px-6 md:pb-32 md:pr-28 lg:pr-32 xl:pr-56 2xl:pr-32">
+        <SponsorRow placement="timeline" className="mb-6 sm:mb-8" />
 
         <div className="mb-6 grid grid-cols-4 gap-2 sm:mb-8 sm:gap-3">
           <Stat value={movies} label="Films" accent="#c8ff00" />
@@ -442,6 +443,7 @@ export function AnimatedTimelineShowcase({
           </Link>
         </motion.footer>
       </div>
+      </SponsorSidebarLayout>
       </div>
       <SiteFooter />
     </div>
