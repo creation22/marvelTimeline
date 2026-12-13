@@ -12,7 +12,8 @@ import { PremiumNav } from "@/components/showcase/PremiumNav";
 import { SiteFooter } from "@/components/showcase/SiteFooter";
 import { TopBanner } from "@/components/showcase/TopBanner";
 import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Doctor Doom: Powers, Backstory and Theories",
@@ -25,6 +26,7 @@ export const metadata: Metadata = pageMetadata({
 export default function DoctorDoomPage() {
   return (
     <div className="premium-timeline relative">
+      <JsonLd data={breadcrumbs({ name: "Doctor Doom", path: "/doctor-doom" })} />
       <DoomsdayBar />
       <TopBanner />
       <PremiumNav />

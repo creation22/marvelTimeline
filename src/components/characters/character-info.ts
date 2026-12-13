@@ -1,6 +1,6 @@
 import type { CatalogItem } from "@/data/catalog";
 import { CHARACTER_CAMEOS } from "@/data/character-appearances";
-import { getTitleInfo } from "@/components/movies/title-info";
+import { getTitleInfo, settingText } from "@/components/movies/title-info";
 import { getAllCharacters, getCharacter, getCharacterAppearances, getTimelineItems } from "@/lib/data";
 
 const MAX_RELATED = 6;
@@ -22,12 +22,6 @@ const LONGER_CUT_ONLY: Record<string, string> = {
   "stephen-strange": "spider-man-brand-new-day",
   wong: "spider-man-brand-new-day",
 };
-
-/** "2012" → "set in 2012", "Outside time" → "set outside time". */
-function settingText(timelineDate: string): string {
-  const text = timelineDate.charAt(0).toLowerCase() + timelineDate.slice(1);
-  return /^(about|outside)/.test(text) ? `set ${text}` : `set in ${text}`;
-}
 
 /** A character's titles, always in timeline order whatever order the data lists them in. */
 export function getAppearances(slug: string): CatalogItem[] {

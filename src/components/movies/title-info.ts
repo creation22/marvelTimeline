@@ -45,6 +45,28 @@ function getFacts(item: CatalogItem, released: boolean): Fact[] {
   return facts.filter((f): f is Fact => Boolean(f));
 }
 
+/** "2012" → "set in 2012", "Outside time" → "set outside time". */
+export function settingText(timelineDate: string): string {
+  const text = timelineDate.charAt(0).toLowerCase() + timelineDate.slice(1);
+  return /^(about|outside)/.test(text) ? `set ${text}` : `set in ${text}`;
+}
+
+/** Where a released title sits in the story and in release order. */
+function getPlacement(items: CatalogItem[], index: number): string {
+  const { slug, title, timelineDate } = items[index];
+  const before = items[index - 1]?.title;
+  const after = items[index + 1]?.title;
+  const neighbours = [before && `after ${before}`, after && `before ${after}`].filter(Boolean).join(" and ");
+
+  const releaseDate = getTitleDetails(slug)?.releaseDate;
+  const earlier = items.filter((i) => {
+    const date = getTitleDetails(i.slug)?.releaseDate;
+    return releaseDate && date && date < releaseDate;
+  }).length;
+  const release = releaseDate ? ` In release order it is number ${earlier + 1}.` : "";
+  return `${title} is ${settingText(timelineDate)}. In the Marvel timeline it comes ${neighbours}.${release}`;
+}
+
 function shorten(text: string, max: number): string {
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 3);
@@ -82,6 +104,8 @@ export function getTitleInfo(slug: string) {
     position,
     description,
     facts: getFacts(item, released),
+    /** Undefined until the film is out. */
+    placement: released ? getPlacement(items, index) : undefined,
     previous: items[index - 1],
     next: items[index + 1],
   };

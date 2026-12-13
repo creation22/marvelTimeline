@@ -2,10 +2,11 @@ import Link from "next/link";
 import { EventSection } from "@/components/lore/EventSection";
 import { textOn } from "@/components/lore/lore-colors";
 import { LINK } from "@/components/lore/LoreLinks";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { EVENT_CHAPTERS, MCU_EVENTS } from "@/data/mcu-events";
 import { moviePoster } from "@/lib/images";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Major MCU Events in Order",
@@ -30,6 +31,7 @@ if (chapters.flatMap((c) => c.events).some((e, i) => e !== MCU_EVENTS[i])) {
 export default function EventsPage() {
   return (
     <PageShell>
+      <JsonLd data={breadcrumbs({ name: "Major events", path: "/events" })} />
       <PageIntro title="Major MCU events in order">
         <p>
           {MCU_EVENTS.length} events that shape the story, in the order they happen. Years are story time, not release

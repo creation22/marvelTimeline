@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DEFAULT_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** Longer titles are cut off in search results, so they go without the site name. */
-const MAX_TITLE_LENGTH = 65;
+export const MAX_TITLE_LENGTH = 65;
 
 /** Per-page metadata with its own canonical (the root layout's "/" would be inherited otherwise). */
 export function pageMetadata({
@@ -18,7 +18,8 @@ export function pageMetadata({
   image?: string;
 }): Metadata {
   const withSiteName = `${title} | ${SITE_NAME}`;
-  const fullTitle = withSiteName.length > MAX_TITLE_LENGTH ? title : withSiteName;
+  const skipSiteName = withSiteName.length > MAX_TITLE_LENGTH || title.startsWith(SITE_NAME);
+  const fullTitle = skipSiteName ? title : withSiteName;
   const images = [image];
   return {
     title: fullTitle,
@@ -26,6 +27,34 @@ export function pageMetadata({
     alternates: { canonical: path },
     openGraph: { type: "website", url: `${SITE_URL}${path}`, title: fullTitle, description, siteName: SITE_NAME, images },
     twitter: { card: "summary_large_image", title: fullTitle, description, images },
+  };
+}
+
+/** The page's place in the site, shown by Google above the title. Home comes first on its own. */
+export function breadcrumbs(...trail: { name: string; path: string }[]): Record<string, unknown> {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: SITE_NAME, path: "" }, ...trail].map(({ name, path }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: `${SITE_URL}${path}`,
+    })),
+  };
+}
+
+/** Titles in order, each linking to its own page. */
+export function titleList(name: string, titles: { slug: string; title: string }[]): Record<string, unknown> {
+  return {
+    "@type": "ItemList",
+    name,
+    numberOfItems: titles.length,
+    itemListElement: titles.map(({ slug, title }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: title,
+      url: `${SITE_URL}/movies/${slug}`,
+    })),
   };
 }
 

@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import type { QuizCharacter } from "@/data/quiz-characters";
 import { characterThumb } from "@/lib/images";
 import { QUIZ_CHARACTERS as characters } from "@/lib/quiz-characters";
+import { breadcrumbs } from "@/lib/seo";
 import { FriendNote } from "./FriendNote";
 import { OldLinkNote } from "./OldLinkNote";
 import { Quiz } from "./Quiz";
@@ -15,6 +17,7 @@ const h2 = "font-display text-xl font-bold tracking-tight sm:text-2xl";
 export function QuizPage({ friend }: { friend?: QuizCharacter }) {
   return (
     <PageShell>
+      <JsonLd data={breadcrumbs({ name: "Character quiz", path: "/quiz" })} />
       <PageIntro title="Which Marvel character are you?">
         <p>
           Answer ten questions and turn over your card. There are {characters.length} characters you could get, from the
