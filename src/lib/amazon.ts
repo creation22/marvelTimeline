@@ -13,7 +13,7 @@ import { useSyncExternalStore } from "react";
  */
 export const AMAZON_STORES = {
   us: { label: "US", host: "www.amazon.com", tag: "" },
-  in: { label: "India", host: "www.amazon.in", tag: "" },
+  in: { label: "India", host: "www.amazon.in", tag: "creation22-21" },
 };
 
 export type AmazonStore = keyof typeof AMAZON_STORES;
