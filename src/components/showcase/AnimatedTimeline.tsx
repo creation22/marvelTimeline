@@ -37,13 +37,16 @@ const MEDIA_LABEL: Record<string, string> = {
 };
 
 const PHASE_ACCENT: Record<number, string> = {
-  1: "#2b6cff",
+  1: "#2466fb",
   2: "#00c2a8",
   3: "#ffd400",
   4: "#e11d2e",
   5: "#c8ff00",
   6: "#1a1a1a",
 };
+
+/** White is unreadable on these phases' teal, yellow and lime. */
+const DARK_TEXT_PHASES = new Set([2, 3, 5]);
 
 /** slug → display name, built on the server so the client bundle skips the character catalog */
 export type CharacterNames = Record<string, string>;
@@ -70,12 +73,12 @@ function Hero({ count }: { count: number }) {
   return (
     <section className="relative overflow-hidden px-3 pb-8 pt-8 sm:px-4 sm:pb-10 sm:pt-10 md:px-6 md:pb-12 md:pt-12 xl:overflow-visible">
       <motion.div
-        className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#2b6cff]/15 blur-3xl"
+        className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#2b6cff]/15 blur-3xl motion-reduce:hidden"
         animate={{ opacity: [0.4, 0.7, 0.4] }}
         transition={{ duration: 6, repeat: Infinity }}
       />
       <motion.div
-        className="pointer-events-none absolute right-10 top-4 h-36 w-36 rounded-full bg-[#c8ff00]/30 blur-3xl"
+        className="pointer-events-none absolute right-10 top-4 h-36 w-36 rounded-full bg-[#c8ff00]/30 blur-3xl motion-reduce:hidden"
         animate={{ opacity: [0.5, 0.85, 0.5] }}
         transition={{ duration: 5, repeat: Infinity }}
       />
@@ -173,7 +176,7 @@ function WatchedTick({
       aria-pressed={checked}
       aria-label={checked ? `Mark ${title} as not watched` : `Mark ${title} as watched`}
       title={checked ? "Watched, tap to undo" : "Mark as watched"}
-      className="group/tick absolute left-0 top-5 z-20 flex h-7 w-7 shrink-0 items-center justify-center border-2 border-[var(--pt-ink)] transition-transform hover:scale-105 active:scale-95 sm:top-6 sm:h-8 sm:w-8 md:top-7"
+      className="group/tick absolute left-0 top-5 z-20 flex h-7 w-7 shrink-0 items-center justify-center border-2 border-[var(--pt-ink)] transition-transform after:absolute after:-inset-1.5 after:content-[''] hover:scale-105 active:scale-95 sm:top-6 sm:h-8 sm:w-8 md:top-7"
       style={{
         background: checked ? "#c8ff00" : "#ffffff",
         boxShadow: checked ? "2px 2px 0 #1a1a1a" : "2px 2px 0 #1a1a1a55",
@@ -211,6 +214,7 @@ function TimelineEntry({
   names: CharacterNames;
 }) {
   const accent = PHASE_ACCENT[item.phase] ?? "#e11d2e";
+  const onAccent = DARK_TEXT_PHASES.has(item.phase) ? "#1a1a1a" : "#ffffff";
   const released = isReleased(item.slug);
 
   return (
@@ -226,8 +230,8 @@ function TimelineEntry({
       >
         <div className="relative isolate min-h-[168px] w-full self-stretch overflow-hidden border-r-2 border-[var(--pt-ink)] bg-[#111]">
           <div
-            className="absolute left-0 top-0 z-10 border-b-2 border-r-2 border-[var(--pt-ink)] px-1.5 py-0.5 text-[9px] font-bold text-white sm:px-2 sm:py-1 sm:text-[10px]"
-            style={{ background: accent }}
+            className="absolute left-0 top-0 z-10 border-b-2 border-r-2 border-[var(--pt-ink)] px-1.5 py-0.5 text-[9px] font-bold sm:px-2 sm:py-1 sm:text-[10px]"
+            style={{ background: accent, color: onAccent }}
           >
             {String(index + 1).padStart(2, "0")}
           </div>
@@ -252,8 +256,8 @@ function TimelineEntry({
         <div className="flex min-w-0 flex-col justify-center p-2.5 sm:p-4 md:p-5">
           <div className="mb-1.5 flex flex-wrap items-center gap-1 sm:mb-2 sm:gap-1.5">
             <span
-              className="border border-[var(--pt-ink)] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white sm:px-2 sm:text-[9px]"
-              style={{ background: accent }}
+              className="border border-[var(--pt-ink)] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider sm:px-2 sm:text-[9px]"
+              style={{ background: accent, color: onAccent }}
             >
               Phase {item.phase}
             </span>
@@ -287,7 +291,7 @@ function TimelineEntry({
             {item.mediaType !== "SERIES" && (
               <span className="font-semibold text-[var(--pt-ink)]">{item.runtime} min</span>
             )}
-            <span style={{ color: accent }} className="font-bold">
+            <span className="font-bold text-[var(--pt-ink)]">
               {released ? `★ ${item.rating.toFixed(1)}` : "Not out yet"}
             </span>
             <span className="uppercase tracking-wider">{item.saga}</span>
@@ -409,6 +413,7 @@ export function AnimatedTimelineShowcase({
       <ProgressHud progress={smooth} count={items.length} releasedCount={released.length} watchedCount={watchedCount} />
 
       <SponsorSidebarLayout placement="timeline">
+      <main>
       <Hero count={items.length} />
 
       <div
@@ -444,7 +449,7 @@ export function AnimatedTimelineShowcase({
           ))}
         </div>
 
-        <motion.footer
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -459,8 +464,9 @@ export function AnimatedTimelineShowcase({
           <Link href="/characters" className="pt-watch-primary mt-5 inline-flex">
             Meet the characters →
           </Link>
-        </motion.footer>
+        </motion.div>
       </div>
+      </main>
       </SponsorSidebarLayout>
       </div>
       <SiteFooter />

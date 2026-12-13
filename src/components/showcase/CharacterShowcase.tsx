@@ -35,6 +35,8 @@ function AppearanceCard({ item }: { item: CatalogItem }) {
     >
       <Link
         href={`/movies/${item.slug}`}
+        tabIndex={-1}
+        aria-hidden
         className="relative block aspect-[2/3] overflow-hidden border-b-2 border-[var(--pt-ink)]"
       >
         <SafeNeoImage
@@ -291,15 +293,16 @@ export function CharacterShowcase({
       <PremiumNav />
 
       <SponsorSidebarLayout placement="characters">
+      <main>
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-8 overflow-hidden">
           <motion.div
-            className="pointer-events-none absolute -left-12 top-0 h-40 w-40 rounded-full bg-[#e11d2e]/10 blur-3xl"
+            className="pointer-events-none absolute -left-12 top-0 h-40 w-40 rounded-full bg-[#e11d2e]/10 blur-3xl motion-reduce:hidden"
             animate={{ opacity: [0.4, 0.7, 0.4] }}
             transition={{ duration: 6, repeat: Infinity }}
           />
           <motion.div
-            className="pointer-events-none absolute right-8 top-2 h-32 w-32 rounded-full bg-[#c8ff00]/25 blur-3xl"
+            className="pointer-events-none absolute right-8 top-2 h-32 w-32 rounded-full bg-[#c8ff00]/25 blur-3xl motion-reduce:hidden"
             animate={{ opacity: [0.5, 0.85, 0.5] }}
             transition={{ duration: 5, repeat: Infinity }}
           />
@@ -378,6 +381,7 @@ export function CharacterShowcase({
           ))}
         </div>
       </div>
+      </main>
       </SponsorSidebarLayout>
       <SiteFooter />
     </div>

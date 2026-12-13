@@ -60,7 +60,7 @@ function TeamRoster({ team }: { team: Team }) {
         </span>
       </div>
       <p className="mb-3 mt-1 text-xs leading-relaxed text-[var(--doom-muted)]">{team.note}</p>
-      <ul className="grid gap-x-6 sm:grid-cols-2">
+      <ul className="grid grid-cols-2 gap-x-3 sm:gap-x-6">
         {team.members.map((member) => (
           <li key={member.character}>
             <Member member={member} />
@@ -79,7 +79,7 @@ function Member({ member }: { member: CastMember }) {
         {member.alias && (
           <>
             {" "}
-            <span className="whitespace-nowrap font-normal text-[var(--doom-muted)]">/ {member.alias}</span>
+            <span className="font-normal sm:whitespace-nowrap text-[var(--doom-muted)]">/ {member.alias}</span>
           </>
         )}
       </span>
@@ -126,8 +126,10 @@ function Allies() {
 
 function LaterNames() {
   return (
-    <section>
-      <h3 className="font-display text-2xl font-bold tracking-tight">Added after the first list</h3>
+    <details className="border-y-2 border-[var(--doom-line)]">
+      <summary className="cursor-pointer py-4 font-display text-xl font-bold tracking-tight hover:text-[var(--doom-green)]">
+        Added after the first list
+      </summary>
       <p className="mb-4 mt-2 text-sm leading-relaxed text-[var(--doom-muted)]">
         Marvel named 26 actors next to Robert Downey Jr. on 26 March 2025. These seven came later. Doctor Strange,
         Spider-Man, Scarlet Witch, Deadpool and Wolverine are not on Marvel&apos;s cast list.
@@ -146,6 +148,6 @@ function LaterNames() {
           </div>
         ))}
       </dl>
-    </section>
+    </details>
   );
 }

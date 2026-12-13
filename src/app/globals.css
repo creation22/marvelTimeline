@@ -148,10 +148,8 @@
   font-family: var(--font-display), system-ui, sans-serif;
 }
 
-/* One keyboard ring everywhere. Headings focused by script (tabindex -1) do not need it.
-   Date fields never match :focus-visible in Chrome, because the focus is on a part inside them. */
-.premium-timeline :focus-visible:where(:not([tabindex="-1"])),
-.premium-timeline input[type="date"]:focus {
+/* One keyboard ring everywhere. Headings focused by script (tabindex -1) do not need it. */
+.premium-timeline :focus-visible:where(:not([tabindex="-1"])) {
   outline: 3px solid var(--pt-blue);
   outline-offset: 2px;
 }

@@ -62,9 +62,9 @@ export default async function GuidePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(itemList) }} />
       <Link
         href="/guides"
-        className="mb-2 inline-flex min-h-9 items-center text-[12px] font-semibold underline underline-offset-4"
+        className="mb-2 inline-flex min-h-9 items-center text-[13px] font-semibold underline underline-offset-4"
       >
-        All watch guides
+        ← All watch guides
       </Link>
       <PageIntro title={guide.title}>
         <p>{guide.audience}</p>

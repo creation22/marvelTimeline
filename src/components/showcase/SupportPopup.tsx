@@ -4,7 +4,7 @@
  * Support dialog (Buy Me a Coffee + UPI QR). Split out of PremiumNav and loaded
  * on demand, so qrcode.react is not in every page's initial JavaScript.
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Coffee, Copy, X } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { copyText } from "@/lib/clipboard";
@@ -21,11 +21,22 @@ export function SupportPopup({
   onClose: () => void;
 }) {
   const [upiCopied, setUpiCopied] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    const controls = () => [...(dialogRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? [])];
+    controls()[0]?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab") return;
+      // Keep Tab inside the dialog
+      const all = controls();
+      const edge = e.shiftKey ? all[0] : all[all.length - 1];
+      if (document.activeElement === edge || !dialogRef.current?.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? all[all.length - 1] : all[0])?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
@@ -50,6 +61,7 @@ export function SupportPopup({
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[80] flex items-end justify-center bg-[var(--pt-ink)]/45 p-3 sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"

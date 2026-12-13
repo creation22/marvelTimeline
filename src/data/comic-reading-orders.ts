@@ -27,13 +27,13 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
     slug: "mcu-companion",
     name: "MCU Companion",
     description:
-      "Comics that echo or deepen the films — read alongside or after the matching MCU title on our timeline.",
+      "Comics that echo or deepen the films. Read alongside or after the matching MCU title on our timeline.",
     accent: "#c8ff00",
     comics: [
       {
         slug: "iron-man-extremis",
         title: "Iron Man: Extremis",
-        overview: "Tony's modern origin tone — closest comic DNA to the 2008 film.",
+        overview: "Tony's modern origin tone: closest comic DNA to the 2008 film.",
         year: 2005,
         type: "SERIES",
         searchQuery: "Iron Man Extremis",
@@ -55,7 +55,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "civil-war-event",
         title: "Civil War",
-        overview: "The superhero registration war — core inspiration for the MCU film.",
+        overview: "The superhero registration war: core inspiration for the MCU film.",
         year: 2006,
         type: "EVENT",
         searchQuery: "Civil War",
@@ -66,7 +66,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "planet-hulk",
         title: "Planet Hulk",
-        overview: "Hulk exiled to Sakaar — DNA for Thor: Ragnarok's arena arc.",
+        overview: "Hulk exiled to Sakaar: DNA for Thor: Ragnarok's arena arc.",
         year: 2007,
         type: "EVENT",
         searchQuery: "Planet Hulk",
@@ -77,7 +77,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "infinity-gantlet",
         title: "The Infinity Gauntlet",
-        overview: "Thanos collects the stones — essential prelude to Infinity War & Endgame.",
+        overview: "Thanos collects the stones: essential prelude to Infinity War & Endgame.",
         year: 1991,
         type: "EVENT",
         searchQuery: "Infinity Gauntlet",
@@ -88,7 +88,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "house-of-m",
         title: "House of M",
-        overview: "Wanda reshapes reality — spiritual predecessor to WandaVision.",
+        overview: "Wanda reshapes reality: spiritual predecessor to WandaVision.",
         year: 2005,
         type: "EVENT",
         searchQuery: "House of M",
@@ -111,7 +111,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
   {
     slug: "infinity-saga-essentials",
     name: "Infinity Saga Essentials",
-    description: "The comic backbone of Phases 1–3 — stones, Avengers, and the road to Thanos.",
+    description: "The comic backbone of Phases 1 to 3: stones, Avengers, and the road to Thanos.",
     accent: "#e11d2e",
     comics: [
       {
@@ -138,7 +138,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "infinity-event",
         title: "Infinity",
-        overview: "Thanos and the Builders threaten Earth — big-team cosmic scale.",
+        overview: "Thanos and the Builders threaten Earth: big-team cosmic scale.",
         year: 2013,
         type: "EVENT",
         searchQuery: "Infinity Marvel",
@@ -158,7 +158,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "infinity-war-comic",
         title: "Infinity War",
-        overview: "Magus and cosmic doubles — not the same as the film, but stone lore gold.",
+        overview: "Magus and cosmic doubles. Not the same as the film, but stone lore gold.",
         year: 1992,
         type: "EVENT",
         searchQuery: "Infinity War Marvel",
@@ -169,13 +169,13 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
   {
     slug: "multiverse-starters",
     name: "Multiverse Saga Starters",
-    description: "After Endgame — comics that set up Kang, the multiverse, and what comes next.",
+    description: "After Endgame: comics that set up Kang, the multiverse, and what comes next.",
     accent: "#2b6cff",
     comics: [
       {
         slug: "secret-wars-2015",
         title: "Secret Wars (2015)",
-        overview: "Battleworld collapse — blueprint DNA for multiverse stakes.",
+        overview: "Battleworld collapse: blueprint DNA for multiverse stakes.",
         year: 2015,
         type: "EVENT",
         searchQuery: "Secret Wars 2015",
@@ -185,7 +185,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "young-avengers",
         title: "Young Avengers",
-        overview: "Next-gen heroes — Kamala, Kate, and teen legacy energy.",
+        overview: "Next-gen heroes: Kamala, Kate, and teen legacy energy.",
         year: 2013,
         type: "SERIES",
         searchQuery: "Young Avengers",
@@ -205,7 +205,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "moon-knight-lemire",
         title: "Moon Knight (2016)",
-        overview: "Jeff Lemire & Greg Smallwood — identity fracture before the Disney+ show.",
+        overview: "Jeff Lemire & Greg Smallwood: identity fracture before the Disney+ show.",
         year: 2016,
         type: "SERIES",
         searchQuery: "Moon Knight Lemire",
@@ -216,7 +216,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "kang-dynasty",
         title: "Kang Dynasty",
-        overview: "Kang conquers Earth — roadmap energy for Quantumania & beyond.",
+        overview: "Kang conquers Earth: roadmap energy for Quantumania & beyond.",
         year: 2001,
         type: "EVENT",
         searchQuery: "Kang Dynasty",
@@ -228,13 +228,13 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
   {
     slug: "spider-man-essential",
     name: "Spider-Man Essential",
-    description: "Peter Parker foundations — perfect after Homecoming through No Way Home.",
+    description: "Peter Parker foundations: perfect after Homecoming through No Way Home.",
     accent: "#e11d48",
     comics: [
       {
         slug: "amazing-fantasy-15",
         title: "Amazing Fantasy #15",
-        overview: "With great power — the original origin.",
+        overview: "With great power: the original origin.",
         year: 1962,
         type: "ISSUE",
         searchQuery: "Amazing Fantasy 15",
@@ -244,7 +244,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "kravens-last-hunt",
         title: "Kraven's Last Hunt",
-        overview: "Psychological horror masterpiece — Peter at his lowest.",
+        overview: "Psychological horror masterpiece: Peter at his lowest.",
         year: 1987,
         type: "SERIES",
         searchQuery: "Kraven's Last Hunt",
@@ -254,7 +254,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "ultimate-spider-man",
         title: "Ultimate Spider-Man",
-        overview: "Modern high-school Peter — MCU Homecoming vibes.",
+        overview: "Modern high-school Peter: MCU Homecoming vibes.",
         year: 2000,
         type: "SERIES",
         searchQuery: "Ultimate Spider-Man Bendis",
@@ -265,7 +265,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "spider-verse",
         title: "Spider-Verse",
-        overview: "Every Spider ever — multiverse Peter energy before No Way Home.",
+        overview: "Every Spider ever: multiverse Peter energy before No Way Home.",
         year: 2014,
         type: "EVENT",
         searchQuery: "Spider-Verse",
@@ -278,7 +278,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
   {
     slug: "cosmic-mcu",
     name: "Cosmic MCU",
-    description: "Guardians, Carol, and space opera — read before or after the cosmic films.",
+    description: "Guardians, Carol, and space opera: read before or after the cosmic films.",
     accent: "#00c2a8",
     comics: [
       {
@@ -295,7 +295,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "guardians-abnett",
         title: "Guardians of the Galaxy (2008)",
-        overview: "DnA run — the definitive Star-Lord team book.",
+        overview: "DnA run: the definitive Star-Lord team book.",
         year: 2008,
         type: "SERIES",
         searchQuery: "Guardians of the Galaxy 2008",
@@ -306,7 +306,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "captain-marvel-deconnick",
         title: "Captain Marvel (2012)",
-        overview: "Carol takes the name — flight and cosmic punch.",
+        overview: "Carol takes the name: flight and cosmic punch.",
         year: 2012,
         type: "SERIES",
         searchQuery: "Captain Marvel DeConnick",
@@ -317,7 +317,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "silver-surfer-reborn",
         title: "Silver Surfer (2014)",
-        overview: "Cosmic wonder with heart — Ego & space road-trip tone.",
+        overview: "Cosmic wonder with heart: Ego & space road-trip tone.",
         year: 2014,
         type: "SERIES",
         searchQuery: "Silver Surfer 2014",
@@ -330,13 +330,13 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
   {
     slug: "fantastic-four-first-steps",
     name: "Fantastic Four First Steps",
-    description: "Before the MCU First Steps film — the family that started Marvel Comics.",
+    description: "Before the MCU First Steps film: the family that started Marvel Comics.",
     accent: "#ffd400",
     comics: [
       {
         slug: "ff-hickman",
         title: "Fantastic Four (Hickman)",
-        overview: "Epic science-fiction Fantastic Four — modern benchmark.",
+        overview: "Epic science-fiction Fantastic Four: modern benchmark.",
         year: 2009,
         type: "SERIES",
         searchQuery: "Fantastic Four Hickman",
@@ -347,7 +347,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "ff-2011",
         title: "FF (2011)",
-        overview: "Future Foundation — Reed, Sue, kids, and the Baxter Building.",
+        overview: "Future Foundation: Reed, Sue, kids, and the Baxter Building.",
         year: 2011,
         type: "SERIES",
         searchQuery: "FF Future Foundation",
@@ -356,7 +356,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "unbeatable-squirrel-girl",
         title: "Unbeatable Squirrel Girl",
-        overview: "Light cosmic comedy — MCU may lean playful.",
+        overview: "Light cosmic comedy: MCU may lean playful.",
         year: 2015,
         type: "SERIES",
         searchQuery: "Unbeatable Squirrel Girl",
@@ -366,7 +366,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "galactus-origin",
         title: "Galactus: The Origin",
-        overview: "Cosmic origin lore — possible Doomsday-adjacent reading.",
+        overview: "Cosmic origin lore: possible Doomsday-adjacent reading.",
         year: 2003,
         type: "GRAPHIC_NOVEL",
         searchQuery: "Galactus Origin",
@@ -378,13 +378,13 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
   {
     slug: "x-men-wolverine",
     name: "X-Men & Wolverine",
-    description: "Mutant era starters — especially after Deadpool & Wolverine in the MCU.",
+    description: "Mutant era starters: especially after Deadpool & Wolverine in the MCU.",
     accent: "#1a1a1a",
     comics: [
       {
         slug: "days-of-future-past",
         title: "Days of Future Past",
-        overview: "Dystopian mutant classic — timeline stakes.",
+        overview: "Dystopian mutant classic: timeline stakes.",
         year: 1981,
         type: "ISSUE",
         searchQuery: "Days of Future Past",
@@ -395,7 +395,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "god-loves-man-kills",
         title: "X-Men: God Loves, Man Kills",
-        overview: "Mutant persecution parable — still sharp.",
+        overview: "Mutant persecution parable: still sharp.",
         year: 1982,
         type: "GRAPHIC_NOVEL",
         searchQuery: "God Loves Man Kills",
@@ -405,7 +405,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "old-man-logan",
         title: "Old Man Logan",
-        overview: "Wolverine in a broken future — Logan film DNA.",
+        overview: "Wolverine in a broken future: Logan film DNA.",
         year: 2008,
         type: "SERIES",
         searchQuery: "Old Man Logan",
@@ -415,7 +415,7 @@ export const COMIC_READING_ORDERS: ComicReadingOrder[] = [
       {
         slug: "house-of-x",
         title: "House of X / Powers of X",
-        overview: "Modern mutant status quo reboot — essential current X-Men.",
+        overview: "Modern mutant status quo reboot: essential current X-Men.",
         year: 2019,
         type: "EVENT",
         searchQuery: "House of X",

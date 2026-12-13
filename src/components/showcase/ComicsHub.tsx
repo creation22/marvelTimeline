@@ -195,10 +195,11 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
       <PremiumNav />
 
       <SponsorSidebarLayout placement="comics">
+      <main>
       <div className="mx-auto max-w-6xl px-3 pb-28 pt-6 sm:px-4 sm:pb-28 sm:pt-8 md:px-6 md:pb-32">
         <section className="relative mb-6 overflow-hidden sm:mb-8">
           <motion.div
-            className="pointer-events-none absolute -left-12 top-0 h-40 w-40 rounded-full bg-[#2b6cff]/10 blur-3xl"
+            className="pointer-events-none absolute -left-12 top-0 h-40 w-40 rounded-full bg-[#2b6cff]/10 blur-3xl motion-reduce:hidden"
             animate={{ opacity: [0.4, 0.7, 0.4] }}
             transition={{ duration: 6, repeat: Infinity }}
           />
@@ -284,7 +285,7 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
           )}
         </div>
 
-        <footer className="pt-hard mt-8 p-5 text-center sm:mt-10 sm:p-6 md:p-8">
+        <div className="pt-hard mt-8 p-5 text-center sm:mt-10 sm:p-6 md:p-8">
           <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">
             Finished a reading order?
           </p>
@@ -294,8 +295,9 @@ export function ComicsHub({ orders }: { orders: ComicReadingOrder[] }) {
           <Link href="/" className="pt-watch-primary mt-5 inline-flex">
             Back to timeline →
           </Link>
-        </footer>
+        </div>
       </div>
+      </main>
       </SponsorSidebarLayout>
       <SiteFooter />
     </div>

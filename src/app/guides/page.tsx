@@ -25,7 +25,8 @@ export default function GuidesPage() {
       {GROUPS.map((group) => (
         <section key={group.id} className="mb-8 sm:mb-10">
           <h2 className="mb-3 font-display text-xl font-bold tracking-tight sm:text-2xl">{group.heading}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+          {/* An odd last card takes the full row instead of leaving a hole. */}
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
             {group.id === "story" && (
               <li>
                 <GuideLink

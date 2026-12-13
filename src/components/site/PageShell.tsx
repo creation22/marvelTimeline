@@ -23,7 +23,7 @@ export function PageIntro({ eyebrow, title, children }: { eyebrow?: string; titl
       {eyebrow && (
         <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--pt-muted)]">{eyebrow}</p>
       )}
-      <h1 className="font-display text-[clamp(2rem,8vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] [overflow-wrap:anywhere]">
+      <h1 className="font-display text-[clamp(2rem,8vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-balance [overflow-wrap:anywhere]">
         {title}
       </h1>
       {children && (
