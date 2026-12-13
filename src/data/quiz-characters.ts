@@ -12,7 +12,7 @@ const COLORS = {
 } as const;
 
 export interface QuizProfile {
-  /** Character slug. Names come from the catalog, and shared links use it too (/quiz?r=thor). */
+  /** Character slug. Names come from the catalog, and shared links use it too (/quiz/thor). */
   slug: string;
   color: string;
   /** 0 to 10 each, in TRAITS order: courage, brains, heart, humor, calm, loyalty, rebel, ambition */
