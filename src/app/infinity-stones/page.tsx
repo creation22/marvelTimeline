@@ -41,22 +41,22 @@ export default function InfinityStonesPage() {
         <table className="pt-hard mt-3 w-full table-fixed border-collapse text-left text-[12px] leading-snug sm:text-[13px]">
           <thead className="bg-[var(--pt-ink)] text-white">
             <tr>
-              <th scope="col" className="w-[23%] p-2 sm:w-[18%] sm:p-3">Stone</th>
-              <th scope="col" className="w-[27%] p-2 sm:w-[22%] sm:p-3">Held in</th>
-              <th scope="col" className="p-2 sm:p-3">Who had it, in order</th>
+              <th scope="col" className="w-[27%] p-1.5 sm:w-[18%] sm:p-3">Stone</th>
+              <th scope="col" className="w-[25%] p-1.5 sm:w-[22%] sm:p-3">Held in</th>
+              <th scope="col" className="p-1.5 sm:p-3">Who had it, in order</th>
             </tr>
           </thead>
           <tbody>
             {INFINITY_STONES.map((s) => (
               <tr key={s.slug} className="border-t-2 border-[var(--pt-ink)]/15 align-top">
-                <th scope="row" className="p-2 sm:p-3">
+                <th scope="row" className="p-1.5 sm:p-3">
                   <span className="flex items-center gap-1.5">
                     <StoneImage slug={s.slug} className="h-6 w-auto" />
                     {s.name.replace(" Stone", "")}
                   </span>
                 </th>
-                <td className="p-2 sm:p-3">{s.heldIn}</td>
-                <td className="p-2 sm:p-3">{s.summary}</td>
+                <td className="p-1.5 sm:p-3">{s.heldIn}</td>
+                <td className="p-1.5 sm:p-3">{s.summary}</td>
               </tr>
             ))}
           </tbody>
@@ -97,7 +97,7 @@ export default function InfinityStonesPage() {
           The ones used in Endgame came from the past. Tony Stark used them to beat Thanos in 2023, and then Steve
           Rogers took them back to the times they came from.
         </p>
-        <h3 className="mt-5 font-display text-base font-bold">Other universes still have them</h3>
+        <h3 className="mt-5 font-display text-base font-bold">Stones outside the main timeline</h3>
         <ul className="mt-1 list-disc space-y-1 pl-5">
           <li>
             <TitleLink slug="loki-s1" />: the Time Variance Authority keeps drawers full of Stones. They do not work

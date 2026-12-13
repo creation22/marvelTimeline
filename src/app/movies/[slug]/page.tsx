@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!info) notFound();
 
   const year = info.details ? ` (${info.details.releaseDate.slice(0, 4)})` : "";
-  const topics = info.released ? "Story, Timeline Order and Credit Scenes" : "Release Date and What to Watch First";
+  const releasedTopics = info.creditScenes ? "Story, Timeline Order and Credit Scenes" : "Story and Timeline Order";
+  const topics = info.released ? releasedTopics : "Release Date and What to Watch First";
   return pageMetadata({
     title: `${info.title}${year}: ${topics}`,
     description: info.description,
@@ -47,8 +48,8 @@ export default async function TitlePage({ params }: Props) {
   const info = getTitleInfo(slug);
   if (!info) notFound();
 
-  const { item, details, released, title } = info;
-  const watch = getPrimaryWatchLink(searchTitle(item.title));
+  const { item, released, title, creditScenes } = info;
+  const watch = getPrimaryWatchLink(searchTitle(title));
 
   return (
     <PageShell>
@@ -100,13 +101,13 @@ export default async function TitlePage({ params }: Props) {
             <p className="max-w-2xl text-sm leading-relaxed sm:text-[15px]">{info.story}</p>
           </Section>
 
-          <Section title={released ? "Main characters" : "Characters confirmed so far"}>
+          <Section title={released ? "Main characters" : "Some of the confirmed characters"}>
             <TitleCharacters slugs={item.featuredCharacters} />
           </Section>
 
-          {released && details && (
+          {creditScenes && (
             <Section title="Credit scenes">
-              <CreditScenes scenes={details.creditScenes} />
+              <CreditScenes scenes={creditScenes} />
             </Section>
           )}
         </div>

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Marvel Watch Guides",
   description:
-    "Marvel watch orders for every kind of viewer: release order, both sagas, a short path for beginners, and one guide per hero.",
+    "Marvel watch orders for every kind of viewer: release order, both sagas, a short path for beginners, and lists that follow one character.",
   path: "/guides",
 });
 

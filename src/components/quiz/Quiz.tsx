@@ -80,7 +80,10 @@ export function Quiz() {
                   key={answer.text}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => choose(i)}
+                  onClick={(e) => {
+                    // The second half of a double click lands on the next question: do not answer that too
+                    if (e.detail < 2) choose(i);
+                  }}
                   className={cn(
                     "min-h-12 border-2 border-[var(--pt-ink)] bg-white px-3.5 py-3 text-left text-[13px] leading-relaxed hover:bg-[var(--pt-amber)] sm:text-sm",
                     selected && "bg-[var(--pt-lime)]"

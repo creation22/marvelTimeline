@@ -5,6 +5,30 @@ import { getAllCharacters, getCharacter, getCharacterAppearances, getTimelineIte
 
 const MAX_RELATED = 6;
 
+/** Own crops: Mantis hides leftover poster lettering at the top, Okoye keeps her whole face in frame. */
+const PORTRAIT_CROPS: Record<string, string> = {
+  mantis: "origin-bottom scale-110",
+  okoye: "object-[85%_center]",
+};
+
+export function portraitCrop(slug: string): string {
+  return PORTRAIT_CROPS[slug] ?? "object-[center_12%]";
+}
+
+/** Seen only in a film's longer 2026 cut, not the one most people know (see character-appearances.ts). */
+const LONGER_CUT_ONLY: Record<string, string> = {
+  "doctor-doom": "avengers-endgame",
+  mobius: "avengers-endgame",
+  "stephen-strange": "spider-man-brand-new-day",
+  wong: "spider-man-brand-new-day",
+};
+
+/** "2012" → "set in 2012", "Outside time" → "set outside time". */
+function settingText(timelineDate: string): string {
+  const text = timelineDate.charAt(0).toLowerCase() + timelineDate.slice(1);
+  return /^(about|outside)/.test(text) ? `set ${text}` : `set in ${text}`;
+}
+
 /** A character's titles, always in timeline order whatever order the data lists them in. */
 export function getAppearances(slug: string): CatalogItem[] {
   const own = new Set(getCharacterAppearances(slug).map((item) => item.slug));
@@ -29,7 +53,13 @@ export function getAppearanceCards(slug: string) {
       slug: item.slug,
       title: info?.title ?? item.title,
       released,
-      meta: [type, released ? `set in ${item.timelineDate}` : "not out yet", cameos.has(item.slug) && "small role"]
+      meta: [
+        type,
+        released ? settingText(item.timelineDate) : "not out yet",
+        LONGER_CUT_ONLY[slug] === item.slug
+          ? "only in the longer 2026 cut"
+          : cameos.has(item.slug) && "small\u00a0role",
+      ]
         .filter(Boolean)
         .join(", "),
     };

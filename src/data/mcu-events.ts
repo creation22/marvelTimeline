@@ -13,6 +13,8 @@ export interface McuEvent {
   /** First title is the main one and supplies the poster */
   titles: string[];
   characters: string[];
+  /** Page on this site that goes deeper */
+  more?: { href: string; label: string };
 }
 
 export const MCU_EVENTS: McuEvent[] = [
@@ -137,7 +139,7 @@ export const MCU_EVENTS: McuEvent[] = [
     slug: "blip",
     name: "The Blip",
     short: "The Blip",
-    when: "October 2023",
+    when: "Fall 2023",
     what: [
       "Bruce Banner puts on a new gauntlet with the six Stones and brings back everyone who vanished. They have not aged, but five years have passed.",
       "The names can be confusing. Marvel's Kevin Feige calls the loss the Snap and the return the Blip. Many later titles use \"the Blip\" for the whole thing.",
@@ -150,7 +152,7 @@ export const MCU_EVENTS: McuEvent[] = [
     slug: "battle-of-earth",
     name: "Battle of Earth",
     short: "Battle of Earth",
-    when: "2023",
+    when: "Fall 2023",
     what: [
       "The Thanos of 2014 follows the Avengers to the present and destroys their base. He wants to use the Stones to wipe out the universe and make a new one.",
       "The heroes who just came back join the fight. Tony Stark takes the Stones and uses them to turn Thanos and his army to dust. It costs him his life.",
@@ -178,7 +180,7 @@ export const MCU_EVENTS: McuEvent[] = [
     short: "Westview",
     when: "Late 2023, about three weeks after the Blip",
     what: [
-      "Grieving for Vision, Wanda Maximoff's magic turns the town of Westview into a TV sitcom. It makes a new Vision and two sons, and traps the people who live there in her story.",
+      "Wanda Maximoff is grieving for Vision, and her magic turns the town of Westview into a TV sitcom. It makes a new Vision and two sons, and traps the people who live there in her story.",
       "The witch Agatha Harkness works out what she is doing and tries to steal her power. Wanda beats her and lets the town go, but loses her family when the spell ends.",
     ],
     why: "Wanda becomes the Scarlet Witch and starts to read the Darkhold, which leads into the second Doctor Strange film. Vision's old body is also rebuilt and flies away with his memories.",
@@ -250,13 +252,27 @@ export const MCU_EVENTS: McuEvent[] = [
     titles: ["thunderbolts", "fantastic-four-first-steps"],
     characters: ["yelena-belova", "bucky-barnes", "john-walker", "red-guardian", "ghost", "sentry"],
   },
+  {
+    slug: "doctor-doom-appears",
+    name: "Doctor Doom appears",
+    short: "Doctor Doom",
+    when: "About 2028 to 2029 in the main universe",
+    what: [
+      "In the Fantastic Four's universe, Sue Storm finds a man in a green cloak with her young son, Franklin. He is holding a metal mask.",
+      "Doom also reaches the main universe. In the 2026 cut of Avengers: Endgame, he teleports Bruce Banner out of a cell and says he is there to \"collect\" him. In VisionQuest, he wakes Wanda Maximoff in the ruins of Mount Wundagore and says her powers will be his.",
+    ],
+    why: "These scenes lead into Avengers: Doomsday. So far, no film or show has explained his plan.",
+    titles: ["fantastic-four-first-steps", "avengers-endgame"],
+    characters: ["doctor-doom", "sue-storm", "bruce-banner", "wanda-maximoff"],
+    more: { href: "/doctor-doom", label: "Read more about Doctor Doom" },
+  },
 ];
 
 /** Chapters for the events page. Each has its own color; `events` are slugs in story order. */
 export const EVENT_CHAPTERS: { title: string; color: string; events: string[] }[] = [
-  { title: "The first heroes", color: "#2b6cff", events: ["captain-america-lost", "i-am-iron-man", "battle-of-new-york"] },
+  { title: "The first heroes", color: "#2766ff", events: ["captain-america-lost", "i-am-iron-man", "battle-of-new-york"] },
   { title: "Things fall apart", color: "#e11d2e", events: ["fall-of-shield", "battle-of-sokovia", "civil-war", "ragnarok"] },
   { title: "The fight against Thanos", color: "#7b3fe4", events: ["snap", "time-heist", "blip", "battle-of-earth"] },
   { title: "After the Blip", color: "#ffd400", events: ["multiverse-opens", "westview", "new-captain-america", "emergence"] },
-  { title: "What comes next", color: "#00c2a8", events: ["peter-parker-forgotten", "loki-holds-the-timelines", "new-avengers"] },
+  { title: "What comes next", color: "#00c2a8", events: ["peter-parker-forgotten", "loki-holds-the-timelines", "new-avengers", "doctor-doom-appears"] },
 ];

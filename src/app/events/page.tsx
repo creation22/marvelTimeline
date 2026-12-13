@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Major MCU Events in Order",
   description:
-    "The biggest events in the MCU in story order, from Captain America in the ice to the Snap, the Blip and the New Avengers. What happened, when, and what to watch.",
+    "The biggest events in the MCU in story order, from Captain America in the ice to the Snap, the Blip and Doctor Doom. What happened, when, and what to watch.",
   path: "/events",
   image: moviePoster("avengers-endgame"),
 });
@@ -35,7 +35,10 @@ export default function EventsPage() {
           {MCU_EVENTS.length} events that shape the story, in the order they happen. Years are story time, not release
           dates.
         </p>
-        <p className="mt-2 font-semibold text-[var(--pt-ink)]">Spoilers: this page gives away endings.</p>
+        <p className="mt-2 font-semibold text-[var(--pt-ink)]">
+          Spoilers: this page gives away endings and credit scenes, up to VisionQuest and the 2026 cut of Avengers:
+          Endgame.
+        </p>
       </PageIntro>
 
       <nav aria-label="Jump to an event" className="mb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

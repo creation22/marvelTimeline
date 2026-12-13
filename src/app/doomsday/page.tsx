@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DisneyCollection } from "@/components/doomsday/DisneyCollection";
 import { ShortList } from "@/components/doomsday/ShortList";
 import { WatchedCount } from "@/components/doomsday/WatchedCount";
@@ -89,6 +90,12 @@ export default function DoomsdayPage() {
       <PageIntro title="What to watch before Avengers: Doomsday">
         <p className="text-[var(--pt-ink)] sm:text-base">
           If you only have time for two things, watch Avengers: Endgame and Loki.
+        </p>
+        <p className="mt-1">
+          New to the villain?{" "}
+          <Link href="/doctor-doom" className={`${textLink} inline-block py-2`}>
+            Meet Doctor Doom
+          </Link>
         </p>
       </PageIntro>
 

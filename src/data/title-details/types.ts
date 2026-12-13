@@ -9,8 +9,8 @@ export interface TitleDetails {
   episodes?: number;
   /** Two to four plain sentences. May spoil this title's setup, not its ending. */
   story: string;
-  /** Mid- and post-credit scenes in order. Empty when there are none. */
-  creditScenes: string[];
+  /** Mid- and post-credit scenes in order. Empty when there are none, left out when we do not know. */
+  creditScenes?: string[];
 }
 
 export type TitleDetailsMap = Record<string, TitleDetails>;

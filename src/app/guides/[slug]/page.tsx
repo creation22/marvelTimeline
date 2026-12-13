@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideLink } from "@/components/guides/GuideLink";
 import { GuideProgress } from "@/components/guides/GuideProgress";
+import { TYPE_LABEL } from "@/components/movies/title-info";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { TitleCard, TitleGrid } from "@/components/site/TitleCard";
 import { WatchedButton } from "@/components/site/WatchedButton";
@@ -31,8 +32,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     image: moviePoster(getGuideEntries(guide)[0].item.slug),
   });
 }
-
-const TYPE_LABEL = { MOVIE: "Film", SERIES: "Series", SPECIAL: "Special" } satisfies Record<CatalogItem["mediaType"], string>;
 
 /** "2012 · Film". The year is the release year, so it waits for checked details. */
 function cardMeta(item: CatalogItem): string {

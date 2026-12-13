@@ -12,7 +12,8 @@ const getNow = () => Math.floor(Date.now() / 1000);
 /** Pages are prerendered: show dashes until the browser knows the visitor's clock. */
 const getServerNow = () => 0;
 
-function useUnits() {
+/** Two-digit days, hours, minutes and seconds left, or dashes before the browser clock is known. */
+export function useDoomsdayUnits() {
   const now = useSyncExternalStore(subscribe, getNow, getServerNow);
   if (now === 0) return { released: false, units: ["--", "--", "--", "--"] };
   const left = getTimeLeft(now, getDoomsdayRelease().getTime());
@@ -28,12 +29,10 @@ const LONG = ["Days", "Hours", "Minutes", "Seconds"];
 
 /** Slim strip at the very top of every page. */
 export function DoomsdayBar() {
-  const { released, units } = useUnits();
+  const { released, units } = useDoomsdayUnits();
   return (
-    <Link href="/doomsday" className="pt-doomsday-bar" aria-label="Avengers: Doomsday countdown and watch guide">
-      <span>
-        <span className="hidden sm:inline">Avengers: </span>Doomsday{released ? " is in cinemas now" : " in"}
-      </span>
+    <Link href="/doctor-doom" className="pt-doomsday-bar" aria-label="He is coming. Meet Doctor Doom and see the Avengers: Doomsday countdown">
+      <span>{released ? "Doomsday is in cinemas now" : "He is coming"}</span>
       {!released && (
         <span className="flex gap-1 tabular-nums" aria-hidden>
           {units.map((u, i) => (
@@ -44,14 +43,14 @@ export function DoomsdayBar() {
           ))}
         </span>
       )}
-      <span className="hidden underline underline-offset-2 sm:inline">What to watch first</span>
+      <span className="hidden underline underline-offset-2 sm:inline">Meet Doctor Doom</span>
     </Link>
   );
 }
 
 /** Large version for the /doomsday page. */
 export function DoomsdayCountdown() {
-  const { released, units } = useUnits();
+  const { released, units } = useDoomsdayUnits();
   if (released) {
     return <p className="font-display text-3xl font-bold tracking-tight sm:text-5xl">In cinemas now</p>;
   }

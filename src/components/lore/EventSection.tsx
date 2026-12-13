@@ -3,7 +3,7 @@ import { SafeNeoImage } from "@/components/showcase/SafeNeoImage";
 import type { McuEvent } from "@/data/mcu-events";
 import { characterThumb, moviePoster } from "@/lib/images";
 import { textOn } from "./lore-colors";
-import { CharacterLink, TitleLink, titleName } from "./LoreLinks";
+import { CharacterLink, LINK, TitleLink, titleName } from "./LoreLinks";
 
 export function EventSection({ event, color }: { event: McuEvent; color: string }) {
   const mainTitle = event.titles[0];
@@ -48,6 +48,11 @@ export function EventSection({ event, color }: { event: McuEvent; color: string 
           >
             <h4 className="font-display text-[15px] font-bold">Why it matters</h4>
             <p className="mt-1">{event.why}</p>
+            {event.more && (
+              <Link href={event.more.href} className={LINK}>
+                {event.more.label}
+              </Link>
+            )}
           </div>
           <div>
             <h4 className="font-display text-[15px] font-bold">Watch</h4>

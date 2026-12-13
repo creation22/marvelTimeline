@@ -1,13 +1,11 @@
 import type { CatalogItem } from "@/data/catalog";
 import { getTimelineItems } from "@/lib/data";
-import { formatRuntime, getTitleDetails } from "@/lib/title-details";
 import { moviePoster } from "@/lib/images";
+import { isReleased } from "@/lib/release";
 import { SITE_URL } from "@/lib/site";
+import { formatRuntime, getTitleDetails } from "@/lib/title-details";
 
-const TYPE_LABEL = { MOVIE: "Film", SERIES: "Series", SPECIAL: "Special" } as const;
-
-/** Change once the film is out (18 December 2026) and its details are filled in. */
-const UNRELEASED_SLUG = "avengers-doomsday";
+export const TYPE_LABEL = { MOVIE: "Film", SERIES: "Series", SPECIAL: "Special" } as const;
 
 const MAX_DESCRIPTION = 160;
 
@@ -61,9 +59,10 @@ export function getTitleInfo(slug: string) {
 
   const item = items[index];
   const details = getTitleDetails(slug);
-  const released = slug !== UNRELEASED_SLUG;
+  const released = isReleased(slug);
   const { title } = item;
   const story = details?.story ?? item.overview;
+  const creditScenes = released ? details?.creditScenes : undefined;
   const position = `${index + 1} of ${items.length}`;
 
   const lead = `${title} is number ${position} in the Marvel timeline.`;
@@ -78,6 +77,8 @@ export function getTitleInfo(slug: string) {
     released,
     title,
     story,
+    /** Undefined when we do not know them, or must not talk about them yet. */
+    creditScenes,
     position,
     description,
     facts: getFacts(item, released),

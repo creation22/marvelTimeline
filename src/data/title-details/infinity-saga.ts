@@ -241,7 +241,12 @@ export const INFINITY_SAGA_DETAILS: TitleDetailsMap = {
     runtimeMinutes: 181,
     story:
       "Half of all life is gone, and the Avengers who are left are trying to live with it. Five years later, Scott Lang gets out of the Quantum Realm with an idea that could let them travel through time. The team comes back together to collect the Infinity Stones from the past and bring everyone back.",
-    creditScenes: [],
+    // The 2019 cut has none. These were added for the 2026 re-release, which is also on Disney+.
+    creditScenes: [
+      "Only in Encore, the 2026 cut: Bruce Banner is alone in an underground military base when Doctor Doom comes to collect him.",
+      "Only in Encore, on Disney+ and in some cinemas: the Time Variance Authority sees universes crashing into each other.",
+      "Only in Encore: the hammering sound at the end of the 2019 credits is shown to be Doom making his mask.",
+    ],
   },
   "spider-man-far-from-home": {
     releaseDate: "2019-07-02",

@@ -2,7 +2,9 @@
  * Explicit filmography for character detail panels, in timeline order.
  * Merged with featuredCharacters reverse-lookup in getCharacterAppearances().
  * Includes cameos and credit scenes. Leaves out archive footage, photos and the
- * other-universe versions in What If...?. Avengers: Doomsday lists announced cast only.
+ * other-universe versions in What If...?. Avengers: Doomsday lists only people Marvel or Disney
+ * announced or showed in official footage, not actors who only said so themselves (Mobius).
+ * Counts the 2026 longer cuts: Endgame: Encore (Doom, Mobius) and Brand New Day (Strange, Wong).
  */
 export const CHARACTER_APPEARANCES: Record<string, string[]> = {
   "tony-stark": [
@@ -90,6 +92,7 @@ export const CHARACTER_APPEARANCES: Record<string, string[]> = {
     "avengers-endgame",
     "spider-man-no-way-home",
     "doctor-strange-multiverse",
+    "spider-man-brand-new-day",
   ],
   wong: [
     "doctor-strange",
@@ -99,6 +102,7 @@ export const CHARACTER_APPEARANCES: Record<string, string[]> = {
     "spider-man-no-way-home",
     "doctor-strange-multiverse",
     "she-hulk",
+    "spider-man-brand-new-day",
   ],
   "wanda-maximoff": [
     "captain-america-the-winter-soldier",
@@ -327,7 +331,7 @@ export const CHARACTER_APPEARANCES: Record<string, string[]> = {
     "ant-man-quantumania",
     "avengers-doomsday",
   ],
-  mobius: ["loki-s1", "ant-man-quantumania", "loki-s2", "avengers-doomsday"],
+  mobius: ["avengers-endgame", "loki-s1", "ant-man-quantumania", "loki-s2"],
   sylvie: ["loki-s1", "loki-s2"],
   abomination: ["the-incredible-hulk", "shang-chi", "she-hulk"],
   ronan: ["captain-marvel", "guardians-of-the-galaxy"],
@@ -370,7 +374,7 @@ export const CHARACTER_APPEARANCES: Record<string, string[]> = {
   "elsa-bloodstone": ["werewolf-by-night"],
   "jack-slash": ["werewolf-by-night"],
   "rio-vidal": ["agatha-all-along"],
-  teen: ["agatha-all-along"],
+  teen: ["wandavision", "agatha-all-along"],
   "red-dagger": ["ms-marvel"],
   bruno: ["ms-marvel"],
   "thunderbolt-ross": [
@@ -387,31 +391,41 @@ export const CHARACTER_APPEARANCES: Record<string, string[]> = {
   "sue-storm": ["fantastic-four-first-steps", "avengers-doomsday"],
   "johnny-storm": ["fantastic-four-first-steps", "avengers-doomsday"],
   "ben-grimm": ["fantastic-four-first-steps", "avengers-doomsday"],
-  "doctor-doom": ["fantastic-four-first-steps", "avengers-doomsday"],
+  "doctor-doom": ["avengers-endgame", "fantastic-four-first-steps", "avengers-doomsday"],
   "matt-murdock": ["spider-man-no-way-home", "she-hulk", "echo", "daredevil-born-again"],
 };
 
 /** The titles above where the character is only seen briefly or in a credit scene. */
 export const CHARACTER_CAMEOS: Record<string, string[]> = {
   "tony-stark": ["the-incredible-hulk"],
-  "steve-rogers": ["captain-marvel", "ant-man"],
+  "steve-rogers": ["captain-marvel", "ant-man", "spider-man-homecoming"],
   thor: ["doctor-strange"],
   "bruce-banner": ["captain-marvel", "iron-man-3", "shang-chi"],
   "natasha-romanoff": ["captain-marvel"],
   "clint-barton": ["thor"],
+  "stephen-strange": ["thor-ragnarok", "spider-man-brand-new-day"],
+  wong: ["spider-man-brand-new-day"],
   "wanda-maximoff": ["captain-america-the-winter-soldier"],
   "bucky-barnes": ["ant-man", "black-panther", "captain-america-brave-new-world"],
   loki: ["ant-man-quantumania"],
   thanos: ["the-avengers", "guardians-of-the-galaxy", "avengers-age-of-ultron"],
   "carol-danvers": ["shang-chi", "ms-marvel"],
-  "nick-fury": ["iron-man", "thor", "avengers-infinity-war", "avengers-endgame"],
-  "war-machine": ["captain-marvel"],
+  "nick-fury": ["captain-america-the-first-avenger", "iron-man", "thor", "avengers-infinity-war", "avengers-endgame"],
+  "pepper-potts": ["spider-man-homecoming", "avengers-infinity-war"],
+  "war-machine": ["captain-marvel", "falcon-winter-soldier"],
+  "happy-hogan": ["avengers-endgame", "deadpool-wolverine"],
+  killmonger: ["black-panther-wakanda-forever"],
   "kate-bishop": ["the-marvels"],
   "jane-foster": ["avengers-endgame"],
   valkyrie: ["the-marvels"],
   "peggy-carter": ["ant-man"],
-  mobius: ["ant-man-quantumania"],
+  "red-skull": ["avengers-infinity-war", "avengers-endgame"],
+  mobius: ["avengers-endgame", "ant-man-quantumania"],
   abomination: ["shang-chi"],
+  "ned-leeds": ["avengers-infinity-war", "avengers-endgame"],
+  "hank-pym": ["avengers-endgame"],
+  "thunderbolt-ross": ["avengers-infinity-war", "avengers-endgame"],
   talos: ["spider-man-far-from-home"],
-  "doctor-doom": ["fantastic-four-first-steps"],
+  "doctor-doom": ["avengers-endgame", "fantastic-four-first-steps"],
+  "matt-murdock": ["spider-man-no-way-home", "echo"],
 };

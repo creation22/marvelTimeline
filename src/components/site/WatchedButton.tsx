@@ -22,7 +22,7 @@ export function WatchedButton({ slug, title, className }: { slug: string; title:
       type="button"
       onClick={() => toggleWatched(slug)}
       aria-pressed={on}
-      aria-label={`Mark ${title} as watched`}
+      aria-label={`Mark watched: ${title}`}
       className={cn(
         "inline-flex min-h-9 items-center gap-1.5 border-2 border-[var(--pt-ink)] px-3 text-[11px] font-bold uppercase tracking-wider",
         on ? "bg-[var(--pt-lime)]" : "bg-white hover:bg-[var(--pt-lime)]/40",

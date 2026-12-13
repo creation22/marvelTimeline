@@ -34,7 +34,7 @@ export const INFINITY_STONES: InfinityStone[] = [
     slug: "space-stone",
     name: "Space Stone",
     colorName: "Blue",
-    color: "#2b6cff",
+    color: "#2766ff",
     heldIn: "Tesseract",
     power: "Opens portals and moves people or things anywhere in the universe. It is also a huge source of energy.",
     summary: "Odin, Red Skull, S.H.I.E.L.D., Mar-Vell, S.H.I.E.L.D. again, Loki, Asgard, Loki again, Thanos",
@@ -121,7 +121,7 @@ export const INFINITY_STONES: InfinityStone[] = [
     holders: [
       { name: "Agamotto", when: "Long ago", how: "The first Sorcerer Supreme makes the Eye to hold the Stone. His order of sorcerers guards it after him.", title: "doctor-strange" },
       { name: "The Ancient One", when: "Until about 2017", how: "She leads the sorcerers at Kamar-Taj, where the Eye is kept. Endgame shows her wearing it in New York in 2012.", title: "avengers-endgame" },
-      { name: "Doctor Strange", character: "stephen-strange", when: "2016 to 2018", how: "He learns to use the Eye at Kamar-Taj and traps Dormammu in a time loop. Later he wears it as its guardian.", title: "doctor-strange" },
+      { name: "Doctor Strange", character: "stephen-strange", when: "About 2017 to 2018", how: "He learns to use the Eye at Kamar-Taj and traps Dormammu in a time loop. Later he wears it as its guardian.", title: "doctor-strange" },
       { name: "Thanos", character: "thanos", when: "2018", how: "Strange gives him the Stone on Titan in return for Tony Stark's life.", title: "avengers-infinity-war" },
     ],
     fate: "Destroyed by Thanos in 2018.",

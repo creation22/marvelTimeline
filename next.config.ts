@@ -53,6 +53,8 @@ const nextConfig: NextConfig = {
       { source: "/watch-guide", destination: "/guides", permanent: false },
       { source: "/dashboard", destination: "/", permanent: false },
       { source: "/admin", destination: "/", permanent: false },
+      { source: "/events/:path+", destination: "/events", permanent: false },
+      { source: "/infinity-stones/:path+", destination: "/infinity-stones", permanent: false },
       { source: "/locations", destination: "/characters", permanent: false },
       { source: "/locations/:path*", destination: "/characters", permanent: false },
       { source: "/organizations", destination: "/characters", permanent: false },

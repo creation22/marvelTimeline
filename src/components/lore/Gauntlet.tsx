@@ -6,9 +6,9 @@ const SCENE = { width: 1200, height: 1010 };
 
 /** Where each stone sits on the glove, and where its label goes. */
 const SPOTS: Record<string, { stone: [number, number]; label: [number, number] }> = {
-  "soul-stone": { stone: [394, 465], label: [195, 480] },
-  "reality-stone": { stone: [461, 450], label: [195, 300] },
-  "mind-stone": { stone: [496, 610], label: [195, 670] },
+  "soul-stone": { stone: [394, 465], label: [225, 485] },
+  "reality-stone": { stone: [461, 450], label: [225, 225] },
+  "mind-stone": { stone: [496, 610], label: [225, 670] },
   "space-stone": { stone: [574, 469], label: [1000, 190] },
   "power-stone": { stone: [666, 501], label: [1000, 350] },
   "time-stone": { stone: [799, 707], label: [1000, 740] },

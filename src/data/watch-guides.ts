@@ -1,6 +1,7 @@
 import type { CatalogItem } from "@/data/catalog";
 import type { REDDIT_WATCH_ORDER_SLUGS } from "@/data/watch-order";
 import { getCatalogItem, getTimelineItems } from "@/lib/data";
+import { isReleased } from "@/lib/release";
 import { formatRuntime, getTitleDetails } from "@/lib/title-details";
 
 type CatalogSlug = (typeof REDDIT_WATCH_ORDER_SLUGS)[number];
@@ -32,9 +33,6 @@ export interface WatchGuide {
   doomsdayNote?: string;
 }
 
-/** Remove a slug once the title is out: it then joins the lists and totals. */
-const UNRELEASED: readonly string[] = ["avengers-doomsday"] satisfies CatalogSlug[];
-
 /** A wrong slug fails the type check, and a slug missing from the catalog fails the build. */
 function pick(slug: CatalogSlug, note?: string): GuideEntry {
   const item = getCatalogItem(slug);
@@ -42,7 +40,7 @@ function pick(slug: CatalogSlug, note?: string): GuideEntry {
   return { item, note };
 }
 
-const released = getTimelineItems().filter((item) => !UNRELEASED.includes(item.slug));
+const released = getTimelineItems().filter((item) => isReleased(item.slug));
 
 /** Oldest first. Titles without details go last, in timeline order. */
 const byRelease = [...released].sort((a, b) =>
@@ -99,7 +97,7 @@ export const WATCH_GUIDES: WatchGuide[] = [
       "For anyone who wants to watch Marvel the way it came out in cinemas and on Disney+. Good for a first watch, because surprises stay in place.",
     goodToKnow: "Covers every released film, series and special on this site. Series are placed by the date of their first episode.",
     sections: [{ heading: ORDER_HEADING, entries: byRelease.map((item) => ({ item })) }],
-    doomsdayNote: "Avengers: Doomsday comes after these.",
+    doomsdayNote: "Getting ready for Avengers: Doomsday?",
   },
   {
     slug: "infinity-saga",
@@ -120,7 +118,7 @@ export const WATCH_GUIDES: WatchGuide[] = [
       "For anyone who has seen Avengers: Endgame and wants to catch up. Films, series and specials from Phase Four on, in the order the story happens.",
     goodToKnow: "Watch the Infinity Saga first. Many of these pick up after Endgame.",
     sections: [{ heading: ORDER_HEADING, entries: inTimelineOrder(released.filter((i) => i.phase >= 4)) }],
-    doomsdayNote: "The saga goes on in Avengers: Doomsday.",
+    doomsdayNote: "Getting ready for Avengers: Doomsday?",
   },
   {
     slug: "iron-man",

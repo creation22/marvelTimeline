@@ -100,7 +100,7 @@ export const MULTIVERSE_SAGA_DETAILS: TitleDetailsMap = {
     directors: ["Sam Raimi"],
     runtimeMinutes: 126,
     story:
-      "Doctor Strange meets America Chavez, a teenager who can travel between universes but cannot control it. Someone is sending demons after her to steal that power. Strange asks Wanda Maximoff for help and finds out she is the one behind the attacks. He and America flee across the multiverse to find a way to stop her.",
+      "Doctor Strange meets America Chavez, a teenager who can travel between universes but cannot control it. Someone is sending demons after her to steal that power. Strange asks Wanda Maximoff for help, but the danger is closer than he thinks. He and America flee across the multiverse to find a way to stop it.",
     creditScenes: [
       "Mid-credits: Clea tells Strange he has caused an incursion and takes him into the Dark Dimension.",
       "Post-credits: The Pizza Poppa vendor finally stops hitting himself and shouts that it is over.",
@@ -208,7 +208,7 @@ export const MULTIVERSE_SAGA_DETAILS: TitleDetailsMap = {
   "secret-invasion": {
     releaseDate: "2023-06-21",
     directors: ["Kyle Bradstreet"],
-    runtimeMinutes: 265,
+    runtimeMinutes: 272,
     episodes: 6,
     story:
       "Nick Fury returns to Earth after years in space. A group of Skrulls led by Gravik has been replacing people in power and wants to take the planet. Fury has few allies left, and he cannot be sure who is human. He works with his old Skrull friend Talos to stop Gravik from starting a war.",
@@ -335,10 +335,9 @@ export const MULTIVERSE_SAGA_DETAILS: TitleDetailsMap = {
   "avengers-doomsday": {
     releaseDate: "2026-12-18",
     directors: ["Anthony Russo", "Joe Russo"],
-    runtimeMinutes: 150,
+    runtimeMinutes: 151,
     story:
       "This is the fifth Avengers movie, and it opens in US theaters on December 18, 2026. Anthony and Joe Russo are back as directors for the first time since Avengers: Endgame. Robert Downey Jr. plays Doctor Doom.",
-    // Not released yet: empty means unknown here, not "none".
-    creditScenes: [],
+    // creditScenes is left out on purpose until someone has checked them: [] would say there are none.
   },
 };

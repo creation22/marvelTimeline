@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { DEFAULT_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+
+/** Longer titles are cut off in search results, so they go without the site name. */
+const MAX_TITLE_LENGTH = 65;
 
 /** Per-page metadata with its own canonical (the root layout's "/" would be inherited otherwise). */
 export function pageMetadata({
   title,
   description,
   path,
-  image,
+  image = DEFAULT_SHARE_IMAGE,
 }: {
   title: string;
   description: string;
   path: string;
-  /** Local path such as /images/movies/iron-man.jpg */
+  /** Local path such as /images/movies/iron-man.jpg. Without one the page shares the default picture. */
   image?: string;
 }): Metadata {
-  const fullTitle = `${title} | ${SITE_NAME}`;
-  const images = image ? [image] : undefined;
+  const withSiteName = `${title} | ${SITE_NAME}`;
+  const fullTitle = withSiteName.length > MAX_TITLE_LENGTH ? title : withSiteName;
+  const images = [image];
   return {
     title: fullTitle,
     description,

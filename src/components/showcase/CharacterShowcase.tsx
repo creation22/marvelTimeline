@@ -9,6 +9,7 @@ import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { SafeNeoImage } from "./SafeNeoImage";
 import { characterHeroOrFallback, moviePosterOrFallback } from "@/lib/images";
+import { isReleased } from "@/lib/release";
 import { getWatchLinks } from "@/lib/watch";
 import { cn } from "@/lib/utils";
 import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
@@ -16,16 +17,10 @@ import { TopBanner } from "./TopBanner";
 
 type Char = CharacterCatalogItem;
 type AppearanceMap = Record<string, CatalogItem[]>;
-type StoryMap = Record<string, string>;
+/** `intro` is safe to show openly; `full` can give away endings. */
+type Story = { intro: string; full: string };
+type StoryMap = Record<string, Story>;
 type PowersMap = Record<string, string[]>;
-
-const STATUS_COLOR: Record<string, string> = {
-  ALIVE: "#c8ff00",
-  DECEASED: "#e11d2e",
-  UNKNOWN: "#ffd400",
-  SNAPPED: "#2b6cff",
-  BLIPPED: "#00c2a8",
-};
 
 function AppearanceCard({ item }: { item: CatalogItem }) {
   const watch = getWatchLinks(item.title);
@@ -47,7 +42,7 @@ function AppearanceCard({ item }: { item: CatalogItem }) {
           alt={item.title}
           width={240}
           height={360}
-          sizes="(min-width: 1280px) 180px, (min-width: 1024px) 20vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
+          sizes="(min-width: 1280px) 180px, (min-width: 1024px) 20vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, calc(50vw - 18px)"
           className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
         />
         <span className="absolute left-1.5 top-1.5 border border-[var(--pt-ink)] bg-[var(--pt-lime)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--pt-ink)]">
@@ -63,7 +58,7 @@ function AppearanceCard({ item }: { item: CatalogItem }) {
         <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--pt-faint)]">
           Phase {item.phase} · {item.timelineDate}
         </p>
-        {primary && (
+        {primary && isReleased(item.slug) && (
           <a
             href={primary.url}
             target="_blank"
@@ -85,12 +80,10 @@ function CharacterDetail({
   appearances,
 }: {
   character: Char;
-  story: string;
+  story: Story;
   powers: string[];
   appearances: CatalogItem[];
 }) {
-  const statusColor = STATUS_COLOR[character.status] ?? "#c8ff00";
-
   return (
     <motion.div
       key={character.slug}
@@ -101,22 +94,16 @@ function CharacterDetail({
       className="space-y-6"
     >
       <div className="grid grid-cols-[110px_minmax(0,1fr)] items-stretch gap-3 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-4 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)] md:gap-5 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
-        <div className="pt-hard relative overflow-hidden">
+        <div className="pt-hard relative self-start overflow-hidden">
           <SafeNeoImage
             src={characterHeroOrFallback(character.slug)}
             alt={character.name}
             width={560}
             height={750}
             sizes="(min-width: 1024px) 280px, (min-width: 768px) 240px, (min-width: 640px) 160px, 110px"
-            className="aspect-[3/4] h-full w-full object-cover object-[center_12%]"
+            className="aspect-[3/4] w-full object-cover object-[center_12%]"
             priority
           />
-          <span
-            className="absolute bottom-0 left-0 border-t-2 border-r-2 border-[var(--pt-ink)] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[var(--pt-ink)] sm:px-3 sm:py-1 sm:text-[10px]"
-            style={{ background: statusColor }}
-          >
-            {character.status}
-          </span>
         </div>
 
         <div className="pt-hard flex min-w-0 flex-col p-3 sm:p-4 md:p-5">
@@ -166,8 +153,20 @@ function CharacterDetail({
               Background story
             </h3>
             <p className="max-w-2xl text-[12px] leading-relaxed text-[var(--pt-muted)] sm:text-[13px] md:text-sm">
-              {story}
+              {story.intro}
             </p>
+            <details className="mt-3 max-w-2xl border-2 border-[var(--pt-ink)]">
+              <summary className="min-h-11 cursor-pointer px-3 py-3 text-[12px] font-bold hover:bg-[var(--pt-lime)]/40 sm:text-[13px]">
+                Full story and status (spoilers)
+              </summary>
+              <div className="space-y-2 border-t-2 border-[var(--pt-ink)] p-3 text-[12px] leading-relaxed sm:text-[13px] md:text-sm">
+                <p>{story.full}</p>
+                <p>
+                  <span className="font-bold">Status:</span>{" "}
+                  {character.status.charAt(0) + character.status.slice(1).toLowerCase()}
+                </p>
+              </div>
+            </details>
             <Link
               href={`/characters/${character.slug}`}
               className="mt-2 inline-flex min-h-9 items-center text-[12px] font-bold underline underline-offset-4 sm:text-[13px]"
@@ -228,7 +227,7 @@ function CharacterTile({
       whileHover={{ x: 2, y: 2, boxShadow: "2px 2px 0 var(--pt-ink)" }}
       whileTap={{ scale: 0.98 }}
       className={cn(
-        "overflow-hidden border-2 border-[var(--pt-ink)] text-left transition-all",
+        "flex flex-col overflow-hidden border-2 border-[var(--pt-ink)] text-left transition-all",
         selected
           ? "bg-[var(--pt-lime)] shadow-[4px_4px_0_var(--pt-ink)]"
           : "bg-white shadow-[3px_3px_0_var(--pt-ink)]"
@@ -240,7 +239,7 @@ function CharacterTile({
           alt={character.name}
           width={280}
           height={370}
-          sizes="(min-width: 1280px) 140px, (min-width: 1024px) 17vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
+          sizes="(min-width: 1280px) 140px, (min-width: 1024px) 17vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, calc(50vw - 18px)"
           className="h-full w-full object-cover object-[center_12%]"
         />
       </div>
@@ -280,7 +279,7 @@ export function CharacterShowcase({
   }, [characters, filter]);
 
   const alive = characters.filter((c) => c.status === "ALIVE").length;
-  const story = stories[selected.slug] ?? selected.bio;
+  const story = stories[selected.slug];
   const powers = powersBySlug[selected.slug] ?? [];
   const appearances = appearancesBySlug[selected.slug] ?? [];
 
