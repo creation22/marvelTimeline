@@ -1,6 +1,6 @@
-import { CONTACT_EMAIL, CONTACT_X_HANDLE, CONTACT_X_URL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_X_URL } from "@/lib/site";
 
-/** Skip link, then the lime top bar: the X account to follow, then the for sale / advertise line with a Gmail link. */
+/** Skip link, then the lime top bar: a button to follow us on X, then the for sale / advertise line with a Gmail link. */
 export function TopBanner() {
   return (
     <>
@@ -15,17 +15,20 @@ export function TopBanner() {
           rel="noopener noreferrer"
           className="pt-follow"
         >
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-          </svg>
-          <span>
-            Follow me<span className="max-sm:sr-only"> on X</span>{" "}
-            <span className="normal-case">@{CONTACT_X_HANDLE}</span>
-            <span className="sr-only"> (opens in a new tab)</span>
+          <span className="pt-follow-button">
+            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden>
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <span>
+              Follow me<span className="sr-only"> on X (opens in a new tab)</span>
+            </span>
           </span>
         </a>
-        <span>
-          <span className="max-sm:sr-only">Open for sale or </span>advertise
+        {/* Drops words on phones to stay on one line */}
+        <span className="whitespace-nowrap">
+          <span className="max-[429px]:sr-only">Open </span>
+          <span className="max-[374px]:sr-only">for sale or </span>
+          advertise
         </span>
         <a href={`mailto:${CONTACT_EMAIL}`} aria-label={`Email ${CONTACT_EMAIL}`} title={CONTACT_EMAIL}>
           <svg viewBox="52 42 88 66" className="h-4 w-[21px]" aria-hidden>

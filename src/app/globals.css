@@ -365,30 +365,32 @@
   background: #fff;
 }
 
-/* Black, so it stands out from the advertising line beside it */
+/* The link fills the bar's height for easy tapping; the button drawn inside it is smaller. */
 .pt-top-banner .pt-follow {
-  gap: 0.5rem;
   width: auto;
   margin-right: 0.75rem;
-  padding: 0 0.75rem;
-  background: var(--pt-ink);
-  color: #fff;
-  white-space: nowrap;
 }
 
 .pt-top-banner .pt-follow:hover {
-  background: #fff;
-  color: var(--pt-ink);
+  background: none;
 }
 
-@media (max-width: 374px) {
-  .pt-top-banner {
-    letter-spacing: 0;
-    padding: 0 0.25rem;
-  }
-  .pt-top-banner .pt-follow {
-    margin-right: 0.25rem;
-  }
+.pt-follow-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 2px solid var(--pt-ink);
+  background: var(--pt-ink);
+  color: #fff;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pt-follow:hover .pt-follow-button {
+  background: #fff;
+  color: var(--pt-ink);
 }
 
 /* Timeline MCU atmosphere wash — soft depth over cream */
