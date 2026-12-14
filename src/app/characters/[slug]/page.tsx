@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppearanceProgress } from "@/components/characters/AppearanceProgress";
-import { getAppearanceCards, portraitCrop, uniqueName } from "@/components/characters/character-info";
+import { getAppearanceCards, getIntro, portraitCrop, uniqueName } from "@/components/characters/character-info";
 import { DoomPageLink } from "@/components/characters/DoomPageLink";
 import { RelatedCharacters } from "@/components/characters/RelatedCharacters";
 import { SoleAppearance } from "@/components/characters/SoleAppearance";
@@ -29,10 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const name = uniqueName(slug);
   const titles = getAppearanceCards(slug);
-  const description =
+  const description = `${getIntro(slug)} ${
     titles.length > 1
-      ? `All ${titles.length} Marvel movies and shows with ${name} in timeline order, from ${titles[0].title} to ${titles[titles.length - 1].title}.`
-      : `${name} appears in ${titles[0].title}. See their powers, story and place in the Marvel timeline.`;
+      ? `See ${titles.length === 2 ? "both" : `all ${titles.length}`} Marvel movies and shows with ${name} in order.`
+      : `See their powers, story and role in ${titles[0].title}.`
+  }`;
   return pageMetadata({
     title: `${name}: Movies and Shows in Order`,
     description,
@@ -129,6 +130,7 @@ export default async function CharacterPage({ params }: Props) {
 
           <section>
             <h2 className={`mb-3 ${H2}`}>Story</h2>
+            <p className="mb-3 max-w-2xl text-pretty text-sm leading-relaxed">{getIntro(slug)}</p>
             <details className="pt-hard">
               <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-bold hover:bg-[var(--pt-lime)]/40">
                 Full story and status (spoilers)

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getIntro } from "@/components/characters/character-info";
 import { CharacterShowcase } from "@/components/showcase/CharacterShowcase";
 import { JsonLd } from "@/components/site/JsonLd";
 import {
@@ -16,21 +17,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/characters",
 });
 
-/** Characters whose first story sentence already gives away a twist. */
-const SAFE_INTROS: Record<string, string> = {
-  "agatha-harkness": "Agatha Harkness is an ancient witch.",
-  "he-who-remains": "He Who Remains lives at the end of time.",
-  killmonger: "Erik Killmonger is a former US soldier who wants the throne of Wakanda.",
-  mysterio: "Quentin Beck says he is a hero from another universe.",
-  "red-hulk": "Thaddeus Ross is a former general who became US president.",
-};
-
-/** The opening sentence covers who they are; endings come later in the story. */
-function getIntro(slug: string, story: string): string {
-  // A capital letter must follow, so "S.H.I.E.L.D. and" is not a sentence end.
-  return SAFE_INTROS[slug] ?? story.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
-}
-
 export default function CharactersPage() {
   const characters = getAllCharacters();
   const stories: Record<string, { intro: string; full: string }> = {};
@@ -39,7 +25,7 @@ export default function CharactersPage() {
 
   for (const c of characters) {
     const full = getCharacterStory(c.slug);
-    stories[c.slug] = { intro: getIntro(c.slug, full), full };
+    stories[c.slug] = { intro: getIntro(c.slug), full };
     powersBySlug[c.slug] = getCharacterPowers(c.slug);
     appearancesBySlug[c.slug] = getCharacterAppearances(c.slug);
   }

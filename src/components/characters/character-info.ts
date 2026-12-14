@@ -1,7 +1,7 @@
 import type { CatalogItem } from "@/data/catalog";
 import { CHARACTER_CAMEOS } from "@/data/character-appearances";
 import { getTitleInfo, settingText } from "@/components/movies/title-info";
-import { getAllCharacters, getCharacter, getCharacterAppearances, getTimelineItems } from "@/lib/data";
+import { getAllCharacters, getCharacter, getCharacterAppearances, getCharacterStory, getTimelineItems } from "@/lib/data";
 
 const MAX_RELATED = 6;
 
@@ -22,6 +22,21 @@ const LONGER_CUT_ONLY: Record<string, string> = {
   "stephen-strange": "spider-man-brand-new-day",
   wong: "spider-man-brand-new-day",
 };
+
+/** Characters whose first story sentence already gives away a twist. */
+const SAFE_INTROS: Record<string, string> = {
+  "agatha-harkness": "Agatha Harkness is an ancient witch.",
+  "he-who-remains": "He Who Remains lives at the end of time.",
+  killmonger: "Erik Killmonger is a former US soldier who wants the throne of Wakanda.",
+  mysterio: "Quentin Beck says he is a hero from another universe.",
+  "red-hulk": "Thaddeus Ross is a former general who became US president.",
+};
+
+/** The opening sentence covers who they are; endings come later in the story. */
+export function getIntro(slug: string): string {
+  // A capital letter must follow, so "S.H.I.E.L.D. and" is not a sentence end.
+  return SAFE_INTROS[slug] ?? getCharacterStory(slug).split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
+}
 
 /** A character's titles, always in timeline order whatever order the data lists them in. */
 export function getAppearances(slug: string): CatalogItem[] {

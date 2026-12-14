@@ -4,7 +4,7 @@ import { DEFAULT_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 /** Longer titles are cut off in search results, so they go without the site name. */
 export const MAX_TITLE_LENGTH = 65;
 
-/** Per-page metadata with its own canonical (the root layout's "/" would be inherited otherwise). */
+/** Per-page metadata with its own canonical (the root layout sets none). */
 export function pageMetadata({
   title,
   description,

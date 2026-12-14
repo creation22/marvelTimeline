@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/site";
 const UPDATED = {
   "": "2026-12-13",
   "/doctor-doom": "2026-12-13",
-  "/characters": "2026-12-13",
+  "/characters": "2026-12-15",
   "/guides": "2026-12-13",
   "/infinity-stones": "2026-12-13",
   "/events": "2026-12-13",

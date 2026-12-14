@@ -42,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const year = info.details ? ` (${info.details.releaseDate.slice(0, 4)})` : "";
   const releasedTopics = info.creditScenes ? [...CREDIT_SCENE_TOPICS, ...TOPICS] : TOPICS;
-  const titles = (info.released ? releasedTopics : UPCOMING_TOPICS).map((t) => `${info.title}${year}: ${t}`);
+  const topics = info.released ? releasedTopics : UPCOMING_TOPICS;
+  // The longest names only fit without the year.
+  const titles = [year, ""].flatMap((y) => topics.map((t) => `${info.title}${y}: ${t}`));
   return pageMetadata({
     title: titles.find((t) => t.length <= MAX_TITLE_LENGTH) ?? titles[titles.length - 1],
     description: info.description,
