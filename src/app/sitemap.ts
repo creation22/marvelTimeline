@@ -17,6 +17,7 @@ const UPDATED = {
   "/guides": "2026-12-13",
   "/infinity-stones": "2026-12-13",
   "/events": "2026-12-13",
+  "/fan-theories": "2026-12-15",
   "/planner": "2026-12-13",
   "/quiz": "2026-12-13",
   "/comics": "2026-12-13",

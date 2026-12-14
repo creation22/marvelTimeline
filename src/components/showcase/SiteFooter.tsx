@@ -16,6 +16,7 @@ const nav = [
   { href: "/planner", label: "Binge planner" },
   { href: "/infinity-stones", label: "Infinity Stones" },
   { href: "/events", label: "Major events" },
+  { href: "/fan-theories", label: "Fan theories" },
   { href: "/quiz", label: "Character quiz" },
   { href: "/comics", label: "Comics" },
   { href: "/shop", label: "Shop" },
