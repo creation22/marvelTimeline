@@ -8,6 +8,7 @@ import { Check, Coffee, Copy, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { copyText } from "@/lib/clipboard";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { markSupportSeen, useSupportPrompt } from "@/lib/support-prompt";
 import { CoffeeTag } from "./CoffeeTag";
 
 /** Loaded on first open (or on hover/focus of a Support button) — keeps it out of the initial bundle */
@@ -256,11 +257,20 @@ export function PremiumNav() {
   const supportTrigger = useRef<HTMLElement | null>(null);
   const openSupport = useCallback((e: ReactMouseEvent<HTMLElement>) => {
     supportTrigger.current = e.currentTarget;
+    markSupportSeen();
     setSupportOpen(true);
   }, []);
+  const promptSupport = useCallback(() => {
+    supportTrigger.current = document.activeElement as HTMLElement | null;
+    markSupportSeen();
+    setSupportOpen(true);
+  }, []);
+  // Not in the middle of the quiz
+  useSupportPrompt(promptSupport, supportOpen || pathname === "/quiz");
   const closeSupport = useCallback(() => {
     setSupportOpen(false);
-    supportTrigger.current?.focus();
+    // They may have scrolled on since: don't jump back to the old spot
+    supportTrigger.current?.focus({ preventScroll: true });
   }, []);
   const prefetchSupport = useCallback(() => {
     void loadSupportPopup();
