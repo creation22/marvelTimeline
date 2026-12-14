@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * Opens the support popup by itself once somebody has spent 30 seconds on the site.
+ * Opens the support popup by itself once somebody has spent 10 seconds on the site.
  * Time adds up across pages, and only while the tab is in view and being used.
  */
 import { useEffect } from "react";
 import { SUPPORT_URL } from "@/lib/site";
 
-const STAY_MS = 30 * 1000;
+const STAY_MS = 10 * 1000;
 const TICK_MS = 1000;
 /** No scroll, tap or key for this long means they have walked away. */
 const IDLE_MS = 45 * 1000;
