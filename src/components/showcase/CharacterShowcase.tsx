@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, type MouseEvent } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import type { CharacterCatalogItem } from "@/types";
@@ -209,6 +209,10 @@ function CharacterDetail({
   );
 }
 
+/**
+ * A real link, so search engines can find every character page and people can open one in a new tab.
+ * A plain click shows the character at the top of this page instead.
+ */
 function CharacterTile({
   character,
   index,
@@ -221,9 +225,14 @@ function CharacterTile({
   onSelect: () => void;
 }) {
   return (
-    <motion.button
-      type="button"
-      onClick={onSelect}
+    <motion.a
+      href={`/characters/${character.slug}`}
+      onClick={(e: MouseEvent) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        onSelect();
+      }}
+      aria-current={selected || undefined}
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index * 0.012, 0.45) }}
@@ -251,7 +260,7 @@ function CharacterTile({
           {character.name}
         </p>
       </div>
-    </motion.button>
+    </motion.a>
   );
 }
 

@@ -22,9 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: `${SITE_NAME}: MCU Watch Order`,
   description: `${SITE_NAME}: chronological MCU films, series, and specials. Tick what you've watched, saved on your device.`,
-  alternates: {
-    canonical: "/",
-  },
+  // No canonical here: every page sets its own, and the 404 page must not claim to be the home page.
   // Lets Google show posters and portraits at full size beside results
   robots: { "max-image-preview": "large" },
   openGraph: {
