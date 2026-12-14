@@ -15,7 +15,7 @@ const IDLE_MS = 45 * 1000;
 const REST_MS = 30 * 24 * 60 * 60 * 1000;
 
 const STAY_KEY = "marvel-timeline-stay-ms";
-/** When the popup was last seen, or "clicked" once they went to the coffee page. */
+/** When the popup was last seen, or "clicked" once they went to pay. */
 const PROMPT_KEY = "marvel-timeline-support-prompt";
 const CLICKED = "clicked";
 
@@ -54,6 +54,12 @@ export function markSupportSeen() {
   }
 }
 
+/** Call once they go to pay: the popup never opens by itself for them again. */
+export function markSupportClicked() {
+  seenThisVisit = true;
+  write("localStorage", PROMPT_KEY, CLICKED);
+}
+
 function isTyping() {
   return !!document.activeElement?.matches("input, textarea, select, [contenteditable]");
 }
@@ -64,8 +70,7 @@ export function useSupportPrompt(onPrompt: () => void, paused: boolean) {
     // Any link to the coffee page counts, the footer's included
     const onClick = (e: MouseEvent) => {
       if (!(e.target instanceof Element) || !e.target.closest(`a[href="${SUPPORT_URL}"]`)) return;
-      seenThisVisit = true;
-      write("localStorage", PROMPT_KEY, CLICKED);
+      markSupportClicked();
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
