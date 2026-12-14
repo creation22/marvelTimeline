@@ -438,14 +438,73 @@
   }
 }
 
+/* Floating coffee tag: presses down like the other buttons, and the cup lifts and steams */
+.pt-coffee-tag {
+  transition: 0.16s ease;
+  transition-property: transform, box-shadow;
+}
+
+.pt-coffee-cup {
+  transform-origin: 50% 100%;
+  transition: transform 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Light edge, so the steam still shows over a dark card */
+.pt-coffee-steam {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pt-coffee-tag:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--pt-ink);
+  }
+
+  .pt-coffee-tag:hover .pt-coffee-cup {
+    transform: translateY(-4px) rotate(-5deg);
+  }
+
+  .pt-coffee-tag:hover .pt-coffee-steam path {
+    animation: pt-coffee-steam 1.3s ease-in-out infinite;
+  }
+
+  .pt-coffee-tag:hover .pt-coffee-steam path:last-child {
+    animation-delay: 0.25s;
+  }
+}
+
+.pt-coffee-tag:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--pt-ink);
+}
+
+@keyframes pt-coffee-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pt-draw-path {
     animation: none;
     stroke-dashoffset: 0;
   }
 
-  .pt-stone-float {
+  .pt-stone-float,
+  .pt-coffee-tag:hover .pt-coffee-steam path {
     animation: none;
+  }
+
+  .pt-coffee-tag:hover .pt-coffee-cup {
+    transform: none;
   }
 
   html {
