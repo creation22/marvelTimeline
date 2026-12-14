@@ -438,6 +438,35 @@
   }
 }
 
+/* The support popup can open by itself, so it eases in instead of snapping on */
+.pt-popup {
+  animation: pt-popup-fade 0.2s ease;
+}
+
+.pt-popup-card {
+  animation: pt-popup-rise 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.pt-popup .pt-coffee-steam path {
+  animation: pt-coffee-steam 1.8s ease-in-out 3;
+}
+
+.pt-popup .pt-coffee-steam path:last-child {
+  animation-delay: 0.35s;
+}
+
+@keyframes pt-popup-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pt-popup-rise {
+  from {
+    transform: translateY(16px);
+  }
+}
+
 /* Floating coffee tag: presses down like the other buttons, and the cup lifts and steams */
 .pt-coffee-tag {
   transition: 0.16s ease;
@@ -499,6 +528,8 @@
   }
 
   .pt-stone-float,
+  .pt-popup-card,
+  .pt-popup .pt-coffee-steam path,
   .pt-coffee-tag:hover .pt-coffee-steam path {
     animation: none;
   }

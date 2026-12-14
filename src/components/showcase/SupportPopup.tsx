@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Coffee, Copy, X } from "lucide-react";
 import { copyText } from "@/lib/clipboard";
 import { SITE_URL, SUPPORT_URL } from "@/lib/site";
+import { CoffeeCup } from "./CoffeeTag";
 
 export function SupportPopup({
   open,
@@ -54,7 +55,7 @@ export function SupportPopup({
   return (
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-[80] flex items-end justify-center bg-[var(--pt-ink)]/45 p-3 sm:items-center sm:p-6"
+      className="pt-popup fixed inset-0 z-[80] flex items-end justify-center bg-[var(--pt-ink)]/45 p-3 sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="support-title"
@@ -62,11 +63,11 @@ export function SupportPopup({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md border-2 border-[var(--pt-ink)] bg-[var(--pt-bg)] shadow-[6px_6px_0_var(--pt-ink)] sm:shadow-[8px_8px_0_var(--pt-ink)]">
+      <div className="pt-popup-card w-full max-w-md border-2 border-[var(--pt-ink)] bg-[var(--pt-bg)] shadow-[6px_6px_0_var(--pt-ink)] sm:shadow-[8px_8px_0_var(--pt-ink)]">
         <div className="flex items-start justify-between gap-3 border-b-2 border-[var(--pt-ink)] bg-[#ffdd00] px-4 py-3 sm:px-5">
           <div>
-            <h2 id="support-title" className="font-display text-xl font-bold tracking-tight sm:text-2xl">
-              Keep this free site alive
+            <h2 id="support-title" className="text-balance font-display text-xl font-bold tracking-tight sm:text-2xl">
+              From one Marvel fan to another
             </h2>
           </div>
           <button
@@ -80,10 +81,18 @@ export function SupportPopup({
         </div>
 
         <div className="space-y-3 p-4 sm:p-5">
-          <p className="text-[12px] leading-relaxed text-[var(--pt-muted)] sm:text-[13px]">
-            Everything here is free, with no account needed. If it helped you, a coffee helps pay to keep it
-            online.
-          </p>
+          <div className="flex items-center gap-4 pb-1">
+            <CoffeeCup className="h-[84px] w-14 shrink-0 sm:h-24 sm:w-16" />
+            <div className="space-y-2 text-[13px] leading-relaxed sm:text-[14px]">
+              <p>
+                These stories mean a lot to me, so I made this site free for every fan. If it made your
+                marathon better, a coffee helps me keep it alive.
+              </p>
+              <p className="font-display text-[15px] font-bold text-[var(--pt-red)] sm:text-base">
+                I love you 3000.
+              </p>
+            </div>
+          </div>
 
           <a
             href={SUPPORT_URL}
@@ -107,7 +116,7 @@ export function SupportPopup({
             ) : (
               <Copy className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
             )}
-            {copied ? "Link copied" : "Or share the link"}
+            {copied ? "Link copied" : "Or copy the link for a fellow fan"}
           </button>
         </div>
         <span role="status" className="sr-only">

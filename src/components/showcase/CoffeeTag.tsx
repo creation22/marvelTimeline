@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils";
 
 /** Takeaway cup with a red sleeve. Taller than the tag, so it stands up out of it. */
-function CoffeeCup({ className }: { className?: string }) {
+export function CoffeeCup({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 60" fill="none" className={className} aria-hidden>
       <g className="pt-coffee-steam" stroke="var(--pt-ink)" strokeWidth="2.2" strokeLinecap="round">
