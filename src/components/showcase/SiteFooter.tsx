@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Coffee, Mail } from "lucide-react";
 import {
   CONTACT_EMAIL,
   CONTACT_X_HANDLE,
   CONTACT_X_URL,
   SITE_NAME,
   SITE_URL,
+  SUPPORT_URL,
 } from "@/lib/site";
 
 const nav = [
@@ -25,6 +26,25 @@ const nav = [
 export function SiteFooter() {
   return (
     <footer className="relative z-10 mt-10 border-t-2 border-[var(--pt-ink)] bg-[var(--pt-bg)] pb-28 sm:pb-28 md:pb-32">
+      <div className="border-b-2 border-[var(--pt-ink)] bg-[#ffdd00]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-3 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-4 md:px-6">
+          <div>
+            <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">Keep this free site alive</h2>
+            <p className="mt-1 text-[12px] leading-relaxed sm:text-[13px]">
+              If it helped you, a coffee helps pay to keep it online.
+            </p>
+          </div>
+          <a
+            href={SUPPORT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 border-2 border-[var(--pt-ink)] bg-white px-4 py-3 text-[12px] font-bold uppercase tracking-wider shadow-[3px_3px_0_var(--pt-ink)] transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:text-[13px]"
+          >
+            <Coffee className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+            Buy me a coffee
+          </a>
+        </div>
+      </div>
       <div className="mx-auto grid max-w-6xl gap-8 px-3 py-8 sm:px-4 sm:py-10 md:grid-cols-[1.2fr_1fr_1fr] md:px-6 md:py-12">
         <div>
           <p className="font-display text-lg font-bold tracking-tight sm:text-xl">
