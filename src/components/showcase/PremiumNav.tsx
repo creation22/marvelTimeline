@@ -8,6 +8,7 @@ import { Check, Coffee, Copy, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { copyText } from "@/lib/clipboard";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { CoffeeTag } from "./CoffeeTag";
 
 /** Loaded on first open (or on hover/focus of a Support button) — keeps it out of the initial bundle */
 const loadSupportPopup = () => import("./SupportPopup");
@@ -313,7 +314,7 @@ export function PremiumNav() {
               onClick={openSupport}
               onPointerEnter={prefetchSupport}
               onFocus={prefetchSupport}
-              title="Support this website"
+              title="Keep this free site alive"
               aria-label="Open support options"
               // Phones have the floating Support button instead
               className="pt-tap hidden items-center gap-1 border-2 border-[var(--pt-ink)] bg-[#ffdd00] px-1.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[var(--pt-ink)] shadow-[2px_2px_0_var(--pt-ink)] transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:inline-flex sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[11px] sm:shadow-[3px_3px_0_var(--pt-ink)]"
@@ -325,25 +326,15 @@ export function PremiumNav() {
         </div>
       </header>
 
-      {/* Floating support — always visible while scrolling */}
-      <button
-        type="button"
+      {/* Floating support, always visible while scrolling */}
+      <CoffeeTag
         onClick={openSupport}
         onPointerEnter={prefetchSupport}
         onFocus={prefetchSupport}
-        className="fixed bottom-3 right-3 z-40 flex items-center gap-2 border-2 border-[var(--pt-ink)] bg-[#ffdd00] px-3 py-2 font-display text-[11px] font-bold uppercase tracking-wide text-[var(--pt-ink)] shadow-[3px_3px_0_var(--pt-ink)] transition-transform hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:bottom-5 sm:right-5 sm:px-3.5 sm:py-2.5 sm:text-xs md:right-28"
-      >
-        <Coffee className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
-        {/* Just the cup on the long Doom page, so it doesn't sit on the text */}
-        {pathname === "/doctor-doom" ? (
-          <span className="sr-only">Support this site</span>
-        ) : (
-          <>
-            <span className="hidden sm:inline">Support this site</span>
-            <span className="sm:hidden">Support</span>
-          </>
-        )}
-      </button>
+        // Just the cup on the long Doom page, so it doesn't sit on the text
+        compact={pathname === "/doctor-doom"}
+        className="fixed bottom-3 right-3 z-40 sm:bottom-5 sm:right-5 md:right-28"
+      />
 
       {supportOpen && <SupportPopup open onClose={closeSupport} />}
 
