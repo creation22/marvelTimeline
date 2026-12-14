@@ -365,6 +365,32 @@
   background: #fff;
 }
 
+/* Black, so it stands out from the advertising line beside it */
+.pt-top-banner .pt-follow {
+  gap: 0.5rem;
+  width: auto;
+  margin-right: 0.75rem;
+  padding: 0 0.75rem;
+  background: var(--pt-ink);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.pt-top-banner .pt-follow:hover {
+  background: #fff;
+  color: var(--pt-ink);
+}
+
+@media (max-width: 374px) {
+  .pt-top-banner {
+    letter-spacing: 0;
+    padding: 0 0.25rem;
+  }
+  .pt-top-banner .pt-follow {
+    margin-right: 0.25rem;
+  }
+}
+
 /* Timeline MCU atmosphere wash — soft depth over cream */
 .pt-atmosphere-wash {
   background:
