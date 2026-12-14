@@ -1,63 +1,29 @@
 import type { ReactNode } from "react";
 import { TitleLink, titleName } from "@/components/lore/LoreLinks";
 import { SafeNeoImage } from "@/components/showcase/SafeNeoImage";
-import type { KnownTheory, ReaderTheory } from "@/data/fan-theories";
+import type { KnownTheory, ReaderTheory, TheoryGroup } from "@/data/fan-theories";
 import { moviePoster } from "@/lib/images";
 
 export function ReaderTheoryCard({ theory }: { theory: ReaderTheory }) {
   return (
     <Card theory={theory} byline={`Sent in by ${theory.by}`}>
-      {theory.spoils ? (
-        <details className="group">
-          <summary className="inline-flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-3 border-2 border-[var(--pt-ink)] bg-white px-3 py-2 font-bold hover:bg-[var(--pt-lime)] [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">Read the theory</span>
-            <span className="hidden group-open:inline">Close the theory</span>
-            <span className="text-xs font-normal">Spoils {theory.spoils}</span>
-          </summary>
-          <div className="mt-3">
-            <Paragraphs text={theory.text} />
-          </div>
-        </details>
-      ) : (
-        <Paragraphs text={theory.text} />
-      )}
+      <Story theory={theory} />
     </Card>
   );
 }
 
-export function KnownTheoryCard({
-  theory,
-  color,
-  answerLabel,
-}: {
-  theory: KnownTheory;
-  color: string;
-  answerLabel: string;
-}) {
+export function KnownTheoryCard({ theory, group }: { theory: KnownTheory; group: TheoryGroup }) {
   return (
     <Card theory={theory}>
-      <Paragraphs text={theory.text} />
+      <Story theory={theory} />
       <div
         className="border-2 border-[var(--pt-ink)] p-3"
-        style={{ background: `color-mix(in srgb, ${color} 18%, white)` }}
+        style={{ background: `color-mix(in srgb, ${group.color} 18%, white)` }}
       >
-        <h4 className="font-display text-[15px] font-bold">{answerLabel}</h4>
+        <h4 className="font-display text-[15px] font-bold">{group.answerLabel}</h4>
         <p className="mt-1">{theory.answer}</p>
-        <ul className="mt-1 flex flex-wrap gap-x-4">
-          {theory.sources.map(({ label, href }) => (
-            <li key={href}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center text-xs underline underline-offset-2 hover:text-[var(--pt-red)]"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
+      <p className="text-xs text-[var(--pt-muted)]">Based on: {theory.sources.map(({ name }) => name).join("; ")}</p>
     </Card>
   );
 }
@@ -71,6 +37,7 @@ function Card({
   byline?: string;
   children: ReactNode;
 }) {
+  const body = <div className="mt-4 space-y-4 text-[13px] leading-relaxed sm:text-sm">{children}</div>;
   return (
     <article id={theory.slug} aria-labelledby={`${theory.slug}-title`} className="pt-hard h-full scroll-mt-28 p-4 sm:p-5">
       <div className="flex gap-4">
@@ -100,17 +67,40 @@ function Card({
           </ul>
         </div>
       </div>
-      <div className="mt-4 space-y-4 text-[13px] leading-relaxed sm:text-sm">{children}</div>
+      {theory.spoils ? (
+        <details className="group mt-4">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-3 border-2 border-[var(--pt-ink)] bg-white px-3 py-2 text-[13px] font-bold hover:bg-[var(--pt-lime)] sm:text-sm [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">Read the theory</span>
+            <span className="hidden group-open:inline">Close the theory</span>
+            <span className="text-xs font-normal">Spoils {theory.spoils}</span>
+          </summary>
+          {body}
+        </details>
+      ) : (
+        body
+      )}
     </article>
   );
 }
 
-function Paragraphs({ text }: { text: string[] }) {
+function Story({ theory: { text, why } }: { theory: KnownTheory | ReaderTheory }) {
   return (
-    <div className="space-y-2 [overflow-wrap:anywhere]">
-      {text.map((p) => (
-        <p key={p}>{p}</p>
-      ))}
-    </div>
+    <>
+      <div className="space-y-2 [overflow-wrap:anywhere]">
+        {text.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
+      {why && (
+        <div className="[overflow-wrap:anywhere]">
+          <h4 className="font-display text-[15px] font-bold">Why fans think so</h4>
+          <ul className="mt-1 list-disc space-y-1 pl-5">
+            {why.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
   );
 }

@@ -10,22 +10,43 @@ import { breadcrumbs, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Marvel Fan Theories",
   description:
-    "MCU fan theories that are still open, the ones that came true, and the ones Marvel ruled out. Send in your own and we may add it to the page.",
+    "Marvel fan theories to read: what may happen in Avengers: Doomsday, which ones came true, and which ones Marvel ruled out. Send in your own.",
   path: "/fan-theories",
 });
 
-const GRID = "grid gap-5 md:grid-cols-2 md:gap-6";
+/** An odd last card takes the full row instead of leaving a hole. */
+const GRID = "grid gap-5 md:grid-cols-2 md:gap-6 md:[&>:last-child:nth-child(odd)]:col-span-2";
 
 export default function FanTheoriesPage() {
   return (
     <PageShell>
       <JsonLd data={breadcrumbs({ name: "Fan theories", path: "/fan-theories" })} />
       <PageIntro title="Marvel fan theories">
-        <p>Theories from readers, plus famous ones that are still open, came true or got ruled out.</p>
+        <p>
+          What fans think will happen in Avengers: Doomsday, the mysteries that are still open, and which theories turned
+          out to be right.
+        </p>
         <p className="mt-2 font-semibold text-[var(--pt-ink)]">
-          Spoilers: this page talks about films up to Avengers: Endgame, Shang-Chi and Eternals.
+          Spoilers: this page gives away films and shows up to The Fantastic Four: First Steps, and the Doomsday trailers.
+          Theories about anything newer stay closed until you open them.
         </p>
       </PageIntro>
+
+      <nav aria-label="On this page" className="mb-6">
+        <ul className="flex flex-wrap gap-2 sm:gap-3">
+          {KNOWN_THEORIES.map(({ id, title, color }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className="inline-flex min-h-11 items-center border-2 border-[var(--pt-ink)] px-3 text-[13px] font-bold hover:underline sm:text-sm"
+                style={{ background: color, color: textOn(color) }}
+              >
+                {title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <section
         id="submit"
@@ -69,16 +90,19 @@ export default function FanTheoriesPage() {
           )}
         </section>
 
-        {KNOWN_THEORIES.map(({ title, color, answerLabel, theories }) => (
-          <section key={title} aria-label={title}>
-            <h2 className="mb-4 font-display text-3xl font-bold tracking-tight sm:mb-5 sm:text-5xl">
-              <span className="box-decoration-clone px-2" style={{ background: color, color: textOn(color) }}>
-                {title}
+        {KNOWN_THEORIES.map((group) => (
+          <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24">
+            <h2
+              id={`${group.id}-title`}
+              className="mb-4 font-display text-3xl font-bold tracking-tight sm:mb-5 sm:text-5xl"
+            >
+              <span className="box-decoration-clone px-2" style={{ background: group.color, color: textOn(group.color) }}>
+                {group.title}
               </span>
             </h2>
             <div className={GRID}>
-              {theories.map((theory) => (
-                <KnownTheoryCard key={theory.slug} theory={theory} color={color} answerLabel={answerLabel} />
+              {group.theories.map((theory) => (
+                <KnownTheoryCard key={theory.slug} theory={theory} group={group} />
               ))}
             </div>
           </section>
