@@ -10,6 +10,7 @@ import { copyText } from "@/lib/clipboard";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { markSupportSeen, useSupportPrompt } from "@/lib/support-prompt";
 import { CoffeeTag } from "./CoffeeTag";
+import { VisitorCount } from "./VisitorCount";
 
 /** Loaded on first open (or on hover/focus of a Support button) — keeps it out of the initial bundle */
 const loadSupportPopup = () => import("./SupportPopup");
@@ -25,6 +26,9 @@ const links = [
   { href: "/characters", label: "Characters" },
   { href: "/shop", label: "Shop" },
 ];
+
+/** Pages with the sponsor strip down the left side on wide screens */
+const SPONSOR_PAGES = ["/", "/characters", "/comics", "/shop"];
 
 /** Everything else lives in the More menu, so the bar still fits a phone. */
 const moreLinks = [
@@ -344,6 +348,18 @@ export function PremiumNav() {
         // Just the cup on the long Doom page, so it doesn't sit on the text
         compact={pathname === "/doctor-doom"}
         className="fixed bottom-3 right-3 z-40 sm:bottom-5 sm:right-5 md:right-28"
+      />
+
+      <VisitorCount
+        className={cn(
+          "fixed left-3 z-40 sm:left-4 md:left-6",
+          // The timeline's progress bar already sits in this corner
+          pathname === "/" ? "bottom-14 sm:bottom-16" : "bottom-3 sm:bottom-4",
+          // Beside the sponsor sidebar, not on top of it
+          SPONSOR_PAGES.includes(pathname) && "xl:left-37",
+          // It would cover the text on a phone
+          pathname === "/doctor-doom" && "max-sm:hidden"
+        )}
       />
 
       {supportOpen && <SupportPopup open onClose={closeSupport} />}
