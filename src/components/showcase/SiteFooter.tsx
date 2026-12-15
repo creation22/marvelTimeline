@@ -21,6 +21,7 @@ const nav = [
   { href: "/quiz", label: "Character quiz" },
   { href: "/comics", label: "Comics" },
   { href: "/shop", label: "Shop" },
+  { href: "/supporters", label: "Our supporters" },
 ];
 
 export function SiteFooter() {
