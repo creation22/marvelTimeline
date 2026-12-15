@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { SUPPORTERS } from "@/data/supporters";
@@ -20,37 +21,55 @@ export default function SupportersPage() {
         </p>
       </PageIntro>
 
-      {/* Set like the end credits of a film */}
-      <section
-        aria-labelledby="credits"
-        className="border-2 border-[var(--pt-ink)] bg-[var(--pt-ink)] px-4 py-12 text-center text-white shadow-[6px_6px_0_var(--pt-red)] sm:px-8 sm:py-20"
-      >
-        <h2 id="credits" className="font-display text-base font-bold text-[var(--pt-lime)] sm:text-lg">
-          With thanks to
-        </h2>
-        {SUPPORTERS.length > 0 ? (
-          <ol className="mt-6 space-y-10 sm:mt-8 sm:space-y-14">
-            {SUPPORTERS.map(({ name, since, message }, i) => (
-              <li key={`${name}-${i}`}>
-                <p className="font-display text-[clamp(2.25rem,9vw,5rem)] font-bold leading-none tracking-[-0.03em] text-balance [overflow-wrap:anywhere]">
+      <table className="w-full border-2 border-[var(--pt-ink)] bg-white text-left shadow-[4px_4px_0_var(--pt-ink)]">
+        <caption className="sr-only">Everyone who has supported the site, first supporter first</caption>
+        {/* On phones each row stacks, so the screenshot stays big enough to read */}
+        <thead className="bg-[var(--pt-ink)] font-display text-sm text-white max-sm:sr-only">
+          <tr>
+            <th scope="col" className="px-5 py-3 font-bold">
+              Supporter
+            </th>
+            <th scope="col" className="px-5 py-3 font-bold">
+              Message
+            </th>
+            <th scope="col" className="px-5 py-3 font-bold">
+              Since
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {SUPPORTERS.map(({ name, since, message, screenshot }, i) => (
+            <tr
+              key={`${name}-${i}`}
+              className="border-b-2 border-[var(--pt-ink)] align-top last:border-b-0 max-sm:block max-sm:p-4"
+            >
+              <th scope="row" className="font-normal max-sm:block sm:p-5">
+                <span className="block font-display text-xl font-bold leading-tight tracking-tight [overflow-wrap:anywhere]">
                   {name}
-                </p>
-                {message && (
-                  <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed sm:text-lg">“{message}”</p>
+                </span>
+                {i === 0 && <span className="mt-1 block text-[13px] text-[var(--pt-muted)]">First supporter</span>}
+              </th>
+              <td className="text-[13px] leading-relaxed max-sm:mt-3 max-sm:block sm:p-5 sm:text-sm">
+                {screenshot ? (
+                  <Image
+                    {...screenshot}
+                    alt={`Screenshot from Buy Me a Coffee. ${name} wrote: ${message}`}
+                    // Already small, and compressing it again would blur the text
+                    unoptimized
+                    className="h-auto w-full max-w-[420px] border border-[var(--pt-ink)]/25"
+                  />
+                ) : (
+                  message
                 )}
-                <p className="mt-3 text-[13px] text-white/75 sm:text-sm">
-                  {i === 0 ? `Our very first supporter, ${since}` : since}
-                </p>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p className="mt-6 text-[15px] sm:text-lg">The first name goes here.</p>
-        )}
-      </section>
+              </td>
+              <td className="text-[13px] max-sm:mt-3 max-sm:block sm:whitespace-nowrap sm:p-5 sm:text-sm">{since}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
       <p className="mt-10 max-w-2xl text-[13px] leading-relaxed sm:mt-12 sm:text-sm">
-        Want to be in the credits? Support the site and we&apos;ll add your name. If you&apos;d rather use a nickname, or
+        Want to be on this list? Support the site and we&apos;ll add your name. If you&apos;d rather use a nickname, or
         not be listed,{" "}
         <a
           href={`mailto:${CONTACT_EMAIL}`}
