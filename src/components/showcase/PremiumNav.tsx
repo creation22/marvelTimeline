@@ -40,6 +40,7 @@ const moreLinks = [
   { href: "/fan-theories", label: "Fan theories" },
   { href: "/quiz", label: "Character quiz" },
   { href: "/comics", label: "Comics" },
+  { href: "/supporters", label: "Our supporters" },
 ];
 
 function getShareUrl() {
