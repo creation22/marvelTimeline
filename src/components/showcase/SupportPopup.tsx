@@ -6,11 +6,10 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { Coffee, QrCode, X } from "lucide-react";
-import { SITE_URL, SUPPORT_URL } from "@/lib/site";
+import { SUPPORT_URL } from "@/lib/site";
 import { markSupportClicked } from "@/lib/support-prompt";
 import { getUpiLink } from "@/lib/upi";
 import { CoffeeCup } from "./CoffeeTag";
-import { CopyButton } from "./CopyButton";
 import { UpiPanel } from "./UpiPanel";
 
 export function SupportPopup({
@@ -122,8 +121,6 @@ export function SupportPopup({
                   Pay with UPI
                 </button>
               )}
-
-              <CopyButton text={SITE_URL} label="Or copy the link for a fellow fan" doneLabel="Link copied" />
             </>
           )}
         </div>
