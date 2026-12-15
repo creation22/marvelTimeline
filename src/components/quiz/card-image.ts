@@ -17,14 +17,37 @@ type Ctx = CanvasRenderingContext2D;
 /** Sizes are in % of the card's width, like cqw in the CSS */
 const u = (n: number) => (n * CARD) / 100;
 
+/** On a weak connection a request can hang without an error. Stop waiting, so that the person can try again. */
+const IMAGE_LIMIT = 20_000;
+/** The card can be drawn without its own fonts */
+const FONT_LIMIT = 5_000;
+
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`Could not load ${src.slice(0, 80)}`));
+    const fail = () => {
+      clearTimeout(timer);
+      reject(new Error(`Could not load ${src.slice(0, 80)}`));
+    };
+    const timer = setTimeout(() => {
+      fail();
+      // Ends the request, so that the next try starts a new one
+      img.src = "";
+    }, IMAGE_LIMIT);
+    img.onload = () => {
+      clearTimeout(timer);
+      resolve(img);
+    };
+    img.onerror = fail;
     img.src = src;
   });
 }
+
+const loadFont = (font: string) =>
+  Promise.race([
+    document.fonts.load(font).catch(() => undefined),
+    new Promise<void>((resolve) => setTimeout(resolve, FONT_LIMIT)),
+  ]);
 
 /** color-mix(in srgb, hero 16%, #0d0c12), which older browsers cannot do */
 function darken(hex: string, alpha = 1) {
@@ -167,8 +190,8 @@ export async function drawCardImage({ character, match, levels, number, total }:
       svg.setAttribute("height", "96");
       return loadImage(`data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`);
     }),
-    document.fonts.load(`700 40px ${display}`).catch(() => undefined),
-    document.fonts.load(`700 40px ${body}`).catch(() => undefined),
+    loadFont(`700 40px ${display}`),
+    loadFont(`700 40px ${body}`),
   ]).then((all) => all.slice(0, icons.length + 1) as HTMLImageElement[]);
 
   const canvas = document.createElement("canvas");
