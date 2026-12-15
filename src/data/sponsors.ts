@@ -33,6 +33,7 @@ export interface Sponsor {
 
 export type SponsorPlacement = "timeline" | "characters" | "comics" | "shop";
 
+/** Stays last, so the first two spots are free to sell. */
 const SURPLUS: Sponsor = {
   name: "Surplus Intelligence",
   tagline: "The open market for AI inference. Buy the cheapest inference, or sell your credits.",
@@ -41,8 +42,8 @@ const SURPLUS: Sponsor = {
 };
 
 export const SPONSOR_SLOTS: Record<SponsorPlacement, (Sponsor | null)[]> = {
-  timeline: [SURPLUS, null, null],
-  characters: [SURPLUS, null, null],
-  comics: [SURPLUS, null, null],
-  shop: [SURPLUS, null, null],
+  timeline: [null, null, SURPLUS],
+  characters: [null, null, SURPLUS],
+  comics: [null, null, SURPLUS],
+  shop: [null, null, SURPLUS],
 };
