@@ -11,4 +11,6 @@ export interface Supporter {
  * Everyone on /supporters, first supporter first. Add new ones at the end, then update
  * the "/supporters" date in src/app/sitemap.ts. Amounts are never shown.
  */
-export const SUPPORTERS: Supporter[] = [];
+export const SUPPORTERS: Supporter[] = [
+  { name: "Jonathan H", since: "December 2026", message: "You sir, are a dude of all dudes!" },
+];
