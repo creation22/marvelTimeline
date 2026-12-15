@@ -5,7 +5,7 @@ import type { QuizCharacter } from "@/data/quiz-characters";
 import { characterThumb } from "@/lib/images";
 import { DownloadCard } from "./DownloadCard";
 import type { CardResult } from "./QuizCard";
-import { canShareFiles, isTouch } from "./share-support";
+import { isTouch } from "./share-support";
 import { ShareResult } from "./ShareResult";
 import { useCardPicture, type PictureType } from "./useCardPicture";
 
@@ -27,8 +27,8 @@ export function QuizResult({
 }) {
   const { character } = result;
   const { slug, name, realName, why } = character;
-  // Phones share the file, computers paste from the clipboard
-  const [ahead] = useState<PictureType>(() => (isTouch() && canShareFiles() ? "image/jpeg" : "image/png"));
+  // Phones save and share the file, computers paste from the clipboard
+  const [ahead] = useState<PictureType>(() => (isTouch() ? "image/jpeg" : "image/png"));
   const { getPicture, icons } = useCardPicture(result, owner.trim(), ahead);
   const textLink = "inline-flex min-h-11 items-center underline underline-offset-4";
 
