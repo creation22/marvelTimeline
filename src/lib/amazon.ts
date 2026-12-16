@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { isInIndia } from "./region";
 
 /**
  * Amazon Associates settings. Paste your tracking IDs into `tag`.
@@ -96,8 +97,7 @@ function isStore(value: unknown): value is AmazonStore {
 }
 
 function guessStore(): AmazonStore {
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  return zone === "Asia/Kolkata" || zone === "Asia/Calcutta" ? "in" : "us";
+  return isInIndia() ? "in" : "us";
 }
 
 function getStore(): AmazonStore {

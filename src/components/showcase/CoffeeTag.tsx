@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
+import { useSupport } from "@/lib/support";
 import { cn } from "@/lib/utils";
 
 /** Takeaway cup with a red sleeve. Taller than the tag, so it stands up out of it. */
@@ -23,16 +24,18 @@ export function CoffeeCup({ className }: { className?: string }) {
   );
 }
 
-/** Floating "Buy me a coffee" tag. `compact` shows the cup alone, for pages with text at the edge. */
+/** Floating "Buy me a coffee" tag ("Just a thanks" in India). `compact` shows the cup alone, for pages with text at the edge. */
 export function CoffeeTag({
   compact = false,
   className,
   ...props
 }: { compact?: boolean } & Omit<ComponentPropsWithoutRef<"button">, "children" | "type">) {
+  const { inIndia } = useSupport();
+
   return (
     <button
       type="button"
-      aria-label="Buy me a coffee and keep this site alive"
+      aria-label={`${inIndia ? "Just a thanks" : "Buy me a coffee"}: keep this site alive`}
       className={cn(
         "pt-coffee-tag flex h-11 items-stretch border-2 border-[var(--pt-ink)] bg-[#ffdd00] text-left font-display text-[var(--pt-ink)] shadow-[3px_3px_0_var(--pt-ink)] sm:h-[52px] sm:shadow-[4px_4px_0_var(--pt-ink)]",
         className
@@ -46,7 +49,8 @@ export function CoffeeTag({
         // Very small phones get the cup alone: the progress bar needs the room
         <span className="hidden flex-col justify-center border-l-2 border-dashed border-[var(--pt-ink)] px-2 min-[360px]:flex sm:px-3.5">
           <span className="text-[12px] font-bold leading-[1.1] tracking-tight sm:text-[17px] sm:leading-tight">
-            Buy me <br className="sm:hidden" />a coffee
+            {inIndia ? "Just a" : "Buy me"} <br className="sm:hidden" />
+            {inIndia ? "thanks" : "a coffee"}
           </span>
           <span className="hidden text-[12px] font-medium leading-tight sm:block">Keep this site alive</span>
         </span>

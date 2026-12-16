@@ -5,7 +5,7 @@
  * Time adds up across pages, and only while the tab is in view and being used.
  */
 import { useEffect } from "react";
-import { SUPPORT_URL } from "@/lib/site";
+import { isSupportLink } from "@/lib/support";
 
 const STAY_MS = 40 * 1000;
 const TICK_MS = 1000;
@@ -54,8 +54,8 @@ export function markSupportSeen() {
   }
 }
 
-/** Call once they go to pay: the popup never opens by itself for them again. */
-export function markSupportClicked() {
+/** Once they go to pay, the popup never opens by itself for them again. */
+function markSupportClicked() {
   seenThisVisit = true;
   write("localStorage", PROMPT_KEY, CLICKED);
 }
@@ -67,10 +67,10 @@ function isTyping() {
 /** `paused` is for moments when a popup would be in the way. `onPrompt` must be stable. */
 export function useSupportPrompt(onPrompt: () => void, paused: boolean) {
   useEffect(() => {
-    // Any link to the coffee page counts, the footer's included
+    // Any link out to pay counts, the footer's included
     const onClick = (e: MouseEvent) => {
-      if (!(e.target instanceof Element) || !e.target.closest(`a[href="${SUPPORT_URL}"]`)) return;
-      markSupportClicked();
+      const link = e.target instanceof Element && e.target.closest<HTMLAnchorElement>("a[href]");
+      if (link && isSupportLink(link)) markSupportClicked();
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
