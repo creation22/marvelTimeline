@@ -1,16 +1,13 @@
 "use client";
 
 /**
- * Support dialog (Buy Me a Coffee, and UPI in India). Split out of PremiumNav and loaded on
+ * Support dialog (Buy Me a Coffee, or Just a Thanks in India). Split out of PremiumNav and loaded on
  * demand, so it is not in every page's initial JavaScript.
  */
-import { useEffect, useRef, useState } from "react";
-import { Coffee, QrCode, X } from "lucide-react";
-import { SUPPORT_URL } from "@/lib/site";
-import { markSupportClicked } from "@/lib/support-prompt";
-import { getUpiLink } from "@/lib/upi";
+import { useEffect, useRef } from "react";
+import { X } from "lucide-react";
 import { CoffeeCup } from "./CoffeeTag";
-import { UpiPanel } from "./UpiPanel";
+import { SupportGift, SupportLink } from "./SupportLink";
 
 export function SupportPopup({
   open,
@@ -20,10 +17,6 @@ export function SupportPopup({
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
-  // null until they first open it, so coming back can put the focus on its button
-  const [upiOpen, setUpiOpen] = useState<boolean | null>(null);
-  // This popup never renders on the server, so the visitor's time zone can be read here
-  const upiLink = getUpiLink();
 
   useEffect(() => {
     if (!open) return;
@@ -80,49 +73,20 @@ export function SupportPopup({
         </div>
 
         <div className="space-y-3 p-4 sm:p-5">
-          {upiOpen && upiLink ? (
-            <UpiPanel link={upiLink} onBack={() => setUpiOpen(false)} />
-          ) : (
-            <>
-              <div className="flex items-center gap-4 pb-1">
-                <CoffeeCup className="h-[84px] w-14 shrink-0 sm:h-24 sm:w-16" />
-                <div className="space-y-2 text-[13px] leading-relaxed sm:text-[14px]">
-                  <p>
-                    These stories mean a lot to me, so I made this site free for every fan. If it made your
-                    marathon better, a coffee helps me keep it alive.
-                  </p>
-                  <p className="font-display text-[15px] font-bold text-[var(--pt-red)] sm:text-base">
-                    I love you 3000.
-                  </p>
-                </div>
-              </div>
+          <div className="flex items-center gap-4 pb-1">
+            <CoffeeCup className="h-[84px] w-14 shrink-0 sm:h-24 sm:w-16" />
+            <div className="space-y-2 text-[13px] leading-relaxed sm:text-[14px]">
+              <p>
+                These stories mean a lot to me, so I made this site free for every fan. If it made your
+                marathon better, <SupportGift /> helps me keep it alive.
+              </p>
+              <p className="font-display text-[15px] font-bold text-[var(--pt-red)] sm:text-base">
+                I love you 3000.
+              </p>
+            </div>
+          </div>
 
-              <a
-                href={SUPPORT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 border-2 border-[var(--pt-ink)] bg-[#ffdd00] px-4 py-3 text-[12px] font-bold uppercase tracking-wider text-[var(--pt-ink)] shadow-[3px_3px_0_var(--pt-ink)] transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:text-[13px]"
-              >
-                <Coffee className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-                Buy me a coffee
-              </a>
-
-              {upiLink && (
-                <button
-                  type="button"
-                  autoFocus={upiOpen === false}
-                  onClick={() => {
-                    markSupportClicked();
-                    setUpiOpen(true);
-                  }}
-                  className="flex w-full items-center justify-center gap-2 border-2 border-[var(--pt-ink)] bg-white px-4 py-3 text-[12px] font-bold uppercase tracking-wider text-[var(--pt-ink)] shadow-[3px_3px_0_var(--pt-ink)] transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:text-[13px]"
-                >
-                  <QrCode className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-                  Pay with UPI
-                </button>
-              )}
-            </>
-          )}
+          <SupportLink className="flex w-full justify-center bg-[#ffdd00]" />
         </div>
       </div>
     </div>

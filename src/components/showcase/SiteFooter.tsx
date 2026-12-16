@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { Coffee, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import {
   CONTACT_EMAIL,
   CONTACT_X_HANDLE,
   CONTACT_X_URL,
   SITE_NAME,
   SITE_URL,
-  SUPPORT_URL,
 } from "@/lib/site";
+import { SupportGift, SupportLink } from "./SupportLink";
 
 const nav = [
   { href: "/", label: "Timeline" },
@@ -32,18 +32,10 @@ export function SiteFooter() {
           <div>
             <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">Keep this free site alive</h2>
             <p className="mt-1 text-[12px] leading-relaxed sm:text-[13px]">
-              If it helped you, a coffee helps pay to keep it online.
+              If it helped you, <SupportGift /> helps pay to keep it online.
             </p>
           </div>
-          <a
-            href={SUPPORT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 border-2 border-[var(--pt-ink)] bg-white px-4 py-3 text-[12px] font-bold uppercase tracking-wider shadow-[3px_3px_0_var(--pt-ink)] transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--pt-ink)] sm:text-[13px]"
-          >
-            <Coffee className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-            Buy me a coffee
-          </a>
+          <SupportLink className="inline-flex shrink-0 bg-white" />
         </div>
       </div>
       <div className="mx-auto grid max-w-6xl gap-8 px-3 py-8 sm:px-4 sm:py-10 md:grid-cols-[1.2fr_1fr_1fr] md:px-6 md:py-12">
