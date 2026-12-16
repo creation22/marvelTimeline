@@ -33,7 +33,14 @@ export interface Sponsor {
 
 export type SponsorPlacement = "timeline" | "characters" | "comics" | "shop";
 
-/** Stays last, so the first two spots are free to sell. */
+const UNCENSORED: Sponsor = {
+  name: "Uncensored Character Mode",
+  tagline: "Chat with AI characters, or create your own with a personality, story and voice.",
+  url: "https://uncensored.com/ai/character",
+  logo: "/images/sponsors/uncensored.webp",
+};
+
+/** Stays last, so the first spot is free to sell. */
 const SURPLUS: Sponsor = {
   name: "Surplus Intelligence",
   tagline: "The open market for AI inference. Buy the cheapest inference, or sell your credits.",
@@ -42,8 +49,8 @@ const SURPLUS: Sponsor = {
 };
 
 export const SPONSOR_SLOTS: Record<SponsorPlacement, (Sponsor | null)[]> = {
-  timeline: [null, null, SURPLUS],
-  characters: [null, null, SURPLUS],
-  comics: [null, null, SURPLUS],
-  shop: [null, null, SURPLUS],
+  timeline: [null, UNCENSORED, SURPLUS],
+  characters: [null, UNCENSORED, SURPLUS],
+  comics: [null, UNCENSORED, SURPLUS],
+  shop: [null, UNCENSORED, SURPLUS],
 };
