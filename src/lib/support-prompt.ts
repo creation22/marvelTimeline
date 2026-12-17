@@ -89,6 +89,8 @@ export function useSupportPrompt(onPrompt: () => void, paused: boolean) {
 
     const timer = window.setInterval(() => {
       if (document.hidden || Date.now() - lastActive > IDLE_MS) return;
+      // Time spent on the sponsor popup does not count, so this one never lands on top of it
+      if (document.querySelector("[data-sponsor-popup]")) return;
       stayMs += TICK_MS;
       write("sessionStorage", STAY_KEY, String(stayMs));
       if (stayMs < STAY_MS || isTyping()) return;

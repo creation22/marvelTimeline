@@ -21,14 +21,17 @@ const ENTRY_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(RAFFLE.
 
 const RULES = [
   "Free to enter. You don't need to buy or donate anything, and doing so won't improve your chances.",
-  "You must live in the United States and be 18 or older.",
+  "You must live in one of the 50 US states or Washington, D.C., and be 18 or older.",
   "One entry per person.",
   `Entries close on ${RAFFLE.closesLabel}.`,
-  `We pick ${RAFFLE.winners} winners at random from all valid entries and email them after the raffle closes.`,
-  `Each winner gets one GLYTCH box and picks a flavor: ${RAFFLE.flavors.slice(0, -1).join(", ")} or ${RAFFLE.flavors.at(-1)}.`,
+  `We draw ${RAFFLE.winners} winners on ${RAFFLE.drawLabel}. Your odds depend on how many people enter.`,
+  "The draw uses a public random number from drand.love that doesn't exist until then, so nobody can know or choose the winners in advance, us included.",
+  "We email the winners. Anyone who doesn't reply within 5 days loses the prize to the next person drawn.",
+  `Each winner gets one GLYTCH Energy box (60 servings, sells for $54.99) and picks a flavor: ${RAFFLE.flavors.slice(0, -1).join(", ")} or ${RAFFLE.flavors.at(-1)}.`,
   "We only ask winners for a shipping address. We pass it to GLYTCH with the winner's name, email and flavor, and GLYTCH ships the box for free.",
-  "We use your entry only for this raffle.",
-  "Run by Marvel Timeline, with prizes from GLYTCH Energy. Not connected to Marvel or Disney. Void where prohibited.",
+  "We use your entry only for this raffle and delete it once the boxes have shipped.",
+  "GLYTCH Energy has 120 mg of caffeine per serving.",
+  "Run by Marvel Timeline, with prizes from GLYTCH Energy (6477 Crater Lake Highway, Medford, OR 97504). Not connected to Marvel or Disney. Void where prohibited.",
 ];
 
 export default async function RafflePage() {

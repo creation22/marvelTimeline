@@ -4,6 +4,8 @@ export const RAFFLE = {
   /** 11:59 pm Eastern on 24 December 2026 */
   closesAt: "2026-12-24T23:59:59-05:00",
   closesLabel: "Thursday, December 24, 2026 at 11:59 pm Eastern",
+  /** Noon Eastern. The random number comes from this moment, see https://drand.love */
+  drawLabel: "December 26, 2026 at noon Eastern",
   flavors: ["Fire Watermelon", "Strawberries & Cream", "Cotton Candy", "Blue Raspberry", "Guava Passionfruit"],
   emailSubject: "GLYTCH raffle entry",
 };
