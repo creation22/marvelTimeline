@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Plus } from "lucide-react";
 import { SPONSOR_SLOTS, type Sponsor, type SponsorPlacement } from "@/data/sponsors";
 import { sponsorEnquiryHref, sponsorHref } from "@/lib/sponsors";
@@ -56,6 +57,14 @@ function Slots({ placement, className }: { placement: SponsorPlacement; classNam
       {SPONSOR_SLOTS[placement].map((sponsor, i) => (
         <li key={i}>
           {sponsor ? <Brand sponsor={sponsor} placement={placement} /> : <OpenSlot placement={placement} slot={i + 1} />}
+          {sponsor?.offer && (
+            <Link
+              href={sponsor.offer.href}
+              className="mt-1 block text-balance py-1 text-center text-[12px] font-semibold leading-tight underline underline-offset-2 hover:text-[var(--pt-red)]"
+            >
+              {sponsor.offer.label}
+            </Link>
+          )}
         </li>
       ))}
     </ul>

@@ -29,9 +29,20 @@ export interface Sponsor {
   url: string;
   /** Square image, at least 264 x 264. Without one, the first letter of the name is shown. */
   logo?: string;
+  /** Link under the name to a page on this site, such as a raffle. Remove it when the offer ends. */
+  offer?: { label: string; href: string };
 }
 
 export type SponsorPlacement = "timeline" | "characters" | "comics" | "shop";
+
+/** First spot for Doomsday launch week. The raffle is in src/data/raffle.ts. */
+export const GLYTCH: Sponsor = {
+  name: "GLYTCH Energy",
+  tagline: "Zero-sugar gamer fuel. Mystery loot inside every box.",
+  url: "https://glytchenergy.com/?utm_source=marveltimeline&utm_medium=sponsor&utm_campaign=doomsday_2026",
+  logo: "/images/sponsors/glytch.webp",
+  offer: { label: "Win a free box", href: "/raffle" },
+};
 
 const UNCENSORED: Sponsor = {
   name: "Uncensored Character Mode",
@@ -40,7 +51,7 @@ const UNCENSORED: Sponsor = {
   logo: "/images/sponsors/uncensored.webp",
 };
 
-/** Stays last, so the first spot is free to sell. */
+/** Stays last. The first spot is the one we sell. */
 const SURPLUS: Sponsor = {
   name: "Surplus Intelligence",
   tagline: "The open market for AI inference. Buy the cheapest inference, or sell your credits.",
@@ -49,8 +60,8 @@ const SURPLUS: Sponsor = {
 };
 
 export const SPONSOR_SLOTS: Record<SponsorPlacement, (Sponsor | null)[]> = {
-  timeline: [null, UNCENSORED, SURPLUS],
-  characters: [null, UNCENSORED, SURPLUS],
-  comics: [null, UNCENSORED, SURPLUS],
-  shop: [null, UNCENSORED, SURPLUS],
+  timeline: [GLYTCH, UNCENSORED, SURPLUS],
+  characters: [GLYTCH, UNCENSORED, SURPLUS],
+  comics: [GLYTCH, UNCENSORED, SURPLUS],
+  shop: [GLYTCH, UNCENSORED, SURPLUS],
 };

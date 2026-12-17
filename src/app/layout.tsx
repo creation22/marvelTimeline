@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SponsorPopupGate } from "@/components/sponsor/SponsorPopupGate";
+import { getTimelineItems } from "@/lib/data";
 import { DEFAULT_SHARE_IMAGE, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -56,6 +58,7 @@ export default function RootLayout({
     <html lang="en" className={`${space.variable} ${mono.variable}`}>
       <body className="overflow-x-hidden">
         {children}
+        <SponsorPopupGate titles={getTimelineItems().length} />
         <Analytics />
       </body>
     </html>
