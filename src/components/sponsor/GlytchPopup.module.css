@@ -161,6 +161,14 @@
   background: #25d366;
 }
 
+.plain {
+  background: #fff;
+}
+
+.shareButton {
+  padding: 0 0.25rem;
+}
+
 /* Jumps once, after the box has opened and the eye is free again */
 .share {
   margin-top: 1rem;
@@ -503,8 +511,8 @@
   }
 
   .title {
-    /* Three lines of it, and about 500px of text and buttons below */
-    font-size: clamp(3rem, min(14vw, (100vh - 500px) / 2.6), 15rem);
+    /* Three lines of it, and about 530px of text and buttons below */
+    font-size: clamp(3rem, min(14vw, (100vh - 530px) / 2.6), 15rem);
   }
 
   .title span {
@@ -539,7 +547,7 @@
   }
 
   .stage {
-    --w: min(26vw, 10.5vh);
+    --w: min(25vw, 9.6vh);
     min-height: calc(var(--w) * 3.15);
   }
 

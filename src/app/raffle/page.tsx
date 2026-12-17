@@ -20,6 +20,7 @@ const RULES = [
   "You must be 18 or older.",
   "One entry per person.",
   `Each friend who enters through your share link gives you one extra chance, up to ${RAFFLE.maxExtra}. You have to enter yourself, and each friend counts once.`,
+  `A tweet about the site that tags @${RAFFLE.x} gives you one extra chance, and so does an Instagram story that tags @${RAFFLE.instagram}. One of each counts. Put your username in your entry. If you win, we check the post, so leave the tweet up and keep a screenshot of the story.`,
   `Entries close on ${RAFFLE.closesLabel}.`,
   `We draw ${RAFFLE.winners} winners on ${RAFFLE.drawLabel}. Your odds depend on how many people enter and how many extra chances they have.`,
   "The draw uses a public random number from drand.love that doesn't exist until then, so nobody can know or choose the winners in advance, us included.",
@@ -28,7 +29,7 @@ const RULES = [
   "We only ask winners for a shipping address. We pass it to GLYTCH with the winner's name, email and flavor, and GLYTCH ships the box for free.",
   "We use your entry only for this raffle and delete it once the boxes have shipped.",
   "GLYTCH Energy has 120 mg of caffeine per serving.",
-  "Run by Marvel Timeline, with prizes from GLYTCH Energy (6477 Crater Lake Highway, Medford, OR 97504). Not connected to Marvel or Disney. Void where prohibited.",
+  "Run by Marvel Timeline, with prizes from GLYTCH Energy (6477 Crater Lake Highway, Medford, OR 97504). Not connected to Marvel, Disney, Instagram, X or WhatsApp. Void where prohibited.",
 ];
 
 export default async function RafflePage() {

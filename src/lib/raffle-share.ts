@@ -4,7 +4,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { RAFFLE } from "@/data/raffle";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const CODE_KEY = "marvel-timeline-raffle-code";
 const INVITER_KEY = "marvel-timeline-raffle-inviter";
@@ -65,17 +65,21 @@ export function useRaffleShare() {
   const invitedBy = useSyncExternalStore(subscribe, getInviter, empty);
   const link = `${SITE_URL}/raffle${myCode && `?from=${myCode}`}`;
   const message = `GLYTCH Energy is giving away ${RAFFLE.winners} free boxes on Marvel Timeline. It's free to enter (18+), and I get an extra chance if you use my link: ${link}`;
+  const tweet = `${SITE_NAME} has every Marvel movie and show in order, and they're giving away ${RAFFLE.winners} free GLYTCH Energy boxes ⚡ Enter with my link: ${link} @${RAFFLE.x} #contest`;
   const body = [
     "I'd like to enter the GLYTCH raffle.\n",
     "My first name:",
     "My country:\n",
     "I am 18 or older.\n",
+    "My X username, if you tweeted:",
+    "My Instagram username, if you posted a story:\n",
     myCode && `My share code: ${myCode}`,
     invitedBy && `Invited by: ${invitedBy}`,
   ];
   return {
     code: myCode,
     link,
+    tweet: `https://x.com/intent/post?text=${encodeURIComponent(tweet)}`,
     whatsapp: `https://wa.me/?text=${encodeURIComponent(message)}`,
     entry: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(RAFFLE.emailSubject)}&body=${encodeURIComponent(body.filter(Boolean).join("\n"))}`,
   };

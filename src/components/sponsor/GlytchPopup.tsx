@@ -165,8 +165,16 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
   /** Goes up each time somebody taps the box, which plays its animation again */
   const [round, setRound] = useState(0);
 
-  const { whatsapp } = useRaffleShare();
+  const { link, whatsapp, tweet } = useRaffleShare();
+  const [copied, setCopied] = useState(false);
   const close = useCallback(() => setClosing(true), []);
+  const copyLink = () =>
+    navigator.clipboard
+      ?.writeText(link)
+      .then(() => setCopied(true))
+      .catch(() => {
+        // Not allowed here: the raffle page shows the link to copy by hand
+      });
 
   useEffect(() => {
     if (!closing) return;
@@ -299,17 +307,23 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
                 Share with friends and family to increase your chances
               </p>
               <p className="mt-1 font-display text-[14px] leading-snug sm:text-[15px]">
-                We count every friend who enters with your link. Each one is an extra chance to win, up to{" "}
-                {RAFFLE.maxExtra}.
+                We count every friend who enters with your link. A tweet tagging <b>@{RAFFLE.x}</b> and an Instagram
+                story tagging <b>@{RAFFLE.instagram}</b> count too.
               </p>
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener"
-                className={cn(s.button, s.whatsapp, "mt-3 w-full font-display text-base")}
-              >
-                Share on WhatsApp
-              </a>
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 font-display text-[14px] leading-none sm:text-[15px]">
+                <a href={whatsapp} target="_blank" rel="noopener" className={cn(s.button, s.shareButton, s.whatsapp)}>
+                  WhatsApp
+                </a>
+                <a href={tweet} target="_blank" rel="noopener" className={cn(s.button, s.shareButton, s.primary)}>
+                  Tweet
+                </a>
+                <Link href="/raffle#share" onClick={onClose} className={cn(s.button, s.shareButton, s.plain)}>
+                  Instagram
+                </Link>
+                <button type="button" onClick={copyLink} className={cn(s.button, s.shareButton, s.plain)}>
+                  <span aria-live="polite">{copied ? "Copied" : "Copy link"}</span>
+                </button>
+              </div>
             </div>
             <p className="mt-3 max-w-md text-[12px] leading-relaxed max-sm:text-[11px]">
               Free to enter, no purchase needed. Closes December 24. Sponsored by GLYTCH Energy. 120 mg caffeine per
