@@ -94,6 +94,17 @@
   padding: 0 1.25rem max(1.25rem, env(safe-area-inset-bottom));
 }
 
+/* Still scroll on tiny windows, but without a bar down the middle of the picture */
+.content,
+.copy {
+  scrollbar-width: none;
+}
+
+.content::-webkit-scrollbar,
+.copy::-webkit-scrollbar {
+  display: none;
+}
+
 .title {
   font-size: clamp(2.5rem, min(18vw, 13vh), 6rem);
   font-weight: 900;
@@ -511,8 +522,8 @@
   }
 
   .title {
-    /* Three lines of it, and about 530px of text and buttons below */
-    font-size: clamp(3rem, min(14vw, (100vh - 530px) / 2.6), 15rem);
+    /* Three lines of it, and about 550px of text and buttons below */
+    font-size: clamp(3rem, min(14vw, (100vh - 550px) / 2.6), 15rem);
   }
 
   .title span {
@@ -565,7 +576,18 @@
   }
 }
 
-/* Phones held sideways: the headline goes on one line */
+/* Laptops: the headline goes on one line, so the copy fits without scrolling */
+@media (max-height: 860px) and (min-width: 800px) and (min-aspect-ratio: 1/1) {
+  .title {
+    font-size: min(7.2vw, 15vh);
+  }
+
+  .title span {
+    display: inline-block;
+  }
+}
+
+/* Phones held sideways: smaller still */
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
   .copy {
     max-height: 100%;
