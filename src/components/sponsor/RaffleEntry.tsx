@@ -36,26 +36,30 @@ export function RaffleEntry() {
         subject &ldquo;{RAFFLE.emailSubject}&rdquo;{code && ` and the line \u201cMy share code: ${code}\u201d`}.
       </p>
 
-      <h2 className="mt-10 font-display text-2xl font-bold tracking-tight">Share it for more chances</h2>
-      <p className="mt-2">
-        This is your own link. Each friend who enters through it gives you one more chance to win, up to{" "}
-        {RAFFLE.maxExtra} extra. Send it to your friends and group chats.
-      </p>
-      <p className="mt-3 select-all border-2 border-[var(--pt-ink)] bg-white px-3 py-2.5 text-[13px] [overflow-wrap:anywhere]">
-        {link}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <a href={whatsapp} target="_blank" rel="noopener" className={cn(BUTTON, "bg-[#25d366]")}>
-          Share on WhatsApp
-        </a>
-        <button type="button" onClick={copy} className={cn(BUTTON, "bg-white")}>
-          <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
-        </button>
+      <div className="mt-10 border-2 border-[var(--pt-ink)] bg-[var(--pt-amber)] p-4 shadow-[5px_5px_0_var(--pt-ink)] sm:p-5">
+        <h2 className="text-balance font-display text-2xl font-bold tracking-tight">
+          Share with friends and family to increase your chances
+        </h2>
+        <p className="mt-2">
+          This is your own link. We count every friend who enters with it, and each one is an extra chance to win, up to{" "}
+          {RAFFLE.maxExtra}.
+        </p>
+        <p className="mt-3 select-all border-2 border-[var(--pt-ink)] bg-white px-3 py-2.5 text-[13px] [overflow-wrap:anywhere]">
+          {link}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a href={whatsapp} target="_blank" rel="noopener" className={cn(BUTTON, "bg-[#25d366]")}>
+            Share on WhatsApp
+          </a>
+          <button type="button" onClick={copy} className={cn(BUTTON, "bg-white")}>
+            <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
+          </button>
+        </div>
+        <p className="mt-4 text-[13px]">
+          It only counts if you enter too. Already entered before you had a link? Send your entry again, so we know the
+          link is yours. You keep your first entry.
+        </p>
       </div>
-      <p className="mt-4 text-[13px] text-[var(--pt-muted)]">
-        It only counts if you enter too. Already entered before you had a link? Send your entry again, so we know the
-        link is yours. You keep your first entry.
-      </p>
     </>
   );
 }
