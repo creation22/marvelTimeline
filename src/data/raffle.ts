@@ -1,8 +1,10 @@
 /** The GLYTCH raffle on /raffle. The page stops taking entries by itself once `closesAt` has passed. */
 export const RAFFLE = {
   winners: 4,
-  /** Extra chances from friends who enter. A tweet and a story add one each on top. pick_winners.py has the same number. */
+  /** Extra chances from friends who enter. pick_winners.py has the same numbers. */
   maxExtra: 5,
+  /** Extra chances for a tweet, and the same again for an Instagram story */
+  perPost: 3,
   /** 11:59 pm Eastern on 24 December 2026 */
   closesAt: "2026-12-24T23:59:59-05:00",
   closesLabel: "Thursday, December 24, 2026 at 11:59 pm Eastern",

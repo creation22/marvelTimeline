@@ -93,12 +93,12 @@ export function RaffleEntry() {
               </button>
             </div>
           </Way>
-          <Way title={`Tweet about the site and tag @${RAFFLE.x}`} gain="1 extra chance">
+          <Way title={`Tweet about the site and tag @${RAFFLE.x}`} gain={`Worth more: ${RAFFLE.perPost} extra chances`}>
             <a href={tweet} target="_blank" rel="noopener" className={cn(BUTTON, "bg-[var(--pt-ink)] text-white")}>
               Write the tweet
             </a>
           </Way>
-          <Way title={`Post an Instagram story and tag @${RAFFLE.instagram}`} gain="1 extra chance">
+          <Way title={`Post an Instagram story and tag @${RAFFLE.instagram}`} gain={`Worth more: ${RAFFLE.perPost} extra chances`}>
             <button type="button" onClick={shareStory} className={cn(BUTTON, "bg-white")}>
               Get the story picture
             </button>

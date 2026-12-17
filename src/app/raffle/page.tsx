@@ -20,7 +20,7 @@ const RULES = [
   "You must be 18 or older.",
   "One entry per person.",
   `Each friend who enters through your share link gives you one extra chance, up to ${RAFFLE.maxExtra}. You have to enter yourself, and each friend counts once.`,
-  `A tweet about the site that tags @${RAFFLE.x} gives you one extra chance, and so does an Instagram story that tags @${RAFFLE.instagram}. One of each counts. Put your username in your entry. If you win, we check the post, so leave the tweet up and keep a screenshot of the story.`,
+  `A tweet about the site that tags @${RAFFLE.x} gives you ${RAFFLE.perPost} extra chances, and so does an Instagram story that tags @${RAFFLE.instagram}. One of each counts. Put your username in your entry. If you win, we check the post, so leave the tweet up and keep a screenshot of the story.`,
   `Entries close on ${RAFFLE.closesLabel}.`,
   `We draw ${RAFFLE.winners} winners on ${RAFFLE.drawLabel}. Your odds depend on how many people enter and how many extra chances they have.`,
   "The draw uses a public random number from drand.love that doesn't exist until then, so nobody can know or choose the winners in advance, us included.",
