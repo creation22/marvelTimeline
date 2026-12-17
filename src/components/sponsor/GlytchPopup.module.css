@@ -157,6 +157,10 @@
   color: #fff;
 }
 
+.whatsapp {
+  background: #fff;
+}
+
 .close {
   position: absolute;
   top: max(0.75rem, env(safe-area-inset-top));
@@ -180,11 +184,11 @@
 /* ---------- The box ---------- */
 .stage {
   /* Every size below is a share of the box's width */
-  --w: min(30vw, 15.5vh);
+  --w: min(28vw, 12.6vh);
   position: relative;
   display: block;
   width: 100%;
-  min-height: calc(var(--w) * 2.9);
+  min-height: calc(var(--w) * 3.3);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -474,8 +478,8 @@
   }
 
   .title {
-    /* Three lines of it, and about 330px of text and buttons below */
-    font-size: clamp(3rem, min(14vw, (100vh - 330px) / 2.6), 15rem);
+    /* Three lines of it, and about 410px of text and buttons below */
+    font-size: clamp(3rem, min(14vw, (100vh - 410px) / 2.6), 15rem);
   }
 
   .title span {
@@ -510,8 +514,8 @@
   }
 
   .stage {
-    --w: min(28vw, 12.5vh);
-    min-height: calc(var(--w) * 3);
+    --w: min(26vw, 11.5vh);
+    min-height: calc(var(--w) * 3.1);
   }
 
   .shake {
@@ -523,7 +527,8 @@
   }
 
   .button {
-    padding: 0 0.875rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
   }
 }
 

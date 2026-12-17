@@ -10,6 +10,7 @@ import { Barlow_Condensed } from "next/font/google";
 import { X } from "lucide-react";
 import { RAFFLE } from "@/data/raffle";
 import { GLYTCH } from "@/data/sponsors";
+import { useRaffleShare } from "@/lib/raffle-share";
 import { cn } from "@/lib/utils";
 import { BOX_TEXTURES } from "./glytch-box";
 import s from "./GlytchPopup.module.css";
@@ -163,6 +164,7 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
   /** Goes up each time somebody taps the box, which plays its animation again */
   const [round, setRound] = useState(0);
 
+  const { whatsapp } = useRaffleShare();
   const close = useCallback(() => setClosing(true), []);
 
   useEffect(() => {
@@ -280,13 +282,24 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
           <div className={s.rest}>
             <p className="mt-4 max-w-md font-display text-xl font-bold leading-tight sm:text-2xl">{GLYTCH.tagline}</p>
             <p className="mt-2 max-w-md font-display text-base leading-snug sm:text-lg">
-              {titles} Marvel titles take some energy, so GLYTCH is sending {RAFFLE.winners} fans a free box, shipping
+              <span className="max-sm:hidden">{titles} Marvel titles take some energy, so </span>GLYTCH is sending {RAFFLE.winners} fans a free box, shipping
               included.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3 font-display text-base">
+            <p className="mt-2 max-w-md font-display text-base font-bold leading-snug sm:text-lg">
+              Enter, then share your link. Each friend who enters gives you one more chance.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3 font-display text-base max-sm:gap-2 max-sm:text-[15px]">
               <Link href="/raffle" onClick={onClose} className={cn(s.button, s.primary)}>
                 Enter the raffle
               </Link>
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener"
+                className={cn(s.button, s.whatsapp)}
+              >
+                Share on WhatsApp
+              </a>
               <a
                 href={GLYTCH.url}
                 target="_blank"
@@ -297,7 +310,7 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
               </a>
             </div>
             <p className="mt-4 max-w-md text-[12px] leading-relaxed">
-              Free to enter, no purchase needed. Closes December 24. Sponsored by GLYTCH Energy. 120 mg caffeine per serving, for ages 18+.
+              Free to enter, no purchase needed. Up to {RAFFLE.maxExtra} extra chances. Closes December 24. Sponsored by GLYTCH Energy. 120 mg caffeine per serving, for ages 18+.
             </p>
           </div>
         </div>
