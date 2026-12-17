@@ -297,7 +297,7 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
               </a>
             </div>
             <p className="mt-4 max-w-md text-[12px] leading-relaxed">
-              Free to enter, no purchase needed. Eligibility rules apply. Closes December 24. Sponsored by GLYTCH Energy. 120 mg caffeine per serving, for ages 18+.
+              Free to enter, no purchase needed. Closes December 24. Sponsored by GLYTCH Energy. 120 mg caffeine per serving, for ages 18+.
             </p>
           </div>
         </div>

@@ -16,12 +16,12 @@ export const metadata = pageMetadata({
 export const revalidate = 3600;
 
 const ENTRY_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(RAFFLE.emailSubject)}&body=${encodeURIComponent(
-  "I'd like to enter the GLYTCH raffle.\n\nMy first name:\nMy US state:\n\nI live in the United States and I am 18 or older.\n"
+  "I'd like to enter the GLYTCH raffle.\n\nMy first name:\nMy country:\n\nI am 18 or older.\n"
 )}`;
 
 const RULES = [
   "Free to enter. You don't need to buy or donate anything, and doing so won't improve your chances.",
-  "You must live in one of the 50 US states or Washington, D.C., and be 18 or older.",
+  "You must be 18 or older.",
   "One entry per person.",
   `Entries close on ${RAFFLE.closesLabel}.`,
   `We draw ${RAFFLE.winners} winners on ${RAFFLE.drawLabel}. Your odds depend on how many people enter.`,
@@ -64,7 +64,7 @@ export default async function RafflePage() {
             <>
               <h2 className="font-display text-2xl font-bold tracking-tight">How to enter</h2>
               <p className="mt-2">
-                Send us an email with your first name and state. That&apos;s your entry.
+                Send us an email with your first name and country. That&apos;s your entry.
               </p>
               <a
                 href={ENTRY_HREF}
