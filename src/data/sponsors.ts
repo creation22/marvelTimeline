@@ -41,7 +41,7 @@ export const GLYTCH: Sponsor = {
   tagline: "Zero-sugar gamer fuel. Mystery loot inside every box.",
   url: "https://glytchenergy.com/?utm_source=marveltimeline&utm_medium=sponsor&utm_campaign=doomsday_2026",
   logo: "/images/sponsors/glytch.webp",
-  offer: { label: "Win a free box, US only", href: "/raffle" },
+  offer: { label: "Win a free box", href: "/raffle" },
 };
 
 const UNCENSORED: Sponsor = {

@@ -8,7 +8,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Win a GLYTCH Energy Box",
-  description: `Free raffle for fans in the United States: ${RAFFLE.winners} winners each get a GLYTCH Energy box, with shipping covered.`,
+  description: `Free raffle: ${RAFFLE.winners} winners each get a GLYTCH Energy box, with shipping covered.`,
   path: "/raffle",
 });
 
@@ -41,8 +41,7 @@ export default async function RafflePage() {
       <JsonLd data={breadcrumbs({ name: "Raffle", path: "/raffle" })} />
       <PageIntro title="Win a GLYTCH box">
         <p>
-          Our sponsor GLYTCH Energy is giving {RAFFLE.winners} fans in the United States a box each, with shipping
-          covered.
+          Our sponsor GLYTCH Energy is giving {RAFFLE.winners} fans a box each, with shipping covered.
         </p>
       </PageIntro>
 
@@ -65,7 +64,7 @@ export default async function RafflePage() {
             <>
               <h2 className="font-display text-2xl font-bold tracking-tight">How to enter</h2>
               <p className="mt-2">
-                Send us an email with your first name and your US state. That&apos;s your entry.
+                Send us an email with your first name and state. That&apos;s your entry.
               </p>
               <a
                 href={ENTRY_HREF}

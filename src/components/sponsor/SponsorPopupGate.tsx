@@ -4,13 +4,11 @@
  * Decides who sees the GLYTCH popup. It opens once per browser, as soon as it has loaded, on the pages that
  * carry the sponsor slots, and stops for good when the raffle closes.
  *
- * Add ?preview=glytch to a page's address to see it every time. ?preview=glytch-world shows what visitors
- * outside the US get.
+ * Add ?preview=glytch to a page's address to see it every time.
  */
 import { useCallback, useEffect, useState, type ComponentType } from "react";
 import { usePathname } from "next/navigation";
 import { RAFFLE } from "@/data/raffle";
-import { isInUS } from "@/lib/region";
 import type { GlytchPopupProps } from "./GlytchPopup";
 import { loadBoxTextures } from "./glytch-box";
 
@@ -41,13 +39,12 @@ function markSeen() {
 
 export function SponsorPopupGate({ titles }: { titles: number }) {
   const pathname = usePathname();
-  const [popup, setPopup] = useState<{ Popup: ComponentType<GlytchPopupProps>; raffle: boolean } | null>(null);
+  const [popup, setPopup] = useState<{ Popup: ComponentType<GlytchPopupProps> } | null>(null);
   const close = useCallback(() => setPopup(null), []);
 
   useEffect(() => {
     if (!PAGES.includes(pathname)) return;
-    const preview = new URLSearchParams(location.search).get("preview");
-    const forced = preview === "glytch" || preview === "glytch-world";
+    const forced = new URLSearchParams(location.search).get("preview") === "glytch";
     if (!forced && (wasSeen() || Date.now() > Date.parse(RAFFLE.closesAt))) return;
 
     let cancelled = false;
@@ -58,7 +55,7 @@ export function SponsorPopupGate({ titles }: { titles: number }) {
         // Somebody who already opened another popup gets to finish with it
         if (document.querySelector('[role="dialog"]')) return;
         markSeen();
-        setPopup({ Popup: GlytchPopup, raffle: forced ? preview === "glytch" : isInUS() });
+        setPopup({ Popup: GlytchPopup });
       })
       .catch(() => {
         // Offline or blocked: the site works without it
@@ -69,5 +66,5 @@ export function SponsorPopupGate({ titles }: { titles: number }) {
   }, [pathname]);
 
   if (!popup || !PAGES.includes(pathname)) return null;
-  return <popup.Popup titles={titles} raffle={popup.raffle} onClose={close} />;
+  return <popup.Popup titles={titles} onClose={close} />;
 }

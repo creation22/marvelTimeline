@@ -17,6 +17,8 @@ import s from "./GlytchPopup.module.css";
 /** Close to the lettering GLYTCH uses on its own site */
 const display = Barlow_Condensed({ subsets: ["latin"], weight: "900", style: "italic", preload: false });
 
+const TITLE = ["Win", "this", "box"];
+
 const CLOSE_MS = 300;
 /** When the lid comes off, counted from the start of the box's animation. Matches the CSS. */
 const POP_MS = 1200;
@@ -149,12 +151,10 @@ function followPointer(el: HTMLElement) {
 export interface GlytchPopupProps {
   /** How many titles are on the timeline */
   titles: number;
-  /** The raffle is for people in the US. Everyone else is shown the product. */
-  raffle: boolean;
   onClose: () => void;
 }
 
-export function GlytchPopup({ titles, raffle, onClose }: GlytchPopupProps) {
+export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLSpanElement>(null);
@@ -210,8 +210,6 @@ export function GlytchPopup({ titles, raffle, onClose }: GlytchPopupProps) {
   }, [round]);
 
   useEffect(() => (spin.current ? followPointer(spin.current) : undefined), [round]);
-
-  const title = raffle ? ["Win", "this", "box"] : ["Loot in", "every", "box"];
 
   return (
     <div
@@ -272,44 +270,34 @@ export function GlytchPopup({ titles, raffle, onClose }: GlytchPopupProps) {
 
         <div className={s.copy}>
           <h2 id="glytch-title" className={cn(display.className, s.title)}>
-            {title.map((word, i) => (
+            {TITLE.map((word, i) => (
               <span key={word}>
                 {word}
-                {i < title.length - 1 && "\u00a0"}
+                {i < TITLE.length - 1 && "\u00a0"}
               </span>
             ))}
           </h2>
           <div className={s.rest}>
             <p className="mt-4 max-w-md font-display text-xl font-bold leading-tight sm:text-2xl">{GLYTCH.tagline}</p>
             <p className="mt-2 max-w-md font-display text-base leading-snug sm:text-lg">
-              {titles} Marvel titles take some energy
-              {raffle
-                ? `, so GLYTCH is sending ${RAFFLE.winners} fans in the US a free box, shipping included.`
-                : ". Pick one of five flavors, then see what you pulled."}
+              {titles} Marvel titles take some energy, so GLYTCH is sending {RAFFLE.winners} fans a free box, shipping
+              included.
             </p>
             <div className="mt-5 flex flex-wrap gap-3 font-display text-base">
-              {raffle && (
-                <Link href="/raffle" onClick={onClose} className={cn(s.button, s.primary)}>
-                  Enter the raffle
-                </Link>
-              )}
+              <Link href="/raffle" onClick={onClose} className={cn(s.button, s.primary)}>
+                Enter the raffle
+              </Link>
               <a
                 href={GLYTCH.url}
                 target="_blank"
                 rel="noopener sponsored"
-                className={cn(s.button, !raffle && s.primary)}
+                className={s.button}
               >
-                {raffle ? "Visit GLYTCH" : "See the box"}
+                Visit GLYTCH
               </a>
-              {!raffle && (
-                <button type="button" onClick={close} className={s.button}>
-                  Back to the site
-                </button>
-              )}
             </div>
             <p className="mt-4 max-w-md text-[12px] leading-relaxed">
-              {raffle && "Free to enter, no purchase needed. US only. Closes December 24. "}
-              Sponsored by GLYTCH Energy. 120 mg caffeine per serving, for ages 18+.
+              Free to enter, no purchase needed. Eligibility rules apply. Closes December 24. Sponsored by GLYTCH Energy. 120 mg caffeine per serving, for ages 18+.
             </p>
           </div>
         </div>
