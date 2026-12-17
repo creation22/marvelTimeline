@@ -5,6 +5,8 @@ export const RAFFLE = {
   maxExtra: 5,
   /** Extra chances for a tweet, and the same again for an Instagram story */
   perPost: 3,
+  /** Extra chances for a post on any other app, sent to us by email. Worth the most. */
+  otherApp: 5,
   /** 11:59 pm Eastern on 24 December 2026 */
   closesAt: "2026-12-24T23:59:59-05:00",
   closesLabel: "Thursday, December 24, 2026 at 11:59 pm Eastern",

@@ -72,7 +72,8 @@ export function useRaffleShare() {
     "My country:\n",
     "I am 18 or older.\n",
     "My X username, if you tweeted:",
-    "My Instagram username, if you posted a story:\n",
+    "My Instagram username, if you posted a story:",
+    "Link to my post on another app, or attach a screenshot:\n",
     myCode && `My share code: ${myCode}`,
     invitedBy && `Invited by: ${invitedBy}`,
   ];

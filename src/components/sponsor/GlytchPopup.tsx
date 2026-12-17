@@ -307,9 +307,12 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
                 Share with friends and family to increase your chances
               </p>
               <p className="mt-1 font-display text-[14px] leading-snug sm:text-[15px]">
-                Each friend who enters with your link is 1 extra chance.{" "}
-                <b>Tweets and stories count more: {RAFFLE.perPost} extra chances each.</b> Tag @{RAFFLE.x} on X or @
-                {RAFFLE.instagram} on Instagram.
+                Each friend who enters with your link is 1 extra chance. A tweet tagging @{RAFFLE.x} or a story tagging
+                @{RAFFLE.instagram} is {RAFFLE.perPost}.{" "}
+                <b>
+                  Best of all: post about this site on any other app and email it to us for {RAFFLE.otherApp} extra
+                  chances.
+                </b>
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 font-display text-[14px] leading-none sm:text-[15px]">
                 <a href={whatsapp} target="_blank" rel="noopener" className={cn(s.button, s.shareButton, s.whatsapp)}>

@@ -78,6 +78,17 @@ export function RaffleEntry() {
         </h2>
         <ul className="mt-4 space-y-5">
           <Way
+            title="Post about marveltimeline.space on any other app"
+            gain={`Worth the most: ${RAFFLE.otherApp} extra chances`}
+          >
+            <p>
+              TikTok, Reddit, YouTube, Facebook, anywhere. Put the link in your entry email, or attach a screenshot.
+            </p>
+            <a href={entry} className={cn(BUTTON, "mt-3 bg-white")}>
+              Email us your post
+            </a>
+          </Way>
+          <Way
             title="Send your link on WhatsApp"
             gain={`1 extra chance for each friend who enters, up to ${RAFFLE.maxExtra}`}
           >
@@ -98,7 +109,10 @@ export function RaffleEntry() {
               Write the tweet
             </a>
           </Way>
-          <Way title={`Post an Instagram story and tag @${RAFFLE.instagram}`} gain={`Worth more: ${RAFFLE.perPost} extra chances`}>
+          <Way
+            title={`Post an Instagram story and tag @${RAFFLE.instagram}`}
+            gain={`Worth more: ${RAFFLE.perPost} extra chances`}
+          >
             <button type="button" onClick={shareStory} className={cn(BUTTON, "bg-white")}>
               Get the story picture
             </button>
@@ -110,8 +124,8 @@ export function RaffleEntry() {
           </Way>
         </ul>
         <p className="mt-5 border-t-2 border-[var(--pt-ink)] pt-4">
-          <b>Make it count:</b> put your X or Instagram username in your entry email. Already entered? Send your entry
-          again with it. You keep your first entry.
+          <b>Make it count:</b> put your X or Instagram username, or your post, in your entry email. Already entered?
+          Send your entry again with it. You keep your first entry.
         </p>
       </div>
     </>
