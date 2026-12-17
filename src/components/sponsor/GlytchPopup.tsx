@@ -10,6 +10,7 @@ import { Barlow_Condensed } from "next/font/google";
 import { X } from "lucide-react";
 import { RAFFLE } from "@/data/raffle";
 import { GLYTCH } from "@/data/sponsors";
+import { useRaffleShare } from "@/lib/raffle-share";
 import { cn } from "@/lib/utils";
 import { BOX_TEXTURES } from "./glytch-box";
 import s from "./GlytchPopup.module.css";
@@ -24,7 +25,8 @@ const CLOSE_MS = 300;
 const POP_MS = 1200;
 
 /** The bolt from GLYTCH's logo file, with the traced outline simplified */
-const BOLT = "M1310 3L1280 0L1257 5L1232 17L1197 43L1139 108L1080 201L1030 313L951 541L908 694L869 873L870 906L878 930L892 949L917 965L978 976L1204 980L1220 988L1221 997L977 1053L60 1227L29 1243L10 1264L2 1284L1 1320L19 1358L46 1378L105 1390L323 1386L327 1381L506 1379L508 1375L690 1374L693 1367L903 1363L922 1368L933 1378L926 1385L712 1478L686 1500L675 1520L307 2879L101 3617L40 3857L37 3876L43 3881L51 3880L59 3865L149 3602L204 3456L225 3381L717 1908L810 1614L1330 1400L1381 1369L1397 1352L1406 1331L1409 1299L1403 1272L1382 1245L1359 1241L1346 1230L1079 1228L1033 1226L971 1216L1034 1199L1316 1143L2097 998L2124 984L2141 962L2155 933L2154 881L2143 859L2110 838L2085 829L1197 821L1152 820L1076 809L1167 657L1221 552L1280 409L1301 343L1329 221L1342 109L1339 28L1334 19L1317 7Z";
+const BOLT =
+  "M1310 3L1280 0L1257 5L1232 17L1197 43L1139 108L1080 201L1030 313L951 541L908 694L869 873L870 906L878 930L892 949L917 965L978 976L1204 980L1220 988L1221 997L977 1053L60 1227L29 1243L10 1264L2 1284L1 1320L19 1358L46 1378L105 1390L323 1386L327 1381L506 1379L508 1375L690 1374L693 1367L903 1363L922 1368L933 1378L926 1385L712 1478L686 1500L675 1520L307 2879L101 3617L40 3857L37 3876L43 3881L51 3880L59 3865L149 3602L204 3456L225 3381L717 1908L810 1614L1330 1400L1381 1369L1397 1352L1406 1331L1409 1299L1403 1272L1382 1245L1359 1241L1346 1230L1079 1228L1033 1226L971 1216L1034 1199L1316 1143L2097 998L2124 984L2141 962L2155 933L2154 881L2143 859L2110 838L2085 829L1197 821L1152 820L1076 809L1167 657L1221 552L1280 409L1301 343L1329 221L1342 109L1339 28L1334 19L1317 7Z";
 
 /** Colors of the five characters on the box. x, y and z are shares of the box's width. */
 const CARDS = [
@@ -163,7 +165,16 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
   /** Goes up each time somebody taps the box, which plays its animation again */
   const [round, setRound] = useState(0);
 
+  const { link, whatsapp, tweet } = useRaffleShare();
+  const [copied, setCopied] = useState(false);
   const close = useCallback(() => setClosing(true), []);
+  const copyLink = () =>
+    navigator.clipboard
+      ?.writeText(link)
+      .then(() => setCopied(true))
+      .catch(() => {
+        // Not allowed here: the raffle page shows the link to copy by hand
+      });
 
   useEffect(() => {
     if (!closing) return;
@@ -280,24 +291,47 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
           <div className={s.rest}>
             <p className="mt-4 max-w-md font-display text-xl font-bold leading-tight sm:text-2xl">{GLYTCH.tagline}</p>
             <p className="mt-2 max-w-md font-display text-base leading-snug sm:text-lg">
-              {titles} Marvel titles take some energy, so GLYTCH is sending {RAFFLE.winners} fans a free box, shipping
-              included.
+              <span className="max-sm:hidden">{titles} Marvel titles take some energy, so </span>GLYTCH is sending{" "}
+              {RAFFLE.winners} fans a free box, shipping included.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3 font-display text-base">
+            <div className="mt-4 flex flex-wrap gap-3 font-display text-base max-sm:gap-2 max-sm:text-[15px]">
               <Link href="/raffle" onClick={onClose} className={cn(s.button, s.primary)}>
                 Enter the raffle
               </Link>
-              <a
-                href={GLYTCH.url}
-                target="_blank"
-                rel="noopener sponsored"
-                className={s.button}
-              >
+              <a href={GLYTCH.url} target="_blank" rel="noopener sponsored" className={s.button}>
                 Visit GLYTCH
               </a>
             </div>
-            <p className="mt-4 max-w-md text-[12px] leading-relaxed">
-              Free to enter, no purchase needed. Closes December 24. Sponsored by GLYTCH Energy. 120 mg caffeine per serving, for ages 18+.
+            <div className={s.share}>
+              <p className="text-balance font-display text-lg font-bold leading-tight sm:text-xl">
+                Share with friends and family to increase your chances
+              </p>
+              <p className="mt-1 font-display text-[14px] leading-snug sm:text-[15px]">
+                Each friend who enters with your link is 1 extra chance. A tweet tagging @{RAFFLE.x} or a story tagging
+                @{RAFFLE.instagram} is {RAFFLE.perPost}.{" "}
+                <b>
+                  Best of all: post about this site on any other app and email it to us for {RAFFLE.otherApp} extra
+                  chances.
+                </b>
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 font-display text-[14px] leading-none sm:text-[15px]">
+                <a href={whatsapp} target="_blank" rel="noopener" className={cn(s.button, s.shareButton, s.whatsapp)}>
+                  WhatsApp
+                </a>
+                <a href={tweet} target="_blank" rel="noopener" className={cn(s.button, s.shareButton, s.primary)}>
+                  Tweet
+                </a>
+                <Link href="/raffle#share" onClick={onClose} className={cn(s.button, s.shareButton, s.plain)}>
+                  Instagram
+                </Link>
+                <button type="button" onClick={copyLink} className={cn(s.button, s.shareButton, s.plain)}>
+                  <span aria-live="polite">{copied ? "Copied" : "Copy link"}</span>
+                </button>
+              </div>
+            </div>
+            <p className="mt-3 max-w-md text-[12px] leading-relaxed max-sm:text-[11px]">
+              Free to enter, no purchase needed. Closes December 24. Sponsored by GLYTCH Energy. 120 mg caffeine per
+              serving, for ages 18+.
             </p>
           </div>
         </div>

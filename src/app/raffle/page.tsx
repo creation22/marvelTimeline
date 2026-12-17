@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
+import { RaffleEntry } from "@/components/sponsor/RaffleEntry";
 import { RAFFLE } from "@/data/raffle";
 import { GLYTCH } from "@/data/sponsors";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
-import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Win a GLYTCH Energy Box",
@@ -15,23 +15,22 @@ export const metadata = pageMetadata({
 // Rebuilt every hour, so the page closes the raffle without a new deploy
 export const revalidate = 3600;
 
-const ENTRY_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(RAFFLE.emailSubject)}&body=${encodeURIComponent(
-  "I'd like to enter the GLYTCH raffle.\n\nMy first name:\nMy country:\n\nI am 18 or older.\n"
-)}`;
-
 const RULES = [
   "Free to enter. You don't need to buy or donate anything, and doing so won't improve your chances.",
   "You must be 18 or older.",
   "One entry per person.",
+  `Each friend who enters through your share link gives you one extra chance, up to ${RAFFLE.maxExtra}. You have to enter yourself, and each friend counts once.`,
+  `A tweet about the site that tags @${RAFFLE.x} gives you ${RAFFLE.perPost} extra chances, and so does an Instagram story that tags @${RAFFLE.instagram}. One of each counts. Put your username in your entry. If you win, we check the post, so leave the tweet up and keep a screenshot of the story.`,
+  `A post about marveltimeline.space on any other app gives you ${RAFFLE.otherApp} extra chances. Put the link in your entry email or attach a screenshot. One post counts, and we check it if you win.`,
   `Entries close on ${RAFFLE.closesLabel}.`,
-  `We draw ${RAFFLE.winners} winners on ${RAFFLE.drawLabel}. Your odds depend on how many people enter.`,
+  `We draw ${RAFFLE.winners} winners on ${RAFFLE.drawLabel}. Your odds depend on how many people enter and how many extra chances they have.`,
   "The draw uses a public random number from drand.love that doesn't exist until then, so nobody can know or choose the winners in advance, us included.",
   "We email the winners. Anyone who doesn't reply within 5 days loses the prize to the next person drawn.",
   `Each winner gets one GLYTCH Energy box (60 servings, sells for $54.99) and picks a flavor: ${RAFFLE.flavors.slice(0, -1).join(", ")} or ${RAFFLE.flavors.at(-1)}.`,
   "We only ask winners for a shipping address. We pass it to GLYTCH with the winner's name, email and flavor, and GLYTCH ships the box for free.",
   "We use your entry only for this raffle and delete it once the boxes have shipped.",
   "GLYTCH Energy has 120 mg of caffeine per serving.",
-  "Run by Marvel Timeline, with prizes from GLYTCH Energy (6477 Crater Lake Highway, Medford, OR 97504). Not connected to Marvel or Disney. Void where prohibited.",
+  "Run by Marvel Timeline, with prizes from GLYTCH Energy (6477 Crater Lake Highway, Medford, OR 97504). Not connected to Marvel, Disney, Instagram, X or WhatsApp. Void where prohibited.",
 ];
 
 export default async function RafflePage() {
@@ -61,22 +60,7 @@ export default async function RafflePage() {
 
         <div className="max-w-2xl text-sm leading-relaxed">
           {open ? (
-            <>
-              <h2 className="font-display text-2xl font-bold tracking-tight">How to enter</h2>
-              <p className="mt-2">
-                Send us an email with your first name and country. That&apos;s your entry.
-              </p>
-              <a
-                href={ENTRY_HREF}
-                className="mt-4 inline-flex min-h-12 items-center justify-center border-2 border-[var(--pt-ink)] bg-[var(--pt-amber)] px-5 text-sm font-bold shadow-[3px_3px_0_var(--pt-ink)] transition-[transform,box-shadow] hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_var(--pt-ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
-              >
-                Enter by email
-              </a>
-              <p className="mt-4 text-[13px] text-[var(--pt-muted)]">
-                Button not working? Write to <span className="font-semibold text-[var(--pt-ink)] [overflow-wrap:anywhere]">{CONTACT_EMAIL}</span>{" "}
-                with the subject &ldquo;{RAFFLE.emailSubject}&rdquo;.
-              </p>
-            </>
+            <RaffleEntry />
           ) : (
             <>
               <h2 className="font-display text-2xl font-bold tracking-tight">This raffle has closed</h2>
