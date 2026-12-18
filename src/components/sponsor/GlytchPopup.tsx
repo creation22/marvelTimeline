@@ -292,7 +292,7 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
             <p className="mt-4 max-w-md font-display text-xl font-bold leading-tight sm:text-2xl">{GLYTCH.tagline}</p>
             <p className="mt-2 max-w-md font-display text-base leading-snug sm:text-lg">
               <span className="max-sm:hidden">{titles} Marvel titles take some energy, so </span>GLYTCH is sending{" "}
-              {RAFFLE.winners} fans a free box, shipping included.
+              {RAFFLE.winners} US fans a free box, shipping included.
             </p>
             <div className="mt-4 flex flex-wrap gap-3 font-display text-base max-sm:gap-2 max-sm:text-[15px]">
               <Link href="/raffle" onClick={onClose} className={cn(s.button, s.primary)}>
@@ -330,8 +330,8 @@ export function GlytchPopup({ titles, onClose }: GlytchPopupProps) {
               </div>
             </div>
             <p className="mt-3 max-w-md text-[12px] leading-relaxed max-sm:text-[11px]">
-              Free to enter, no purchase needed. Closes December 24. Sponsored by GLYTCH Energy. 120 mg caffeine per
-              serving, for ages 18+.
+              Free to enter, no purchase needed. Open to US shipping addresses only (18+). Closes December 24. Sponsored
+              by GLYTCH Energy. 120 mg caffeine per serving.
             </p>
           </div>
         </div>
