@@ -8,7 +8,7 @@ import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Win a GLYTCH Energy Box",
-  description: `Free raffle: ${RAFFLE.winners} winners each get a GLYTCH Energy box, with shipping covered.`,
+  description: `Free raffle, open to US shipping addresses only (18+): ${RAFFLE.winners} winners each get a GLYTCH Energy box, with shipping covered.`,
   path: "/raffle",
 });
 
@@ -17,7 +17,7 @@ export const revalidate = 3600;
 
 const RULES = [
   "Free to enter. You don't need to buy or donate anything, and doing so won't improve your chances.",
-  "You must be 18 or older.",
+  "Open to US shipping addresses only (18+). You can enter from anywhere, but every winner's box ships to an address in the United States, so a winner without one passes the prize to the next person drawn.",
   "One entry per person.",
   `Each friend who enters through your share link gives you one extra chance, up to ${RAFFLE.maxExtra}. You have to enter yourself, and each friend counts once.`,
   `A tweet about the site that tags @${RAFFLE.x} gives you ${RAFFLE.perPost} extra chances, and so does an Instagram story that tags @${RAFFLE.instagram}. One of each counts. Put your username in your entry. If you win, we check the post, so leave the tweet up and keep a screenshot of the story.`,
@@ -27,7 +27,7 @@ const RULES = [
   "The draw uses a public random number from drand.love that doesn't exist until then, so nobody can know or choose the winners in advance, us included.",
   "We email the winners. Anyone who doesn't reply within 5 days loses the prize to the next person drawn.",
   `Each winner gets one GLYTCH Energy box (60 servings, sells for $54.99) and picks a flavor: ${RAFFLE.flavors.slice(0, -1).join(", ")} or ${RAFFLE.flavors.at(-1)}.`,
-  "We only ask winners for a shipping address. We pass it to GLYTCH with the winner's name, email and flavor, and GLYTCH ships the box for free.",
+  "We only ask winners for a US shipping address. We pass it to GLYTCH with the winner's name, email and flavor, and GLYTCH ships the box for free.",
   "We use your entry only for this raffle and delete it once the boxes have shipped.",
   "GLYTCH Energy has 120 mg of caffeine per serving.",
   "Run by Marvel Timeline, with prizes from GLYTCH Energy (6477 Crater Lake Highway, Medford, OR 97504). Not connected to Marvel, Disney, Instagram, X or WhatsApp. Void where prohibited.",
@@ -42,6 +42,7 @@ export default async function RafflePage() {
         <p>
           Our sponsor GLYTCH Energy is giving {RAFFLE.winners} fans a box each, with shipping covered.
         </p>
+        <p className="mt-1 font-bold text-[var(--pt-ink)]">Open to US shipping addresses only (18+).</p>
       </PageIntro>
 
       <div className="grid items-start gap-8 md:grid-cols-[280px_minmax(0,1fr)] md:gap-12">
