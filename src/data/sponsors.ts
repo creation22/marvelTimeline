@@ -44,14 +44,7 @@ export const GLYTCH: Sponsor = {
   offer: { label: "Win a free box", href: "/raffle" },
 };
 
-const UNCENSORED: Sponsor = {
-  name: "Uncensored Character Mode",
-  tagline: "Chat with AI characters, or create your own with a personality, story and voice.",
-  url: "https://uncensored.com/ai/character",
-  logo: "/images/sponsors/uncensored.webp",
-};
-
-/** Stays last. The first spot is the one we sell. */
+/** Stays last. The first two spots are the ones we sell. */
 const SURPLUS: Sponsor = {
   name: "Surplus Intelligence",
   tagline: "The open market for AI inference. Buy the cheapest inference, or sell your credits.",
@@ -60,8 +53,8 @@ const SURPLUS: Sponsor = {
 };
 
 export const SPONSOR_SLOTS: Record<SponsorPlacement, (Sponsor | null)[]> = {
-  timeline: [GLYTCH, UNCENSORED, SURPLUS],
-  characters: [GLYTCH, UNCENSORED, SURPLUS],
-  comics: [GLYTCH, UNCENSORED, SURPLUS],
-  shop: [GLYTCH, UNCENSORED, SURPLUS],
+  timeline: [GLYTCH, null, SURPLUS],
+  characters: [GLYTCH, null, SURPLUS],
+  comics: [GLYTCH, null, SURPLUS],
+  shop: [GLYTCH, null, SURPLUS],
 };
