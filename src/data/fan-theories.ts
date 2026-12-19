@@ -3,11 +3,12 @@ import { CONTACT_EMAIL } from "@/lib/site";
 /**
  * Everything on /fan-theories.
  *
- * Take theories through a Google Form: paste its share link into THEORY_FORM_URL.
- * While it is empty, the button opens an email to us instead, so it always works.
+ * Readers send theories with the form on the page. They are kept in our inbox at
+ * /fan-theories/inbox (password: THEORY_INBOX_PASSWORD) and nothing goes up by itself.
+ * If saving is switched off, the form offers an email to us instead (SUBMIT_URL).
  *
- * Publish a reader's theory: add an entry at the top of READER_THEORIES, then update
- * the "/fan-theories" date in src/app/sitemap.ts. Example:
+ * Publish a reader's theory: press "Copy for the site" in the inbox, paste it at the top of
+ * READER_THEORIES, then update the "/fan-theories" date in src/app/sitemap.ts. Example:
  *   {
  *     slug: "wong-knew-all-along",
  *     title: "Wong knew all along",
@@ -20,8 +21,6 @@ import { CONTACT_EMAIL } from "@/lib/site";
  * `by` is the name they asked us to show. Never publish an email address or a full name
  * they did not offer. `titles` are slugs from src/data/catalog.ts; the first one gives the poster.
  */
-export const THEORY_FORM_URL: string = "";
-
 const EMAIL_BODY = `The name to show with my theory:
 
 Which movies or shows it is about:
@@ -31,10 +30,7 @@ My theory:
 Why I think so:
 `;
 
-export const SUBMIT_BY_FORM = THEORY_FORM_URL !== "";
-export const SUBMIT_URL =
-  THEORY_FORM_URL ||
-  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("My Marvel fan theory")}&body=${encodeURIComponent(EMAIL_BODY)}`;
+export const SUBMIT_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("My Marvel fan theory")}&body=${encodeURIComponent(EMAIL_BODY)}`;
 
 interface Theory {
   /** Used in the link to this theory: /fan-theories#slug */

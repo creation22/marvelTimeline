@@ -4,8 +4,15 @@ import { LINK } from "@/components/lore/LoreLinks";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageIntro, PageShell } from "@/components/site/PageShell";
 import { KnownTheoryCard, ReaderTheoryCard } from "@/components/theories/TheoryCard";
-import { KNOWN_THEORIES, READER_THEORIES, SUBMIT_BY_FORM, SUBMIT_URL } from "@/data/fan-theories";
+import { TheorySubmitForm } from "@/components/theories/TheorySubmitForm";
+import { TIMELINE_CATALOG } from "@/data/catalog";
+import { KNOWN_THEORIES, READER_THEORIES, SUBMIT_URL } from "@/data/fan-theories";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
+
+/** A to Z, so readers can find a title in a long list. */
+const FORM_TITLES = TIMELINE_CATALOG.map(({ slug, title }) => ({ slug, title })).sort((a, b) =>
+  a.title.localeCompare(b.title)
+);
 
 export const metadata = pageMetadata({
   title: "Marvel Fan Theories",
@@ -51,7 +58,7 @@ export default function FanTheoriesPage() {
       <section
         id="submit"
         aria-labelledby="submit-title"
-        className="mb-12 scroll-mt-28 border-2 border-[var(--pt-ink)] bg-[var(--pt-ink)] p-5 text-white sm:mb-14 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-7"
+        className="mb-12 scroll-mt-28 border-2 border-[var(--pt-ink)] bg-[var(--pt-ink)] p-5 text-white sm:mb-14 sm:p-7"
       >
         <div className="max-w-xl">
           <h2 id="submit-title" className="font-display text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
@@ -62,14 +69,9 @@ export default function FanTheoriesPage() {
             the name you choose.
           </p>
         </div>
-        <a
-          href={SUBMIT_URL}
-          {...(SUBMIT_BY_FORM && { target: "_blank", rel: "noopener noreferrer" })}
-          className="mt-5 inline-flex min-h-12 shrink-0 items-center border-2 border-[var(--pt-lime)] bg-[var(--pt-lime)] px-5 py-3 font-display text-base font-bold text-[var(--pt-ink)] hover:bg-white sm:mt-0"
-        >
-          Send your theory
-          {SUBMIT_BY_FORM && <span className="sr-only"> (opens a Google Form in a new tab)</span>}
-        </a>
+        <div className="max-w-3xl">
+          <TheorySubmitForm titles={FORM_TITLES} fallback={SUBMIT_URL} />
+        </div>
       </section>
 
       <div className="space-y-12 sm:space-y-14">

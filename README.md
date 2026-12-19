@@ -64,6 +64,21 @@ npm run db:migrate
 npm run db:seed
 ```
 
+## Fan Theory Inbox
+
+Readers send theories with the form on `/fan-theories`. They are saved in Upstash Redis and read at
+`/fan-theories/inbox`; nothing is published by itself. There, "Copy for the site" gives an entry to paste into
+`READER_THEORIES` in `src/data/fan-theories.ts`, and "Download all (CSV)" saves everything as a spreadsheet.
+Until the variables below are set in Vercel, the form offers to send the theory by email instead.
+
+| Variable | Where it comes from |
+| --- | --- |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Added by Vercel when you connect an Upstash Redis store to the project |
+| `THEORY_INBOX_PASSWORD` | You choose it, 12 characters or more. Opens `/fan-theories/inbox` |
+
+Limits: 5 theories an hour from one visitor, 500 a day in all, and the newest 2,000 are kept. Email addresses are
+optional and only for telling people their theory went up: never publish them, and delete theories you have handled.
+
 ## Project Structure
 
 ```
