@@ -2,7 +2,7 @@
 
 import { Download } from "lucide-react";
 import { useState } from "react";
-import { canShareFiles, cardFile, isInAppBrowser, isIOS, isTouch } from "./share-support";
+import { canShareFiles, cardFile, cardFileName, isInAppBrowser, isIOS, isTouch } from "./share-support";
 import type { GetPicture } from "./useCardPicture";
 
 interface Saved {
@@ -81,7 +81,7 @@ export function DownloadCard({ slug, getPicture }: { slug: string; getPicture: G
     } else if (isInAppBrowser()) {
       show(`${hold} If nothing happens, take a screenshot of it.`, picture);
     } else {
-      saveFile(card, `${slug}-card.jpg`);
+      saveFile(card, cardFileName(card, slug));
       show(
         picture
           ? "Download started. If you cannot find it, press and hold the card below, then save the image."

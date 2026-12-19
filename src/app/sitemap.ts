@@ -11,7 +11,7 @@ import { SITE_URL } from "@/lib/site";
  * A new page needs a line here. Titles, characters and guides are added on their own.
  */
 const UPDATED = {
-  "": "2026-12-13",
+  "": "2026-12-19",
   "/doctor-doom": "2026-12-13",
   "/characters": "2026-12-15",
   "/guides": "2026-12-13",
@@ -20,6 +20,7 @@ const UPDATED = {
   "/fan-theories": "2026-12-15",
   "/planner": "2026-12-13",
   "/quiz": "2026-12-13",
+  "/trivia": "2026-12-19",
   "/comics": "2026-12-13",
   "/shop": "2026-12-13",
   "/supporters": "2026-12-15",

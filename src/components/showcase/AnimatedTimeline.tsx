@@ -22,6 +22,7 @@ import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { CharacterPathRail, collectPathCharacters } from "./CharacterPathRail";
 import { QuizTeaser } from "@/components/quiz/QuizTeaser";
+import { HomeTeasers, HomeTheorySection } from "./HomeExtras";
 import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
 import { TopBanner } from "./TopBanner";
 
@@ -132,6 +133,7 @@ function Hero({ count }: { count: number }) {
           className="mt-6 sm:mr-20 sm:max-w-md md:mr-24 lg:mr-0 lg:mt-6 lg:max-w-68 lg:flex-1 xl:mt-0"
         >
           <QuizTeaser />
+          <HomeTeasers />
         </motion.div>
       </div>
     </section>
@@ -485,6 +487,8 @@ export function AnimatedTimelineShowcase({
             Meet the characters →
           </Link>
         </motion.div>
+
+        <HomeTheorySection items={items} />
       </div>
       </SponsorSidebarLayout>
       </main>

@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from "@/lib/site";
+
 /**
  * The fields of the "Send your theory" form, shared by the form and the server so
  * both check the same limits.
@@ -58,3 +60,15 @@ export function checkTheory(raw: Record<string, unknown>): { fields: TheoryField
   }
   return { fields, problem };
 }
+
+const EMAIL_BODY = `The name to show with my theory:
+
+Which movies or shows it is about:
+
+My theory:
+
+Why I think so:
+`;
+
+/** An email to us with the same fields, for when saving is switched off. */
+export const SUBMIT_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("My Marvel fan theory")}&body=${encodeURIComponent(EMAIL_BODY)}`;

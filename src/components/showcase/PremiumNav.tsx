@@ -39,6 +39,7 @@ const moreLinks = [
   { href: "/events", label: "Major events" },
   { href: "/fan-theories", label: "Fan theories" },
   { href: "/quiz", label: "Character quiz" },
+  { href: "/trivia", label: "Marvel exam" },
   { href: "/comics", label: "Comics" },
   { href: "/supporters", label: "Our supporters" },
 ];

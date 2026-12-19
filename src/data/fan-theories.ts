@@ -1,11 +1,11 @@
-import { CONTACT_EMAIL } from "@/lib/site";
+export { SUBMIT_URL } from "@/lib/theory-form";
 
 /**
  * Everything on /fan-theories.
  *
  * Readers send theories with the form on the page. They are kept in our inbox at
  * /fan-theories/inbox (password: THEORY_INBOX_PASSWORD) and nothing goes up by itself.
- * If saving is switched off, the form offers an email to us instead (SUBMIT_URL).
+ * If saving is switched off, the form offers an email to us instead (SUBMIT_URL, in src/lib/theory-form.ts).
  *
  * Publish a reader's theory: press "Copy for the site" in the inbox, paste it at the top of
  * READER_THEORIES, then update the "/fan-theories" date in src/app/sitemap.ts. Example:
@@ -21,17 +21,6 @@ import { CONTACT_EMAIL } from "@/lib/site";
  * `by` is the name they asked us to show. Never publish an email address or a full name
  * they did not offer. `titles` are slugs from src/data/catalog.ts; the first one gives the poster.
  */
-const EMAIL_BODY = `The name to show with my theory:
-
-Which movies or shows it is about:
-
-My theory:
-
-Why I think so:
-`;
-
-export const SUBMIT_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("My Marvel fan theory")}&body=${encodeURIComponent(EMAIL_BODY)}`;
-
 interface Theory {
   /** Used in the link to this theory: /fan-theories#slug */
   slug: string;
