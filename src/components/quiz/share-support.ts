@@ -1,6 +1,10 @@
 /* What this browser can do with a picture. Only call these in the browser. */
 
-export const cardFile = (picture: Blob, slug: string) => new File([picture], `${slug}-card.jpg`, { type: "image/jpeg" });
+/** The quiz cards are JPEG, the exam cards PNG. The name follows the picture. */
+export const cardFileName = (picture: Blob, slug: string) => `${slug}-card.${picture.type === "image/png" ? "png" : "jpg"}`;
+
+export const cardFile = (picture: Blob, slug: string) =>
+  new File([picture], cardFileName(picture, slug), { type: picture.type === "image/png" ? "image/png" : "image/jpeg" });
 
 /** The share menu of the phone or computer takes pictures */
 export function canShareFiles() {
