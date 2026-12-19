@@ -22,7 +22,7 @@ import { PremiumNav } from "./PremiumNav";
 import { SiteFooter } from "./SiteFooter";
 import { CharacterPathRail, collectPathCharacters } from "./CharacterPathRail";
 import { QuizTeaser } from "@/components/quiz/QuizTeaser";
-import { HomeTeasers, HomeTheorySection } from "./HomeExtras";
+import { HomeTeasers } from "./HomeExtras";
 import { DoomsdayBar } from "@/components/site/DoomsdayCountdown";
 import { TopBanner } from "./TopBanner";
 
@@ -487,8 +487,6 @@ export function AnimatedTimelineShowcase({
             Meet the characters →
           </Link>
         </motion.div>
-
-        <HomeTheorySection items={items} />
       </div>
       </SponsorSidebarLayout>
       </main>
